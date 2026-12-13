@@ -24,7 +24,7 @@ python -m venv .venv
 
 ## Dataset F4
 
-Bộ kết quả đầy đủ nằm trong `artifacts/f4/dataset_dense/`, gồm 11 file, tổng dung lượng khoảng 13,1 GB. Git bỏ qua thư mục này theo `.gitignore`.
+Tải [dataset F4 trên Google Drive](https://drive.google.com/drive/folders/16f-FRGc8Qe_lhtGhLJnLC6O16pmBZ2Ty) (11 file, khoảng 13,1 GB). Giải nén nếu tải dạng ZIP, rồi đặt các file trực tiếp trong `artifacts/f4/dataset_dense/` tính từ thư mục gốc của repo. Git bỏ qua thư mục này theo `.gitignore`.
 
 - `train_pairs.csv`, `val_pairs.csv` và `test_pairs.csv` chứa đặc trưng và nhãn của từng cặp.
 - Ba file `*_groups.json` lưu thứ tự query và số dòng tương ứng trong mỗi CSV.
