@@ -1,0 +1,4 @@
+-r requirements-f4.txt
+# Install a CUDA-enabled torch wheel separately when running on NVIDIA GPUs.
+sentence-transformers>=5.1,<7
+torch>=2.2,<3

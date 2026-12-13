@@ -1,0 +1,7 @@
+{
+  "paperId": "draft_new",
+  "title": "Graph attention for document classification",
+  "abstract": "We study document classification with graph networks. Existing methods struggle to combine semantic text representations and graph structure. We propose attention based message passing to learn document representations and evaluate the approach on classification benchmarks.",
+  "year": 2024,
+  "venue": "ACL"
+}

@@ -1,68 +1,36 @@
-# IntroDS · Final E6
+# draft2cite
 
-E6 recommends a short reading list for a research topic. It combines BM25 keyword ranks and MiniLM semantic ranks using reciprocal rank fusion (offset 60). It keeps 750 core papers and scores each by the sum of maximum-scaled retrieval relevance and min–max scaled log citation count. The default output contains 15 papers. Ties use ascending paper ID.
+Pipeline F4 tìm bài để gợi ý trích dẫn từ tiêu đề và tóm tắt của bản nháp, sau đó xuất đặc trưng cho mô hình xếp hạng.
 
-[Research report](final_report.md) · [Open in Colab](https://colab.research.google.com/github/VietDangH/IntroDS/blob/final-e6/Run_in_Colab.ipynb) · [Final configuration](e6/lock.json)
+- Mã pipeline và mã làm sạch văn bản nằm trong `f4/` và `s2_data/clean_for_embedding.py`.
+- `tests/` chứa bộ kiểm thử, còn `examples/` có bản nháp mẫu.
+- `citation_predict_EXPERIMENT.ipynb` là notebook thử nghiệm xếp hạng.
+- Báo cáo nằm tại [Untitled project (1).pdf](<output/pdf/Untitled project (1).pdf>).
 
-## Project layout
-
-| Path | Purpose |
-|---|---|
-| `e6/prepare.py` | Build the search index from paper and citation records |
-| `e6/index.py` | Pinned encoder, lexical processing and verified index loading |
-| `e6/retrieve.py` | BM25, cosine similarity and rank fusion |
-| `e6/ranking.py`, `e6/final.py` | Citation scoring, selection and command-line inference |
-| `e6/lock.json`, `e6/verify.py` | Original ranking settings and full-index regression check |
-| `Run_in_Colab.ipynb` | Drive setup, query and verification |
-| `requirements.txt`, `final_report.md` | Dependencies and research findings |
-| `archived/` | Local historical implementations, releases, experiments and original reports. Excluded from Git. |
-
-## Run in Colab
-
-Open the notebook and mount Google Drive. For the study index, select a CPU runtime and keep `rebuild` disabled. The notebook copies `MyDrive/IntroDS_3_E6_refinement/service/` to the runtime. It also uses the sibling `model/` folder when available. Edit the topic and run the query cell. For a fresh build, select a T4 GPU, enable `rebuild` and supply the two input files in `MyDrive/s2_data/`. Rebuilt files reside in the temporary Colab runtime.
-
-## Local installation
-
-Use Python 3.11 or later and run commands from the repository root. On Windows PowerShell use the following commands.
+## Chạy trên PowerShell
 
 ```powershell
-git clone --single-branch --branch final-e6 https://github.com/VietDangH/IntroDS.git
-cd IntroDS
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements-f4.txt
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-On Linux or macOS activate with `source .venv/bin/activate`. The first encoder call downloads the pinned all-MiniLM-L6-v2 model. For offline use, copy the Drive `model/` directory to `mini/` with its revision subdirectory intact.
+Để thử gợi ý cho bản nháp mẫu bằng corpus và chỉ mục ở project gốc:
 
-## Required artifacts
-
-The repository contains code and documentation. Supply **one** of the following local inputs.
-
-1. **Existing study index.** Copy the Drive `service/` folder into the project root. It contains `manifest.json`, `search.sqlite`, `vectors.npy` and `incoming.npy` (about 347 MiB). The loader verifies checksums and accepts the original index builder's metadata. The ranking settings come from the final E6 lock.
-2. **Core data.** Place the following UTF-8 JSON Lines files under `data/` and build a new index. For the original study, use the matching files from `MyDrive/s2_data/`.
-
-| File | One record per core paper |
-|---|---|
-| `papers_final.jsonl` | Unique string `paperId`, nonempty `title`, optional `abstract` and `year` |
-| `references_final.jsonl` | Matching `paperId` and a `references` list of distinct target IDs, possibly empty. Omit self-links. |
-
-Only references between core papers contribute to citation counts. To build on CPU, choose a new output directory.
-
-```bash
-python -m e6.prepare data service
+```powershell
+.\.venv\Scripts\python.exe -m f4 candidates --draft examples/draft.json `
+  --prepared ../DS/draft2cite/artifacts/f4/prepared --index ../DS/draft2cite/artifacts/f4/index
 ```
 
-For the original GPU encoding procedure, use `python -m e6.prepare data service --device cuda --batch-size 128` with CUDA-enabled PyTorch. The saved study index is preferable for exact comparisons because embedding precision can vary by device. The code uses pretrained weights and requires no training.
+## Dataset F4
 
-## Query and verify
+Bộ kết quả đầy đủ nằm trong `artifacts/f4/dataset_dense/`, gồm 11 file, tổng dung lượng khoảng 13,1 GB. Git bỏ qua thư mục này theo `.gitignore`.
 
-```bash
-python -m e6.final service --topic "Attention Transformer" -k 15
-python -m e6.final service --topic "graph neural networks for molecular property prediction" -k 10
-python -m e6.verify service
-```
+- `train_pairs.csv`, `val_pairs.csv` và `test_pairs.csv` chứa đặc trưng và nhãn của từng cặp.
+- Ba file `*_groups.json` lưu thứ tự query và số dòng tương ứng trong mỗi CSV.
+- `stage1_candidates.csv` lưu các ứng viên do Stage 1 truy xuất. `queries.jsonl` chứa ground truth đầy đủ để tính Recall, kể cả các trích dẫn bị bỏ sót.
+- `feature_schema.json` mô tả các cột đặc trưng. `report.json` ghi cấu hình và số liệu tổng hợp. `negative_sampling.jsonl` lưu nhật ký lấy mẫu âm của Train.
 
-The query command returns JSON records with title, year, ID, retrieval rank, core citation count, cosine similarity, relevance, importance and final score. Choose a list length from 1 to the smaller of 750 and the corpus size. The optional `--group` flag adds display labels after ranking.
+Mở Jupyter từ thư mục gốc để chạy notebook. Notebook đọc ba CSV cặp và tự gom nhóm theo `query_id` sau khi lọc. Đặt biến môi trường `F4_DATASET_DIR` để đọc từ thư mục khác.
 
-Verification requires the original 130,855-paper index. It compares the ordered top 15 for “Attention Transformer” with the saved study output and checks the initial rank of *Attention Is All You Need* (699, final rank 11). The [report](final_report.md) documents the benchmark comparisons and limitations. Historical evaluation scripts and intermediate predictions are stored in the local archive.
+Xem [hướng dẫn F4](README_F4.md) để chạy lại pipeline từ dữ liệu nguồn.
