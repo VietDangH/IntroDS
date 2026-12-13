@@ -1,68 +1,53 @@
-# IntroDS · Final E6
+# Unified Citation Graph ML & Multi-Hop Graph-RAG (F0–F5)
 
-E6 recommends a short reading list for a research topic. It combines BM25 keyword ranks and MiniLM semantic ranks using reciprocal rank fusion (offset 60). It keeps 750 core papers and scores each by the sum of maximum-scaled retrieval relevance and min–max scaled log citation count. The default output contains 15 papers. Ties use ascending paper ID.
+Hệ thống phân tích mạng lưới trích dẫn khoa học hợp nhất theo kiến trúc **Single Source of Truth**:
+- **F0 (`src/f0_preprocess.py`)**: Khử trùng lặp bằng MinHash LSH, gắn cờ thiếu dữ liệu (`has_abstract`, `has_refs`), sinh embedding 128 chiều, xây dựng `G_cite` và đồ thị không chu trình `G_flow` bằng **Tarjan SCC**.
+- **F1 (`src/f1_salience_roles.py`)**: Phân loại vai trò bài báo (`P_survey`, `domain_tags`) và chấm điểm độ mạnh kế thừa cạnh `w_salience` bằng **LightGBM 5-Fold OOF** (`GroupKFold` theo `src_old`), giữ nguyên `NaN` bản địa cho dữ liệu khuyết.
+- **F3 (`src/f3_foundational.py`)**: Khung **Explainable Authority + Foundation** tham số hóa theo lát cắt thời gian `obs_year = T` (`2021`, `2023`, `2026`), kèm **Ground Truth 3 tầng** (Test-of-Time, Best Paper, Oral/Highlight vs. Poster) và nhánh **ML Future Growth**.
+- **F2 (`src/f2_lineage_dag.py`)**: Trích xuất chuỗi tiến hóa cột mốc bằng **DAG-Viterbi**, **Averaged Structured Perceptron**, **Log-SPC**, cầu nối 2-hop trên `G_core` và **Top-K Diverse Paths**.
+- **F4 (`src/f4_draft_recommend.py`)**: Gợi ý tài liệu tham khảo cho bản nháp mới (**Cold-Start**) bằng truy xuất 2 kênh + **Local CSR Ego-PPR** (< 40ms/query), IDF-weighted proxy anchors, **LambdaMART** và **Submodular Diversification**.
+- **F5 (`src/f5_graph_rag.py`)**: Hỏi đáp học thuật đa bước (**HippoRAG-2 Recognition Filter** + **Salience-PPR** + **Regularized LTR** + nối liên thông **PCST/Shortest-Path** bảo vệ nút `title-only` + hậu kiểm **ALCE Citation F1**).
 
-[Research report](final_report.md) · [Open in Colab](https://colab.research.google.com/github/VietDangH/IntroDS/blob/final-e6/Run_in_Colab.ipynb) · [Final configuration](e6/lock.json)
+## Cấu trúc Thư mục
 
-## Project layout
-
-| Path | Purpose |
-|---|---|
-| `e6/prepare.py` | Build the search index from paper and citation records |
-| `e6/index.py` | Pinned encoder, lexical processing and verified index loading |
-| `e6/retrieve.py` | BM25, cosine similarity and rank fusion |
-| `e6/ranking.py`, `e6/final.py` | Citation scoring, selection and command-line inference |
-| `e6/lock.json`, `e6/verify.py` | Original ranking settings and full-index regression check |
-| `Run_in_Colab.ipynb` | Drive setup, query and verification |
-| `requirements.txt`, `final_report.md` | Dependencies and research findings |
-| `archived/` | Local historical implementations, releases, experiments and original reports. Excluded from Git. |
-
-## Run in Colab
-
-Open the notebook and mount Google Drive. For the study index, select a CPU runtime and keep `rebuild` disabled. The notebook copies `MyDrive/IntroDS_3_E6_refinement/service/` to the runtime. It also uses the sibling `model/` folder when available. Edit the topic and run the query cell. For a fresh build, select a T4 GPU, enable `rebuild` and supply the two input files in `MyDrive/s2_data/`. Rebuilt files reside in the temporary Colab runtime.
-
-## Local installation
-
-Use Python 3.11 or later and run commands from the repository root. On Windows PowerShell use the following commands.
-
-```powershell
-git clone --single-branch --branch final-e6 https://github.com/VietDangH/IntroDS.git
-cd IntroDS
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+```text
+20261_Group12_Intro2DataScience/
+├── configs/config.yaml              # Cấu hình trung tâm
+├── data/
+│   ├── raw/                         # papers_final.jsonl, references_final.jsonl
+│   ├── ground_truth/                # 5 tệp chuẩn vàng kiểm định (F1, F3, F5)
+│   └── processed/                   # Đầu ra trung gian .parquet và .npy
+├── src/
+│   ├── utils/                       # config_loader, text_utils, graph_utils, eval_utils
+│   ├── f0_preprocess.py
+│   ├── f1_salience_roles.py
+│   ├── f3_foundational.py
+│   ├── f2_lineage_dag.py
+│   ├── f4_draft_recommend.py
+│   ├── f5_graph_rag.py
+│   └── run_pipeline.py              # CLI điều phối toàn bộ pipeline
+├── notebooks/01_ablation_and_wilcoxon.ipynb
+├── tests/test_pipeline_smoke.py
+├── Progress.md                      # Báo cáo chi tiết tiến độ dự án
+└── requirements.txt
 ```
 
-On Linux or macOS activate with `source .venv/bin/activate`. The first encoder call downloads the pinned all-MiniLM-L6-v2 model. For offline use, copy the Drive `model/` directory to `mini/` with its revision subdirectory intact.
+## Môi trường & Cách chạy
 
-## Required artifacts
+> **Lưu ý môi trường:** Trên máy hiện tại, bộ thư viện ML (`lightgbm`, `networkx`, `scipy`, `scikit-learn`, `datasketch`, `pyarrow`, `shap`, `optuna`, `pytest`) được cài sẵn trên **Python 3.10**:
+> `C:\Users\NCPC\AppData\Local\Programs\Python\Python310\python.exe`
 
-The repository contains code and documentation. Supply **one** of the following local inputs.
+1. **Chạy kiểm thử tự động (Smoke Test toàn pipeline F0–F5):**
+   ```powershell
+   C:\Users\NCPC\AppData\Local\Programs\Python\Python310\python.exe -m pytest tests/test_pipeline_smoke.py -v
+   ```
 
-1. **Existing study index.** Copy the Drive `service/` folder into the project root. It contains `manifest.json`, `search.sqlite`, `vectors.npy` and `incoming.npy` (about 347 MiB). The loader verifies checksums and accepts the original index builder's metadata. The ranking settings come from the final E6 lock.
-2. **Core data.** Place the following UTF-8 JSON Lines files under `data/` and build a new index. For the original study, use the matching files from `MyDrive/s2_data/`.
+2. **Chạy thử nghiệm trên một phần dữ liệu thật (VD: 1,000 bài đầu ở F0):**
+   ```powershell
+   C:\Users\NCPC\AppData\Local\Programs\Python\Python310\python.exe -m src.run_pipeline --config configs/config.yaml --stage f0 --limit 1000
+   ```
 
-| File | One record per core paper |
-|---|---|
-| `papers_final.jsonl` | Unique string `paperId`, nonempty `title`, optional `abstract` and `year` |
-| `references_final.jsonl` | Matching `paperId` and a `references` list of distinct target IDs, possibly empty. Omit self-links. |
-
-Only references between core papers contribute to citation counts. To build on CPU, choose a new output directory.
-
-```bash
-python -m e6.prepare data service
-```
-
-For the original GPU encoding procedure, use `python -m e6.prepare data service --device cuda --batch-size 128` with CUDA-enabled PyTorch. The saved study index is preferable for exact comparisons because embedding precision can vary by device. The code uses pretrained weights and requires no training.
-
-## Query and verify
-
-```bash
-python -m e6.final service --topic "Attention Transformer" -k 15
-python -m e6.final service --topic "graph neural networks for molecular property prediction" -k 10
-python -m e6.verify service
-```
-
-The query command returns JSON records with title, year, ID, retrieval rank, core citation count, cosine similarity, relevance, importance and final score. Choose a list length from 1 to the smaller of 750 and the corpus size. The optional `--group` flag adds display labels after ranking.
-
-Verification requires the original 130,855-paper index. It compares the ordered top 15 for “Attention Transformer” with the saved study output and checks the initial rank of *Attention Is All You Need* (699, final rank 11). The [report](final_report.md) documents the benchmark comparisons and limitations. Historical evaluation scripts and intermediate predictions are stored in the local archive.
+3. **Chạy toàn bộ pipeline theo đúng thứ tự phụ thuộc (`F0 -> F1 -> F3 -> F2 -> F4 -> F5`):**
+   ```powershell
+   C:\Users\NCPC\AppData\Local\Programs\Python\Python310\python.exe -m src.run_pipeline --config configs/config.yaml --stage all
+   ```
