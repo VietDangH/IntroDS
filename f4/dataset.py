@@ -256,7 +256,10 @@ def build_dataset(prepared, index_dir, output, max_queries=None, embeddings=None
     return report
 
 
-def draft_candidates(prepared, index_dir, draft_path, output, embeddings=None, draft_embeddings=None):
+def draft_candidates(prepared, index_dir, draft_path, output, embeddings=None, draft_embeddings=None,
+                     *, enrich=False, device="cpu"):
+    if enrich and (embeddings is not None or draft_embeddings is not None):
+        raise ValueError("Use --enrich with the sparse retrieval index alone")
     corpus, index, config = load_engine(prepared, index_dir, embeddings)
     row = json.loads(Path(draft_path).read_text(encoding="utf-8-sig"))
     query = Paper.parse(row, is_draft=True)
@@ -264,11 +267,19 @@ def draft_candidates(prepared, index_dir, draft_path, output, embeddings=None, d
         raise ValueError("Draft needs paperId/paper_id, year, and title or abstract")
     vectors = np.load(draft_embeddings, allow_pickle=False) if draft_embeddings else None
     ctx = QueryContext(corpus, index, query, config, draft_embeddings=vectors)
+    if enrich:
+        from .dense import DEFAULT_MODEL, DENSE_COLUMNS, draft_cosines
+        rows = [query] + [corpus.papers[v] for v in ctx.candidates]
+        dense = draft_cosines(rows, device=device)
     output = empty_directory(output)
     with CsvWriter(output / "candidate_features.csv", ["query_id", "candidate_id", "rank", *FEATURES]) as writer:
         for rank, v in enumerate(ctx.candidates, 1):
-            writer.row({"query_id": query.paper_id, "candidate_id": corpus.ids[v], "rank": rank, **ctx.features(v)})
+            features = ctx.features(v)
+            if enrich:
+                features.update(zip(DENSE_COLUMNS, map(float, dense[rank - 1])))
+            writer.row({"query_id": query.paper_id, "candidate_id": corpus.ids[v], "rank": rank, **features})
     report = {"query_id": query.paper_id, "candidates": len(ctx.candidates), "stage1_ms": ctx.stage1_ms,
-              "snapshot_ms": ctx.snapshot_ms, "embedding_backend": index.embedding_backend}
+              "snapshot_ms": ctx.snapshot_ms, "embedding_backend": index.embedding_backend,
+              "post_retrieval_encoder": DEFAULT_MODEL if enrich else None}
     dump_json(output / "report.json", report)
     return report

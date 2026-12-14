@@ -49,13 +49,17 @@ def recommend(db, topic, vector, k=DEFAULT_K, group=False):
     return organize(db, results) if group else results
 
 
-if __name__ == '__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument('index',type=Path)
     parser.add_argument('--topic',required=True)
     parser.add_argument('-k',type=int,default=DEFAULT_K)
     parser.add_argument('--group', action='store_true')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     with closing(Recommender(args.index)) as db:
         rows = recommend(db,args.topic,encoder()(args.topic),args.k,args.group)
         print(json.dumps(rows,ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

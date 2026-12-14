@@ -289,6 +289,19 @@ def pair_cosines(matrices, queries, candidates):
     ])
 
 
+def draft_cosines(papers, device="cpu"):
+    """Encode one draft followed by its retrieved candidates without changing retrieval."""
+    if len(papers) < 2:
+        return np.empty((0, 3), dtype=np.float32)
+    model = _default_encoder(DEFAULT_MODEL, DEFAULT_REVISION, "artifacts/f4/model_cache", device, 512)
+    titles = [p.title for p in papers]
+    abstracts = [p.abstract for p in papers]
+    matrices = [_encode(model, role_texts(role, titles, abstracts, 0, len(papers)), 32)[0]
+                for role in ROLES]
+    candidates = np.arange(1, len(papers))
+    return pair_cosines(matrices, np.zeros_like(candidates), candidates)
+
+
 def _signature(path):
     path = Path(path)
     return {"bytes": path.stat().st_size, "sha256": sha256(path)}

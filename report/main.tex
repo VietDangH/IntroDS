@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\input{metadata}
+\input{report-style}
+\begin{document}
+\opening{A paper can be central to a field yet difficult to find from a short query. We study how citation links help with three decisions across eight computer science venues. In a 2025 snapshot, PageRank recovered 36 of 46 eligible Test-of-Time papers in its first 500 results, against 31 for our composite score. For draft citations, combining a learned ranker with references from similar papers raised ranking quality (NDCG@10) from 0.3844 to 0.4041 on drafts with a retrieved reference, after diversification. For topic reading lists, adding citation counts to text relevance increased the mean number of distinct matched survey directions from 1.232 to 2.065 on one panel and from 0.908 to 1.726 on another. The main limits were which papers entered the candidate pool and which references we could observe.}
+
+\section{Introduction}
+A reader searching for \sample{Attention Transformer} might expect to find \emph{Attention Is All You Need}~\cite{attention}. In our combined keyword and semantic search, that paper ranked 699th. After we included citation counts, it ranked 11th. We looked up the bibliographies of the other fourteen papers on the final list. Every one cited it.
+
+\plate{attention}{The saved 15-paper list for \sample{Attention Transformer}. \textbf{a)} Row $i$ has a colored cell in column $j$ when paper $i$ cites paper $j$. Orange marks the original Transformer paper. Gray cells are the diagonal. \textbf{b)} Each bar counts all core papers from that year that cite the same paper. The last year is incomplete.}{fig:attention}
+
+The orange column in \fig{attention} suggests a way to find work that a text query overlooks. But the use of a citation depends on the reader's question. A historian wants evidence that an idea influenced later work. A writer wants references that fit a particular draft. A newcomer wants a short list covering several directions.
+
+We use the same definition of a citation for all three questions. We change which links are visible, which papers are eligible and what counts as success. The Transformer query helped us choose the reading-list settings, so it illustrates the method. Separate survey comparisons provide the broader evidence.
+
+\clearpage
+\section{Literature survey}
+\subsection{What can a citation tell us about influence?}
+A count gives each citing paper one vote. PageRank allows the source of a vote to matter. All else equal, a paper receives more credit from an influential paper that cites few others than from a similarly influential paper with a long bibliography. Chen et al.~\cite{chen} applied this idea to the Physical Review citation network from 1893 to 2003. They found papers whose standing in the network was much higher than a simple citation count suggested.
+
+Age complicates this comparison. Older papers have had more time to collect votes. Xu et al.~\cite{xu} compared 17 network metrics against milestone papers and patents in three datasets. They showed that a measure can appear successful when its preference for older or younger work happens to match the ages of the milestones. We therefore measure both recovery of award winners and association with publication year. A third comparison uses a fixed period after publication.
+
+\subsection{Finding references from a draft}
+Bhagavatula et al.~\cite{bhagavatula} evaluated recommendations on DBLP and PubMed. They retrieved neighbors of a draft in a learned vector space and then trained a model to distinguish cited papers from the other candidates. Their separation of retrieval from ranking is important for our evaluation. A ranker can put an available reference first, but it cannot select a reference missing from its input.
+
+Cohan et al.~\cite{specter} used citation links from Semantic Scholar to train SPECTER, a document encoder, and evaluated it on multiple tasks in SciDocs. Our draft study uses links at a different stage. It follows the bibliographies of text neighbors, then uses those neighbors' support as a feature. We add pretrained text similarities after retrieval and train a tree ranker within draft groups.
+
+\subsection{From individual references to a reading list}
+Search channels return scores on different scales. Reciprocal rank fusion combines positions instead~\cite{rrf}. This lets a precise keyword match compete with a semantic match even when the underlying numbers have different units. A short reading list introduces another question. Do the selected papers cover different parts of a topic?
+
+Zhu et al.~\cite{zhu} assembled TaxoBench-CS from 156 survey taxonomies. Zhang et al.~\cite{zhang} organized 3,815 cited papers from 72 surveys of large language models. We use the assignments of papers to survey sections as partial evidence of topic coverage. We keep the survey structures fixed and measure how many paths our selected papers can represent.
+
+\subsection{What we compare}
+The same reference can serve as a vote for an earlier paper, a missing label for a draft or evidence that two papers cover related ground. \tab{questions} separates these uses. For each task we compare scores on a common population. In the reading-list experiment we also hold the candidate pool fixed to isolate the effect of adding citation counts.
+
+\tableblock{tab:questions}{
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+\textbf{Decision} & \textbf{Information available} & \textbf{External comparison}\\
+\midrule
+Foundational work & A dated citation network & Awards and presentation types\\
+Draft citations & Draft text and a masked network & The draft's held-out references\\
+Topic reading list & A topic and the full core index & Papers assigned to survey paths\\
+\bottomrule
+\end{tabularx}}{The three evaluations draw on different evidence. An award, a recorded reference and a place in a survey each describe a different kind of recognition.}
+
+\clearpage
+\section{Data preparation}
+\subsection{The core collection and its references}
+We start with accepted-paper lists for NeurIPS, ICML, ICLR, CVPR, ICCV, ECCV, AAAI and JMLR. Paper Copilot, DBLP, JMLR and CVF supply the lists. The records combine titles, publication years and abstracts with bibliographies drawn mainly from Semantic Scholar and OpenAlex. We call a paper on the lists a \emph{core paper}. Other identifiers in the bibliographies are \emph{outside papers}.
+
+The October release contains 130,855 core papers from 2010 through part of 2026. We checked the identifier in every core record against its reference row. Each had exactly one row. We found no self-links or repeated targets within a list. Of the core papers, 1,856 lack an abstract and 14,454 have an empty reference list. An empty list can mean missing data.
+
+\plate{corpus}{The October release. \textbf{a)} Coverage rises from 1,637 papers in 2010 to 22,167 in 2025. NeurIPS 2026 is absent and other 2026 lists are partial. \textbf{b)} The width of each band is proportional to its share of 5,519,091 references. The middle band counts links to outside identifiers with metadata rows, including rows with incomplete fields.}{fig:corpus}
+
+\subsection{What the graph misses}
+The 5,519,091 links point either to core papers or to 635,182 distinct outside identifiers. Together these make 766,037 nodes. An outside paper may receive many links even though we have no bibliography for it. The release contains metadata rows for all 277,741 outside papers cited by at least two core papers. Only some of those rows contain enough information for a dated search.
+
+Restricting a draft recommender to the core would exclude 55.2\% of recorded links before scoring. For example, the Transformer paper has 39 recorded references, of which 17 are in the core. We therefore admit usable outside papers for draft recommendations. For the other two tasks we keep the core boundary so that every ranked paper comes from a venue list.
+
+\sublead{Dates and direction.} We observed 7,949 internal links pointing to a later publication year. A preprint may precede its formal publication. We retain the source records and apply a time rule separately for each analysis.
+
+\clearpage
+\subsection{Three analysis populations}
+The source files and the sets used for evaluation differ. \tab{population} gives the population for each result. Counts in the first row come from the graph team's earlier export, which contained 3,287 JMLR papers. The shared release has 3,448. The other seven venue totals agree. Matching totals alone cannot establish which individual records changed.
+
+\tableblock{tab:population}{
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Population} & \textbf{Papers} & \textbf{Citation links} & \textbf{Last year}\\
+\midrule
+Graph export, before cleaning & 130,694 & 5,510,628 & 2026\\
+Graph snapshot, internal & 111,844 & 2,096,024 & 2025\\
+Draft search, including outside papers & 390,181 & 5,014,467 & 2026\\
+Topic search, core only & 130,855 & 2,474,686 & 2026\\
+\bottomrule
+\end{tabularx}}{The graph export counts all references, including outside targets. The next three rows count edges between nodes admitted to each analysis.}
+
+\sublead{Foundational ranking.} The graph study used MinHash locality-sensitive hashing to find possible duplicates and cosine similarity to check them. Merging 14 records left 130,680 core nodes. Excluding 18,836 papers from 2026 left 111,844 through 2025. Of these, 39,827 were too recent and a further 28,609 had fewer than five incoming citations. The remaining 43,408 papers form the global ranking population.
+
+\sublead{Draft search.} We remove markup, URLs and citation commands, normalize mathematical text and collapse whitespace. We drop corpus abstracts shorter than 15 words and truncate those longer than 500. We keep a title when its abstract is missing and retain short text entered by a user. Candidates need an ID, a valid year and usable text.
+
+Of 277,741 outside records, 260,217 passed these checks. Exact matches of normalized title and abstract within one year were merged, retaining the earlier record. This gives
+\[
+  130{,}855 + 260{,}217 - 891 = 390{,}181\ \text{papers}.
+\]
+Of these, 259,328 are outside-only candidates and 105,928 lack a usable abstract. After remapping IDs, we remove self-links, duplicate edges, unknown targets and targets published after the citing record. We preserve the original citing year when merging versions.
+
+\sublead{Topic search.} We index core titles and available abstracts and count incoming core links directly. This search describes the full collection at indexing time. It can include papers and links that appeared after a survey was written.
+
+\subsection{Splitting the draft experiment by time}
+The 130,853 core representatives are potential queries. We require at least one valid reference for training and five for validation or testing. Outside papers can be recommended but never become queries.
+
+\tableblock{tab:splits}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textbf{Split} & \textbf{Years} & \textbf{Queries} & \textbf{Median refs.} & \textbf{Pairs} & \textbf{Positive pairs}\\
+\midrule
+Training & Through 2021 & 45,804 & 33 & 13,255,490 & 1,613,043\\
+Validation & 2022--23 & 21,660 & 48 & 4,305,402 & 415,377\\
+Test & 2024--26 & 48,329 & 45 & 9,627,784 & 838,035\\
+\bottomrule
+\end{tabular*}}{The 115,793 selected queries produce 27,188,676 pairs. The median uses the full eligible bibliography. Positive pairs in validation and test count only references retrieved.}
+
+\clearpage
+\section{Problem formulation}
+Let $p_i$ have title and abstract text $x_i$, year $y_i$ and a list of reference IDs. Write $i\to j$ when $p_i$ cites $p_j$. The adjacency matrix has $A_{ij}=1$ for this link and zero otherwise. The incoming count $d^-(j)=\sum_i A_{ij}$ measures how often other papers cite $j$ in the chosen graph. \fig{views} shows what each task can see.
+
+\plate{views}{Three uses of a six-paper example. \textbf{a)} Paper F lies after the cutoff. A and B each receive two visible citations. \textbf{b)} We save Q's references to B and D as labels and hide every link touching Q. \textbf{c)} A free-text query has no node to hide. The topic index can use links from F as well.}{fig:views}
+
+\subsection{Rank foundational papers}
+Given an observation year $T$, restrict the core graph to papers dated at most $T$. Retain only edges whose endpoints survive. We seek a score for each paper with enough time and evidence to assess its influence. For the main analysis,
+\begin{equation}
+  E_T=\{i:y_i\leq T-2,\ d_T^-(i)\geq 5\},\qquad T=2025 .
+\end{equation}
+The output is an ordered list over $E_T$ and a second score relative to contemporaries. We evaluate these scores against forms of recognition that played no role in the scoring weights.
+
+\subsection{Recommend references for a draft}
+Given draft $Q$ and cutoff $t_Q$, let $V_Q$ contain all prepared papers except $Q$ with $y_i\leq t_Q$. Let $\tau_{Qj}$ be the publication year attached to an observed citation. The held-out target and the graph for search are
+\begin{equation}
+ Y_Q=\{j\in V_Q: Q\to j,\ \tau_{Qj}\leq t_Q\},\qquad
+ G_Q=(V_Q,\{i\to j:i,j\in V_Q,\ \tau_{ij}\leq t_Q\}).
+\end{equation}
+From $x_Q$ and $G_Q$ we retrieve $C_Q\subseteq V_Q$, then order up to ten members. We allow same-year candidates because the data do not establish their exact order of availability.
+
+\subsection{Select a reading list}
+Given a short topic $q$ and a budget $k=15$, return distinct core papers from a pool of 750. Let $P_q(i)$ denote the set of survey paths assigned to paper $i$. A good list covers several paths with distinct papers. Those assignments are available for evaluation only. At search time we use text relevance and citation prominence as proxies.
+
+\clearpage
+\section{Methods}
+\subsection{Tracing influence through a network}
+A citation points backward from the citing paper to a reference. To trace the spread of an idea, we reverse the arrows. Before reversal we discard links to later years and break same-year cycles using strongly connected components. In the 2025 snapshot, 2,096,024 citation edges give 2,080,207 edges in the resulting directed acyclic graph.
+
+\plate{credit}{A worked example with four papers. \textbf{a)} D cites B and C, both of which cite A. \textbf{b)} Arrows now point from a referenced paper to a citing paper. Edge labels give normalized weights. Numbers beside nodes give received credit. \textbf{c)} Orange adds the indirect contribution to A. \textbf{d)} Two of three illustrative tests identify a strong edge from D's bibliography.}{fig:credit}
+
+\sublead{Evidence on a link.} For each reference we check three signals. Its text cosine must reach the 75th percentile within the citing bibliography, the Jaccard overlap of reference sets must reach 0.05, or the Jaccard overlap of extracted terms must reach 0.10. Jaccard overlap is intersection size divided by union size. Missing bibliographies make the second test unavailable. Two positive tests give a strong provisional label, one gives an intermediate label and zero gives a weak label.
+
+LightGBM learns to predict these provisional labels in five folds grouped by the cited paper. The prediction for an edge comes from a model trained on the other groups. We combine the three class probabilities with weights $0.20$, $0.65$ and $1.00$, then normalize across each citing paper's references. An edge counts as strong for reach if either its provisional or predicted class is strong. The rule alone marked 563,326 links. The union marked 563,489.
+
+\sublead{Credit from later papers.} Let $w_{vu}$ be the normalized weight of citation $v\to u$ on a retained link. Paper $u$ receives direct credit and half the credit its citers received,
+\begin{equation}
+ f(u)=\sum_{v:\,v\to u} w_{vu}\bigl(1+0.5 f(v)\bigr).
+\end{equation}
+In \fig{credit}, $f(D)=0$. The two references of D give $f(B)=0.6$ and $f(C)=0.4$. Thus $f(A)=1+0.5(0.6)+1+0.5(0.4)=2.5$. This calculation gives partial credit to distant work without counting D as another direct citation of A.
+
+\clearpage
+\subsection{Scoring papers of different ages}
+We distinguish \emph{authority}, the standing of a paper in the network, from \emph{foundation}, the breadth and persistence of its later use. For any component $z$ and comparison set $S$, define $r_S(z_i)$ as the ascending rank of $z_i$ divided by the number of available values in $S$. Ties receive their mean rank. High values give high percentiles.
+
+\plate{scoring}{Illustrative inputs for one paper. \textbf{a)} Multiply each component percentile by the weight below it. \textbf{b)} The two weighted sums contribute equally to the global score. \textbf{c)} The cohort variant changes the reference set. The window variant restricts the observation period and replaces the component list.}{fig:scoring}
+
+\sublead{Global score.} The authority vector $a_i$ contains percentiles for indegree, PageRank with damping 0.85, HITS authority and undirected core number. HITS rewards papers cited by good hubs~\cite{kleinberg}. Core number measures how densely connected a neighborhood the paper can belong to after repeatedly removing low-degree nodes.
+
+The foundation vector $b_i$ contains the dispersion of citing-paper embeddings, the number of distinct later citing years, the number of distinct papers reachable within three strong steps and the credit $f(i)$. We combine available components, renormalizing weights when necessary. With all eight present, the calculation is
+\begin{equation}
+ S_i=\tfrac12(0.20,0.35,0.35,0.10)\,a_i+
+     \tfrac12(0.30,0.30,0.20,0.20)\,b_i .
+\end{equation}
+
+\sublead{Cohort score.} We project TF--IDF text vectors into 128 dimensions by truncated singular value decomposition (SVD). We fit $k$-means with 20 groups on core papers with abstracts of at least 50 characters. We recompute component percentiles within publication year and topic when at least 30 eligible papers share the group. For smaller groups we use the year alone. The joint rule covers 42,614 of 43,408 eligible papers.
+
+\sublead{Five-year score.} We require five complete years after publication and at least five citations in that interval, leaving 21,941 papers. The authority half averages total and strong citation percentiles. The foundation half averages breadth, citing years and three-step reach. This gives a 2020 paper and a 2012 paper equal observation time.
+
+\clearpage
+\subsection{Retrieving candidates for a draft}
+We first save the bibliography as $Y_Q$, then remove the query and its incident edges. We fit the vocabulary, inverse document frequencies and a 256-dimensional SVD on 242,217 papers dated through 2021. Later queries use the frozen transformations. Earlier training queries share this vocabulary, so it may include terms that appeared later within training.
+
+\plate{retrieval}{A four-paper example of text fusion and a partial view of expansion. \textbf{a)} Each pair gives a paper's positions in the two lists. B narrowly beats C after summing reciprocal ranks. \textbf{b)} Three of the seeds are shown. B and C both cite X. Following citations from X or Y also reaches Z. Previously retrieved papers cannot occupy a second slot.}{fig:retrieval}
+
+\sublead{Text neighbors.} BM25+ scores lexical matches. The cosine of normalized SVD vectors measures similarity in the lower-dimensional space. Each channel contributes up to 300 positive matches. We use one-based ranks $r_m(i)$ in the channels $m$ that returned $i$ and compute
+\begin{equation}
+ u_i=\sum_{m:\,i\text{ returned by }m}\frac{1}{60+r_m(i)} .
+ \label{eq:rrf}
+\end{equation}
+The largest 100 sums form the text list. In \fig{retrieval}, B scores $1/63+1/61$ while C scores $2/62$. Either channel can contribute even if the other missed the paper.
+
+\sublead{Citation neighbors.} We start a personalized PageRank walk at the first 15 text results. At each step it follows references with probability 0.85 and otherwise restarts from a seed. We prioritize candidates cited by at least two seeds, then sort by walk score and seed support. The graph can add up to 100 papers absent from the text list.
+
+The first ten text results serve a second purpose as \emph{anchors}. For candidate $i$, let $h_i$ be the sum of nonnegative draft-to-anchor SVD cosines over anchors citing $i$. This gives more weight to references from close text neighbors. Ranking directly by $h_i$ gives our graph baseline.
+
+\clearpage
+\subsection{Learning which references to put first}
+We form training groups from all eligible references of each draft, including those missed in retrieval. For each positive we attempt to draw three lexical, four structural and two random negatives. A negative is absent from the observed bibliography and could still be a useful paper. We remove duplicates. For validation and testing we keep exactly the retrieved lists, including retrieval failures.
+
+\plate{blend}{Three illustrative candidate pairs for a single draft. \textbf{a)} Each row enters the learner with 16 measured and eight derived inputs. \textbf{b)} The two rows of boxes show model scores and log anchor support before and after scaling. A beats B because its anchor support is stronger. The final step considers diversity among the highest-scoring papers.}{fig:blend}
+
+\sublead{Features.} Seven text features combine lexical scores, SVD, term overlap and three dense cosines. We encode full text and two abstract segments with BGE-small-en-v1.5~\cite{bge}. The first 40\% of words approximate the problem and the rest approximate the method. The dense scores compare full texts, draft problem with candidate method, and the two method segments. They enrich existing rows without changing retrieval.
+
+Six graph features measure support from anchors, its degree-adjusted form, personalized PageRank, co-citation overlap, age-weighted centrality and recent citation velocity. Two age terms and venue or domain agreement complete the 16 inputs. Eight derived features include within-query ranks and interactions. The released seminal annotation is empty. Its local proxy combines centrality and velocity, independently of the foundational ranking.
+
+\sublead{Learning and fusion.} LambdaMART fits boosted trees to improve the ordering within each query~\cite{burges}. Validation selected iteration 508. Write $L_i$ for its output and $g$ for min--max scaling within the query, with a constant input mapped to zero. Validation selected
+\begin{equation}
+ H_i=0.25\,g(L_i)+0.75\,g\bigl(\log(1+h_i)\bigr).
+\end{equation}
+Starting with the top 25 by $H_i$, we greedily choose ten. A small bonus rewards an uncovered role and a penalty discourages nearly identical profiles. Roles use proxies for prominence, recent growth, method overlap and background. The profiles combine dense similarity, term overlap, centrality and age.
+
+\clearpage
+\subsection{Building a topic reading list}
+A short phrase contains much less information than a draft abstract. We use two searches over the entire core. A BM25 index scores distinct query terms against titles and abstracts. MiniLM~\cite{minilm} maps the same texts and the query to unit vectors of dimension 384, using at most 256 tokens. Their dot product is cosine similarity.
+
+\plate{topic}{Topic search. \textbf{a)} Combine the full semantic ranking and all positive keyword matches using Equation~\eqref{eq:rrf}. The letters denote example papers. \textbf{b)} Normalize the two signals over the same 750 papers, add them and take the highest 15. The paper Z illustrates how a lower-ranked text match can enter the final list.}{fig:topic}
+
+\sublead{Relevance and prominence.} Let $C$ be the top 750 by fused score $u_i$ and $c_i$ the number of distinct core papers citing $i$. We compute relevance $R_i$ and citation importance $I_i$ as follows.
+\begin{equation}
+ R_i=\frac{u_i}{\max_{j\in C}u_j},\qquad
+ \ell_i=\log(1+c_i),\qquad I_i=\frac{\ell_i-\min_{j\in C}\ell_j}{\max_{j\in C}\ell_j-\min_{j\in C}\ell_j}.
+\end{equation}
+The log reduces the effect of large counts. If every count is equal we assign a common value, one for positive counts and zero otherwise. The final score is $R_i+I_i$. Ties use ascending paper ID. The score contains no explicit reward for covering a new direction.
+
+\sublead{Choosing the pool.} On Zhu development we compared depths of 75, 200, 750 and 1,500, two citation weights and additive or multiplicative combinations. Pool recall rose from 23.5\% to 55.5\% across these depths. Our selection criterion combined mean matched directions with one quarter of mean hits. Among settings close to the best, we favored those recovering the Transformer example, then higher mean topic cosine. This preference matters because a pool of 200 would remove the example before reranking.
+
+\sublead{The trade-off.} The selected rule obtained 1.718 on the development criterion and a mean query--paper cosine of 0.500. The largest criterion value, 1.766, came from a capped 1,500-paper rule with citation weight two. Its mean cosine was lower at 0.484. We retained the 750-paper rule for the survey comparison.
+
+\clearpage
+\input{results}
+\end{document}

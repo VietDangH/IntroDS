@@ -176,3 +176,29 @@ def test_enrich_existing_pairs_only_changes_dense_columns_and_recovers_tail(tmp_
     assert after == {p.name: p.read_bytes() for p in output.glob("*_pairs.csv")}
     with pytest.raises(ValueError, match="separate"):
         enrich_dataset(source, vectors, source)
+
+
+def test_enrichment_keeps_candidates_and_non_dense_columns(tmp_path, monkeypatch):
+    from f4.config import Config
+    from f4.dataset import draft_candidates
+    from f4.index import build_index
+
+    prep, index = tmp_path / "prep", tmp_path / "index"
+    make_prepared(prep)
+    (prep / "config.json").write_text(json.dumps(Config(svd_dim=2).to_dict()), encoding="utf8")
+    build_index(prep, index)
+    draft = tmp_path / "paper.json"
+    draft.write_text(json.dumps(dict(paperId="new", year=2024, title="Query paper",
+                                     abstract="We propose a query method.")), encoding="utf8")
+    monkeypatch.setattr("f4.dense._default_encoder", lambda *args: FakeEncoder())
+    def rows(enrich):
+        out = tmp_path / ("enriched" if enrich else "plain")
+        draft_candidates(prep, index, draft, out, enrich=enrich)
+        with (out / "candidate_features.csv").open(encoding="utf-8-sig") as stream:
+            return list(csv.DictReader(stream))
+    before, after = rows(False), rows(True)
+    assert len(before) == len(after) > 0
+    for a, b in zip(before, after):
+        for col in DENSE_COLUMNS:
+            assert a.pop(col) == "" and np.isfinite(float(b.pop(col)))
+        assert a == b

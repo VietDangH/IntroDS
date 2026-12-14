@@ -1,0 +1,110 @@
+{
+  "by_venue": {
+    "AAAI": 23372,
+    "CVPR": 22753,
+    "ECCV": 9895,
+    "ICCV": 9487,
+    "ICLR": 15427,
+    "ICML": 19473,
+    "JMLR": 3448,
+    "NeurIPS": 27000
+  },
+  "by_year": {
+    "2010": 1637,
+    "2011": 1605,
+    "2012": 1912,
+    "2013": 1904,
+    "2014": 2226,
+    "2015": 2530,
+    "2016": 2840,
+    "2017": 3632,
+    "2018": 4789,
+    "2019": 6461,
+    "2020": 8416,
+    "2021": 9734,
+    "2022": 10537,
+    "2023": 13889,
+    "2024": 17713,
+    "2025": 22167,
+    "2026": 18863
+  },
+  "core": 130855,
+  "edges": 5519091,
+  "external": 3044405,
+  "internal": 2474686,
+  "later_internal_targets": 7949,
+  "lists": {
+    "cvf": 2952,
+    "dblp": 18159,
+    "jmlr.org": 3448,
+    "paper copilot": 106296
+  },
+  "missing": {
+    "abstract": 1856,
+    "references": 14454
+  },
+  "nodes": 766037,
+  "outside_edges_with_metadata_row": 2686964,
+  "outside_ids": 635182,
+  "outside_rows": 277741,
+  "repeated_outside_without_row": 0,
+  "sha256": {
+    "outside_papers.jsonl": "029169a4bb0cf1d60e6e2426db05605101888ed293d07efddc3ec1e9474e734d",
+    "papers_final.jsonl": "2ea09967d7d9d004e2cfabc8c1421580947d97c9e808783df6add62e8523be2a",
+    "references_final.jsonl": "5beada716673b854b44a5a4ff149bcaf664638bbc888a00532a2d588da8a6852"
+  },
+  "singleton_outside": 357441,
+  "top_core": [
+    {
+      "incoming": 21304,
+      "title": "Deep Residual Learning for Image Recognition",
+      "year": 2016
+    },
+    {
+      "incoming": 14359,
+      "title": "Adam: A Method for Stochastic Optimization",
+      "year": 2015
+    },
+    {
+      "incoming": 13849,
+      "title": "Attention is All you Need",
+      "year": 2017
+    },
+    {
+      "incoming": 11033,
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "year": 2021
+    },
+    {
+      "incoming": 8691,
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "year": 2021
+    },
+    {
+      "incoming": 8494,
+      "title": "Microsoft COCO: Common Objects in Context",
+      "year": 2014
+    },
+    {
+      "incoming": 7569,
+      "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition",
+      "year": 2015
+    },
+    {
+      "incoming": 7357,
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "year": 2022
+    },
+    {
+      "incoming": 7124,
+      "title": "Denoising Diffusion Probabilistic Models",
+      "year": 2020
+    },
+    {
+      "incoming": 6591,
+      "title": "ImageNet classification with deep convolutional neural networks",
+      "year": 2012
+    }
+  ],
+  "uncited_core": 31732
+}

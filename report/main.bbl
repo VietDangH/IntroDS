@@ -1,0 +1,92 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~30, 2017.
+\newblock URL
+  \url{https://papers.nips.cc/paper/7181-attention-is-all-you-need}.
+
+\bibitem[Chen et~al.(2007)Chen, Xie, Maslov, and Redner]{chen}
+P.~Chen, H.~Xie, S.~Maslov, and S.~Redner.
+\newblock Finding scientific gems with {Google's PageRank} algorithm.
+\newblock \emph{Journal of Informetrics}, 1\penalty0 (1):\penalty0 8--15, 2007.
+\newblock URL \url{https://doi.org/10.1016/j.joi.2006.06.001}.
+
+\bibitem[Xu et~al.(2020)Xu, Mariani, L{\"u}, and Medo]{xu}
+Shuqi Xu, Manuel~Sebastian Mariani, Linyuan L{\"u}, and Mat{\'u}{\v s} Medo.
+\newblock Unbiased evaluation of ranking metrics reveals consistent performance
+  in science and technology citation data.
+\newblock \emph{arXiv preprint arXiv:2001.05414}, 2020.
+\newblock URL \url{https://arxiv.org/abs/2001.05414}.
+
+\bibitem[Bhagavatula et~al.(2018)Bhagavatula, Feldman, Power, and
+  Ammar]{bhagavatula}
+Chandra Bhagavatula, Sergey Feldman, Russell Power, and Waleed Ammar.
+\newblock Content-based citation recommendation.
+\newblock In \emph{Proceedings of NAACL-HLT}, pages 238--251, 2018.
+\newblock URL \url{https://aclanthology.org/N18-1022/}.
+
+\bibitem[Cohan et~al.(2020)Cohan, Feldman, Beltagy, Downey, and Weld]{specter}
+Arman Cohan, Sergey Feldman, Iz~Beltagy, Doug Downey, and Daniel Weld.
+\newblock {SPECTER}: Document-level representation learning using
+  citation-informed transformers.
+\newblock In \emph{Proceedings of ACL}, pages 2270--2282, 2020.
+\newblock URL \url{https://aclanthology.org/2020.acl-main.207/}.
+
+\bibitem[Cormack et~al.(2009)Cormack, Clarke, and Buettcher]{rrf}
+Gordon~V. Cormack, Charles L.~A. Clarke, and Stefan Buettcher.
+\newblock Reciprocal rank fusion outperforms {Condorcet} and individual rank
+  learning methods.
+\newblock In \emph{Proceedings of SIGIR}, pages 758--759, 2009.
+\newblock URL \url{https://doi.org/10.1145/1571941.1572114}.
+
+\bibitem[Zhu et~al.(2025)Zhu, Liao, Gu, Huang, Feng, and Qin]{zhu}
+Kun Zhu, Lizi Liao, Yuxuan Gu, Lei Huang, Xiaocheng Feng, and Bing Qin.
+\newblock Context-aware hierarchical taxonomy generation for scientific papers
+  via {LLM}-guided multi-aspect clustering.
+\newblock In \emph{Proceedings of EMNLP}, 2025.
+\newblock URL \url{https://aclanthology.org/2025.emnlp-main.788/}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Zhuang, Jing, Tan, Kong, et~al.]{zhang}
+Ming Zhang, Jiabao Zhuang, Wenqing Jing, Kexin Tan, Ziyu Kong, et~al.
+\newblock {TaxoBench}: Can deep research agents retrieve and organize?
+  {Evaluating} the synthesis gap with expert taxonomies.
+\newblock \emph{arXiv preprint arXiv:2601.12369}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2601.12369}.
+
+\bibitem[Kleinberg(1999)]{kleinberg}
+Jon~M. Kleinberg.
+\newblock Authoritative sources in a hyperlinked environment.
+\newblock \emph{Journal of the ACM}, 46\penalty0 (5):\penalty0 604--632, 1999.
+\newblock URL \url{https://doi.org/10.1145/324133.324140}.
+
+\bibitem[{Beijing Academy of Artificial Intelligence}(n.d.)]{bge}
+{Beijing Academy of Artificial Intelligence}.
+\newblock {BGE-small-en-v1.5} model card.
+\newblock Hugging Face, accessed 14 December 2026, n.d.
+\newblock URL \url{https://huggingface.co/BAAI/bge-small-en-v1.5}.
+
+\bibitem[Burges(2010)]{burges}
+Christopher J.~C. Burges.
+\newblock From {RankNet} to {LambdaRank} to {LambdaMART}: An overview.
+\newblock Technical Report MSR-TR-2010-82, Microsoft Research, 2010.
+\newblock URL
+  \url{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf}.
+
+\bibitem[{Sentence Transformers}(n.d.)]{minilm}
+{Sentence Transformers}.
+\newblock {all-MiniLM-L6-v2} model card.
+\newblock Hugging Face, accessed 14 December 2026, n.d.
+\newblock URL
+  \url{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}.
+
+\end{thebibliography}

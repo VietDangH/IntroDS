@@ -14,7 +14,7 @@ from f4.index import TextIndex, build_index, topk
 from f4.io import Paper, dump_json, write_line
 from f4.prepare import deduplicate, main_rows, prepare
 from f4.sampling import negatives
-from s2_data.clean_for_embedding import clean_rows, embedding_text
+from f4.cleaning import clean_rows, embedding_text
 
 
 def paper(pid, year=2020, text="graph learning attention", venue="V", keywords=("graph",), main=True):

@@ -38,7 +38,11 @@ def verify(index):
     print("All 15 ranked IDs and the reference retrieval rank match.")
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("index", type=Path)
-    verify(parser.parse_args().index)
+    verify(parser.parse_args(argv).index)
+
+
+if __name__ == "__main__":
+    main()

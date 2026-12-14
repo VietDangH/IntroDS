@@ -1,4 +1,4 @@
-"""Read the actual Semantic Scholar files in s2_data without altering them."""
+"""Read the actual Semantic Scholar files in data/raw without altering them."""
 from collections import Counter
 from dataclasses import replace
 import hashlib

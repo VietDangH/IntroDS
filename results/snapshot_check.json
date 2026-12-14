@@ -1,0 +1,19 @@
+{
+  "cutoff": 2025,
+  "nodes": 111992,
+  "edges": 2098555,
+  "eligible": 43484,
+  "award_ids": 47,
+  "award_ids_in_snapshot": 47,
+  "eligible_awards": 46,
+  "citations": {
+    "year_rho": -0.15932,
+    "hits_at_100": 19,
+    "hits_at_500": 29
+  },
+  "pagerank": {
+    "year_rho": -0.60591,
+    "hits_at_100": 21,
+    "hits_at_500": 36
+  }
+}

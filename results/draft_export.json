@@ -1,0 +1,158 @@
+{
+  "config": {
+    "train_end": 2021,
+    "val_end": 2023,
+    "svd_dim": 256,
+    "max_features": 30000,
+    "random_seed": 42,
+    "text_k": 100,
+    "graph_k": 100,
+    "seed_k": 15,
+    "anchor_k": 10,
+    "rrf_k": 60,
+    "min_shared_seeds": 2,
+    "negative_counts": [
+      3,
+      4,
+      2
+    ],
+    "strict_negatives": false,
+    "rank_label_threshold": null,
+    "min_train_refs": 1,
+    "min_eval_refs": 5,
+    "alpha": 0.85,
+    "ppr_tolerance": 1e-08,
+    "ppr_iterations": 250
+  },
+  "splits": {
+    "train": {
+      "queries": 45804,
+      "pairs": 13255490,
+      "positives": 1613043,
+      "shortfalls": 714971,
+      "zero_candidate_queries": [],
+      "queries_without_negatives": [],
+      "stage1_ms_p50": 1270.7336000094074,
+      "stage1_ms_p95": 2285.9439349864256,
+      "snapshot_ms_p50": 459.72995000192896,
+      "snapshot_ms_p95": 1005.1898599995184,
+      "mean_candidate_recall": 0.3920180180288514
+    },
+    "val": {
+      "queries": 21660,
+      "pairs": 4305402,
+      "positives": 415377,
+      "shortfalls": 0,
+      "zero_candidate_queries": [],
+      "queries_without_negatives": [],
+      "stage1_ms_p50": 1664.2923500039615,
+      "stage1_ms_p95": 2259.275474998867,
+      "snapshot_ms_p50": 1128.0089499923633,
+      "snapshot_ms_p95": 1547.0226799981901,
+      "mean_candidate_recall": 0.395250497839934
+    },
+    "test": {
+      "queries": 48329,
+      "pairs": 9627784,
+      "positives": 838035,
+      "shortfalls": 0,
+      "zero_candidate_queries": [],
+      "queries_without_negatives": [],
+      "stage1_ms_p50": 2206.6923000093084,
+      "stage1_ms_p95": 3119.417460002296,
+      "snapshot_ms_p50": 1767.0059000001856,
+      "snapshot_ms_p95": 2490.6224200036377,
+      "mean_candidate_recall": 0.37388239421797287
+    }
+  },
+  "skipped": {
+    "val_insufficient_references": 2764,
+    "train_insufficient_references": 1883,
+    "test_insufficient_references": 10413,
+    "train_query_limit": 0,
+    "val_query_limit": 0,
+    "test_query_limit": 0
+  },
+  "completed_splits": [
+    "train",
+    "val",
+    "test"
+  ],
+  "all_splits_complete": true,
+  "missing_features": {
+    "c13_seminal_probability": 27188676
+  },
+  "elapsed_seconds": 29882.815749700003,
+  "resumed_queries": 97592,
+  "elapsed_scope": "current export session",
+  "workers": 4,
+  "corpus_fingerprint": "465cae429975c82dd2a14c4a1eeb1916bf82e2a271484db60e9c2bb3eed82837",
+  "embedding_backend": "none",
+  "stage1_timing": "Text scoring, RRF, seed PPR, expansion; excludes index fitting, snapshot construction and remaining pair features.",
+  "rank_label_policy": "2=true citation, 1=optional shared-seed weak label, 0=other",
+  "evaluation_policy": "No positive injection and no sampled negatives in val/test; use full ground_truth in queries.jsonl.",
+  "dense_enrichment": {
+    "mode": "feature_only",
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "dimension": 384,
+    "columns": [
+      "c4_dense_cosine",
+      "c5_problem_method_cosine",
+      "c6_method_method_cosine"
+    ],
+    "retrieval": "original Stage 1, candidates, anchors and other features preserved",
+    "role_split": "ceil(40% words) / remaining 60%",
+    "completed_at": "2026-11-09T13:17:06.003336+00:00",
+    "empty_abstract": "problem/method zero vectors; corresponding cosine is 0",
+    "verification": "All non-dense cells and row order compared with source CSVs",
+    "files": {
+      "train": {
+        "source": {
+          "bytes": 3428192212,
+          "sha256": "97519fc0373a74dcf2d4ced0eb84b8e40a675f829cb748a17ea69fa06f1da6e8"
+        },
+        "rows": 13255490,
+        "source_offset": 3428192212,
+        "output_offset": 4011907812,
+        "status": "complete",
+        "ready": true,
+        "output": {
+          "bytes": 4011907812,
+          "sha256": "c8acc53bb394403cf4cba2d0fd05e720b9a5239e9d370ad16fee3c28924e20b5"
+        }
+      },
+      "val": {
+        "source": {
+          "bytes": 1235006217,
+          "sha256": "4c5f8ae31ea0733c9519460151adfe711952cc7f560765ad62dcc308be0306b4"
+        },
+        "rows": 4305402,
+        "source_offset": 1235006217,
+        "output_offset": 1449386573,
+        "status": "complete",
+        "ready": true,
+        "output": {
+          "bytes": 1449386573,
+          "sha256": "83712d160435a2ac732001f1fce4295188557c15f65afb95b431da59a1f7450e"
+        }
+      },
+      "test": {
+        "source": {
+          "bytes": 2780719855,
+          "sha256": "ec17c12d087adc59f1295912bdf86e74432e6e6eee459f0f6b8bf098233302c4"
+        },
+        "rows": 9627784,
+        "source_offset": 2780719855,
+        "output_offset": 3269770235,
+        "status": "complete",
+        "ready": true,
+        "output": {
+          "bytes": 3269770235,
+          "sha256": "cb37635c93f53f776609fd7acea005b4e5e46152b6239e94a332f149733a3d8d"
+        }
+      }
+    }
+  },
+  "feature_embedding_backend": "precomputed_dense"
+}

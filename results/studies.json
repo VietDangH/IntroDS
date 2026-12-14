@@ -1,0 +1,41 @@
+{
+  "foundation": {
+    "source": "68a0d4a:report/F3.tex, 13 December run at observation year 2025",
+    "raw": 130694, "clean": 130680, "visible": 111844, "eligible": 43408,
+    "window": 21941, "citation_edges": 2096024, "flow_edges": 2080207,
+    "signal_positive": 563326, "strong": 563489,
+    "year_rho": {"Citations": -0.1594, "PageRank": -0.6061, "HITS": 0.0676, "Global": -0.4501, "Cohort": -0.0018, "Window": 0.1485},
+    "award_n": 46,
+    "award_recall": {"Citations":[0.413,0.630], "PageRank":[0.457,0.783], "Authority":[0.413,0.565], "Foundation":[0.435,0.674], "Global":[0.457,0.674]},
+    "auc_macro": {"Citations":[0.5893,0.5665,0.6128],"PageRank":[0.6091,0.5877,0.6313],"Global":[0.5921,0.5680,0.6161],"Cohort":[0.6077,0.5831,0.6293],"Window":[0.5827,0.5579,0.6081]}
+  },
+  "draft": {
+    "source": "14db13a:citation_predict_EXPERIMENT.ipynb, cells 8, 10, 12, 13, 15 and the F4 paper, Tables 1-5",
+    "nodes": 390181, "edges": 5014467, "main": 130853, "outside": 259328,
+    "pairs": 27188676, "test_with_hits": 48004, "test_no_hits": 325,
+    "alpha": [0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.6],
+    "validation_ndcg": [0.4385,0.4389,0.4385,0.4376,0.4355,0.4332,0.4299,0.4226],
+    "test_columns": ["NDCG@10", "MRR", "candidate Recall@10", "MAP@20"],
+    "test": {
+      "BM25+": [0.2252,0.4845,0.1220,0.0957],
+      "Logistic": [0.2997,0.5234,0.1670,0.1516],
+      "Forest": [0.3331,0.5739,0.1724,0.1665],
+      "RankSVM": [0.2634,0.4517,0.1555,0.1360],
+      "XGBoost": [0.3591,0.6109,0.1873,0.1836],
+      "LambdaMART": [0.3603,0.6156,0.1890,0.1838],
+      "Anchor": [0.3844,0.6096,0.1930,0.2123],
+      "Hybrid": [0.4039,null,null,null],
+      "Final": [0.4041,0.6463,0.2086,0.2245]
+    }
+  },
+  "topic": {
+    "source": "388f2f3:final_report.md Tables 1-4, A1-A2",
+    "methods": ["BM25","MiniLM","Fusion","Citations","Final"],
+    "panels": ["Zhu test","Zhang full","Reduced"],
+    "matches": [[0.845,1.161,1.232,1.297,2.065],[0.605,0.880,0.908,1.036,1.726],[0.375,0.583,0.625,0.250,0.833]],
+    "delta_fusion": [[0.833,0.508,1.189],[0.818,0.576,1.085],[0.208,0,0.417]],
+    "delta_citations": [[0.768,0.322,1.232],[0.689,0.336,1.053],[0.583,0.250,0.958]],
+    "development_depth": [75,200,750,1500], "pool_recall": [23.5,31.1,46.6,55.5],
+    "utility_one": [1.564,1.728,1.718,1.687], "utility_two": [1.513,1.678,1.488,1.428]
+  }
+}

@@ -93,11 +93,15 @@ def prepare(source, dest, device="cpu", batch_size=128):
         folder.rename(dest)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("dest", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--batch-size", type=int, default=128)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     prepare(args.source, args.dest, args.device, args.batch_size)
+
+
+if __name__ == "__main__":
+    main()

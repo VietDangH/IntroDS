@@ -10,10 +10,10 @@ from .dense import DEFAULT_MODEL, DEFAULT_REVISION, run_dense_job
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="F4 part 1: prepare data, retrieve candidates, extract features")
+    parser = argparse.ArgumentParser(description="Build a citation index, train on grouped pairs and rank draft references")
     commands = parser.add_subparsers(dest="command", required=True)
-    prep = commands.add_parser("prepare", help="Normalize s2_data and create a timestamped graph")
-    prep.add_argument("--data-dir", type=Path, default=Path("s2_data"))
+    prep = commands.add_parser("prepare", help="Normalize data/raw and create a timestamped graph")
+    prep.add_argument("--data-dir", type=Path, default=Path("data/raw"))
     prep.add_argument("--out", type=Path, default=Path("artifacts/f4/prepared"))
     prep.add_argument("--train-end", type=int, default=2021)
     prep.add_argument("--val-end", type=int, default=2023)
@@ -70,9 +70,21 @@ def main(argv=None):
     draft.add_argument("--out", type=Path, default=Path("artifacts/f4/draft"))
     draft.add_argument("--embeddings", type=Path)
     draft.add_argument("--draft-embeddings", type=Path)
+    draft.add_argument("--enrich", action="store_true",
+                       help="Compute BGE features after retrieval, matching the study training data")
+    draft.add_argument("--device", choices=("cuda", "cpu"), default="cpu")
+    rank = commands.add_parser("rank", help="Rank one candidate CSV with anchor support or fitted LambdaMART")
+    rank.add_argument("csv", type=Path)
+    rank.add_argument("--model", type=Path)
+    rank.add_argument("--alpha", type=float, default=0.25)
+    rank.add_argument("--allow-sparse", action="store_true")
+    rank.add_argument("-k", type=int, default=10)
     args = parser.parse_args(argv)
     try:
-        if args.command == "prepare":
+        if args.command == "rank":
+            from .rerank import rank_draft
+            report = rank_draft(args.csv, args.model, args.alpha, args.k, args.allow_sparse)
+        elif args.command == "prepare":
             config = Config(train_end=args.train_end, val_end=args.val_end, svd_dim=args.svd_dim,
                             max_features=args.max_features, random_seed=args.seed)
             report = prepare(args.data_dir, args.out, config, args.limit_main, args.limit_outside,
@@ -99,7 +111,7 @@ def main(argv=None):
                                    chunk_size=args.chunk_size)
         else:
             report = draft_candidates(args.prepared, args.index, args.draft, args.out,
-                                      args.embeddings, args.draft_embeddings)
+                                      args.embeddings, args.draft_embeddings, enrich=args.enrich, device=args.device)
         print(json.dumps(report, ensure_ascii=False, indent=2))
     except (ValueError, FileNotFoundError, RuntimeError) as exc:
         parser.exit(2, f"Error: {exc}\n")

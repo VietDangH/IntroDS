@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import re
 
-from s2_data.clean_for_embedding import clean_abstract, clean_rows, clean_text
+from f4.cleaning import clean_abstract, clean_rows, clean_text
 
 
 def jsonl(path):
