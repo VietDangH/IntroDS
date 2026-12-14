@@ -2,68 +2,86 @@
 \input{metadata}
 \input{report-style}
 \begin{document}
-\opening{We studied how citations can help researchers choose what to read and what to cite. Our collection contains 130,855 papers from eight machine learning venues.
+\opening{Researchers often find papers to read by following references from one paper to the next. We studied how to use these links to find influential work, suggest references for a draft and build a reading list on a topic. We started with 130,855 papers from eight machine learning venues.
 
-We compared two ways of finding papers that had a lasting influence on the field. Of the 46 Test-of-Time award winners we studied, 29 ranked among the 500 most cited papers. PageRank also takes indirect links into account by following chains of references. It placed 36 winners in the top 500.
+By the end of 2025, 43,408 papers were at least two years old and had received at least five citations. To find influential work, we ranked these papers twice. We first ranked the papers by citation count, the number of other papers that cited each one. We then ranked them by PageRank, which estimates how often a reader following references would reach each paper. Of the 43,408 papers, 46 had won Test-of-Time awards for their lasting influence. We counted how many winners appeared near the top of each list. The top 500 by citation count included 29 of the 46 winners. The top 500 by PageRank included 36, seven more.
 
-To test how well we could suggest references for a draft, we hid the bibliographies of published papers. We used each paper's title and abstract to find similar work, then looked up the sources those authors cited. We counted a hidden reference only if the source was in our collection and had appeared by the year of the draft. On average, our search found 37\% of those references.
+To test how well we could suggest references for a draft, we hid the bibliographies of published papers. For each draft, we searched for papers with similar titles and abstracts and followed their references. This gave us up to 200 candidates. We compared the candidates with the hidden bibliography, counting only sources in our collection published by the draft year. The search found 37\% of these references on average. We then ranked the candidates to choose ten suggestions.
 
-We also built reading lists of 15 papers for people new to a topic. We counted how many sections of a survey on that topic cited at least one paper on each list. On average, lists based on both text similarity and citation counts covered more subtopics than lists based on text alone.}
+To measure how well a reading list covers a topic, we used the sections of a published survey on that topic. We made two lists of 15 papers from the same 750 candidates. For the first list we chose the closest text matches. For the second we also considered how often other papers cited each candidate. We counted a section as covered if it cited at least one paper on the list. On average, the lists that used citation counts covered more sections.}
 
 \section{Introduction}
-Suppose a student wants to read the paper that introduced the Transformer. The student searches for \sample{Attention Transformer} and plans to read the first 15 results. When we searched titles and abstracts, the original paper, \emph{Attention Is All You Need}~\cite{attention}, ranked 699th. Taking citation counts into account moved it to 11th.
+Suppose a student is learning about Transformers. The student wants to read the paper that introduced the model, understand how it grew out of earlier work and see how other researchers have used it since. The student starts with a search for \sample{Attention Transformer}. The difficulty is deciding which of the many results to read first.
 
-\plate{attention}{Citations among the 15 results and across the collection. \textbf{a)} A filled cell means the paper in that row cites the paper in that column. \textbf{b)} Each point counts the filled cells in one column. \textbf{c)} Across all eight venues, the bars count citations to the Transformer paper by year. The 2026 data are incomplete.}{fig:attention}
+Vaswani et al. introduced the Transformer in \emph{Attention Is All You Need}~\cite{attention}. To understand why the paper became influential, we can look at the later papers that cite it. To learn what the authors built on, we can turn to the references they listed in 2017. To explore the subject today, we might want to read the original paper alongside a few that apply its ideas to different problems.
 
-The first row of \fig{attention}a shows that the top result cites five papers on the list. The orange column shows that all 14 other papers cite the Transformer paper.
+These uses of a bibliography lead to three different tests of a search method. A paper can deserve a place in a history of machine learning yet have little to do with the experiment an author is writing about. And a student with time for only 15 papers might prefer a list that covers several approaches to a list of 15 closely related papers on the same approach.
 
-To rank the Transformer paper, we counted all 13,849 citations it received across the collection. The 14 citations within the list show that the student could also start with any other result and find the original paper in its bibliography.
+\tableblock{tab:tasks}{
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{32mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Reader's goal} & \textbf{What we return} & \textbf{How we judge the result}\\
+\midrule
+Find influential work & A ranking of papers published by a given year & Count award winners near the top of the ranking.\\[4pt]
+Find references for a draft & Up to ten suggestions based on the draft's title, abstract and year & Compare the suggestions with the sources the authors actually cited.\\[4pt]
+Explore a topic & A list of 15 papers for a short search phrase & Check how many subtopics in a published survey the list covers.\\
+\bottomrule
+\end{tabularx}}{For the first task we compare rankings of an entire field. For the other two tasks, the best papers depend on the draft or the topic the reader gives us.}
 
 \clearpage
-\subsection{Three ways researchers use citations}
-A citation connects two papers. If B cites A, a reader of B can follow the reference back to A. A reader of A can go in the other direction and look for later work that cites A. The direction a reader takes depends on what they want to find.
+\subsection{Finding the paper that introduced the Transformer}
+Consider the student's first search. We typed \sample{Attention Transformer} and ranked the papers by how well their titles and abstracts matched the phrase. \emph{Attention Is All You Need} came 699th. A student who read only the first 15 results would have missed the very paper they were looking for.
 
-\plate{overview}{Three searches using the same five papers. An arrow from B to A means B cites A. Each dark square in the first two panels represents one arrow. \textbf{a)} Adding up a column counts citations to a paper. \textbf{b)} We hide E's links and look up the references of D, the paper whose text most resembles E. \textbf{c)} We add two scores for each paper to choose what to read on a topic.}{fig:overview}
+We kept the first 750 text matches and gave each paper a second score based on how often other papers in the collection cited it. We then added the text and citation scores and sorted the same 750 papers again. The Transformer paper moved from 699th to 11th, bringing it into the student's reading list.
 
-\sublead{Finding influential work.} A researcher tracing the history of a method wants to know which papers other researchers built on. In \fig{overview}a, two papers cite A and two cite B. Counting citations gives them the same rank. Now consider D. It cites B, which in turn cites A. A reader of D can reach A even though D never cites it directly. PageRank takes these indirect connections into account. We test whether this helps us find papers that later received awards for lasting contributions.
+\plate{attention}{The first 15 papers after we included citation counts. \textbf{a)} A filled cell means the paper in that row cites the paper in that column. \textbf{b)} Each point counts the filled cells in one column. \textbf{c)} Each bar counts citations to the Transformer paper from the entire collection in one year. The hatched bar covers only part of 2026.}{fig:attention}
 
-\sublead{Finding references for a draft.} An author may know which problem an earlier paper solved without knowing its title or the names of its authors. A useful place to start is the reference list of a paper on the same problem. In \fig{overview}b, suppose we have the text of draft E. Its closest match is D, which cites B and C. We would suggest B and C to the author.
+\sublead{Reading a row.} The paper at rank 1 is \emph{FLatten Transformer}, published in 2023. Its authors cite five of the other papers on our list. In the first row of \fig{attention}a, the five filled cells lie in columns 2, 7, 11, 13 and 14. Column 11 corresponds to the original Transformer paper.
 
-We can test this idea by hiding the references of a published paper and treating it as a draft. When we reveal E's references, we see B and D. We found B through D's bibliography but missed D itself. This is why we recommend papers from both the text search and the bibliographies we find.
+\sublead{Reading a column.} Now follow column 11 down the page. Every row except row 11 contains a citation to the original paper. That gives the orange point in \fig{attention}b a height of 14. A student could start with any of the 14 other papers and reach the original through its bibliography.
 
-\sublead{Choosing a reading list.} Someone new to a subject may want to read about several approaches. The first few results of a text search can all describe the same one. We test whether giving widely cited papers a higher rank helps readers see more of the subject. We judge the result by checking which sections of a published survey cite papers on our list.
+\sublead{The count used for ranking.} Before selecting the 15 papers, we counted the citations the Transformer paper had received across all eight venues. The bars in \fig{attention}c add up to 13,849. We used that count to rank the paper. We could count the 14 citations within the reading list only after we had chosen the list.
 
-In \fig{overview}c, C is the closest text match. A is almost as close and has more citations. Adding the two scores puts A first at $0.90+1.00=1.90$ and C second at $1.00+0.63=1.63$. B has as many citations as A, but its weaker text match leaves it third at $0.20+1.00=1.20$. Section~\ref{sec:topic} shows how we calculate both scores.
+The same figure tells us little about what the authors of the original paper read. Row 11 is empty because every other paper on this list appeared after 2017. To find the earlier work, we need to follow the original paper's references beyond these 15 results.
+
+\clearpage
+\subsection{Following a citation in either direction}
+We can see the difference between the three tasks with just five papers. In \fig{overview}, the arrow from B to A means that B cites A. To find what B's authors read, we follow the arrow toward A. To find later work that drew on A, we start at A and trace the arrow back to B.
+
+\plate{overview}{Three searches on five papers. Each dark cell in the first two tables represents one arrow. \textbf{a)} We count arrows into each paper. \textbf{b)} We hide E's links and use the bibliography of a paper with similar text. \textbf{c)} We give each paper a score for how well it fits a topic and a score for how often other papers cite it.}{fig:overview}
+
+\sublead{Finding influential papers.} A receives two citations, from B and C. B also receives two, from D and E. By citation count, A and B tie. But a reader starting at D has two ways of reaching A. One path goes through B and the other through C. The reader can therefore encounter A without ever seeing a direct citation from D to A. PageRank lets us include these indirect paths. We calculate what happens to the tie in Section~\ref{sec:influence}.
+
+\sublead{Suggesting references for E.} Imagine that E is a draft. We have its title and abstract but cannot see its bibliography. We search for papers with similar text and find D. Row D tells us that its authors cited B and C, so we now have three possible suggestions. We found D by comparing texts and B and C by following references.
+
+When we uncover E's own bibliography, we find B and D. A search that returned only the closest text match would have found D and missed B. Returning only D's references would have found B and missed D. Keeping the results of both searches lets us suggest both sources. Section~\ref{sec:draft} explains how we learn to put likely references ahead of the other suggestions.
+
+\sublead{Choosing two papers on a topic.} For this small example, suppose a reader has time for two papers. C matches the topic most closely, followed by A. But A has two citations and C has only one. The numbers in \fig{overview}c put both kinds of evidence on a scale from zero to one.
+
+Adding the two scores gives A a total of $0.90+1.00=1.90$ and C a total of $1.00+0.63=1.63$. B has as many citations as A but is a weaker text match, so it scores only $0.20+1.00=1.20$. The reader gets A and C. In Section~\ref{sec:topic} we apply this rule to a full list and show how the order changes.
 
 \clearpage
 \section{Literature survey}
-\subsection{Identifying influential papers}
-A citation always adds one to a paper's count, whether it appears in a bibliography of five references or fifty. The two lists give readers very different chances of finding the paper. If readers pick one reference at random, one in five will find it in the short list and only one in fifty in the long list. PageRank~\cite{pagerank} takes account of both the length of the list and how often readers reach the paper that contains it.
+\subsection{Ranking papers by influence}
+Counting citations treats a reference in a bibliography of five papers just like one in a bibliography of fifty. A reader choosing one reference at random would encounter the first paper with probability $1/5$ and the second with probability $1/50$. PageRank~\cite{pagerank} accounts for this difference. It also accounts for how often a reader reaches the paper containing the bibliography in the first place.
 
-Chen et al.~\cite{chen} applied PageRank to papers published in \emph{Physical Review} from 1893 to 2003. Some papers ranked much higher by PageRank than by citation count. To see which ranking better identifies lasting contributions in machine learning, we compare how many Test-of-Time award winners appear near the top of each list.
+Chen et al.~\cite{chen} compared PageRank and citation count for articles published in \emph{Physical Review} between 1893 and 2003. They found papers that ranked much higher by PageRank than by citation count. To tell whether changes like these help readers find influential work, we need evidence of influence independent of either score. We use Test-of-Time awards for that purpose.
 
-That comparison depends on the age of the papers. Older papers have had more time to receive citations. They are also more likely to have been considered for an award that recognizes lasting impact. Xu et al.~\cite{xu} tested 17 ways of ranking papers and patents in three datasets. They found that changing the age distribution of the works considered milestones changed which method performed best. We therefore also compare papers published in the same year.
+Both the awards and the rankings can favor older papers. Award committees need time to judge a contribution, and older papers have had more time to receive citations. Xu et al.~\cite{xu} compared 17 measures of influence on three datasets of papers and patents. Which measure performed best depended on the ages of the works chosen as milestones. We therefore follow the award comparison with a second test in which we compare papers published in the same year.
 
 \subsection{Recommending references for a draft}
-An author might describe a task as detecting tumors, while the method the author needs appears in a paper about image segmentation. The two descriptions share few words. Cohan et al.~\cite{specter} used citations from Semantic Scholar to train SPECTER. The model converts a title and abstract into a vector. During training, the model learns to place papers that cite one another close together in this vector space.
+A draft might describe the task of finding tumors in scans. An earlier paper might describe an image segmentation method that solves this problem without ever mentioning tumors. The two papers can share a method yet have few words in common.
 
-Bhagavatula et al.~\cite{bhagavatula} used a similar search strategy on DBLP and PubMed. They first found papers close to a draft in a vector space. A second model decided which of those papers to show first. This division matters for evaluation. The second model can promote a paper that ranks too low, but it cannot recover a paper the search missed. We measure both kinds of error. To find additional papers in the first step, we follow the references of the closest matches.
+Cohan et al.~\cite{specter} used citation links from Semantic Scholar to train SPECTER. This model maps the title and abstract of each paper to a vector. Training encourages the vectors of papers linked by citations to lie close together. A search can then find related papers even if their authors use different terms.
 
-\subsection{Selecting papers on a topic}
-A short search phrase gives us fewer clues than a draft. An exact word match can identify a technical name. A vector search can find different ways of describing the same idea. Because the two searches use different scoring scales, we combine the positions of papers in their results. This method is called reciprocal rank fusion~\cite{rrf}. First place in either search contributes the same amount.
+Bhagavatula et al.~\cite{bhagavatula} separated the search into two steps on DBLP and PubMed. They first retrieved papers close to the draft in a learned vector space, then trained a model to decide which of those papers to show first. A better ordering can bring a low-ranked reference to the top. It cannot recover one that never reached the model. In our draft search we follow references to find more candidates in the first step, then evaluate each step separately.
 
-We use published surveys to judge how much of a topic a reading list covers. Zhu et al.~\cite{zhu} collected outlines of 156 computer science surveys. Zhang et al.~\cite{zhang} organized 3,815 references from 72 surveys on large language models. Both datasets record the section in which a survey cites each paper. These records let us tell whether a list includes papers from several sections or many papers from just one.
+\subsection{Selecting a reading list for a topic}
+A short phrase gives fewer clues than an abstract. A keyword search may recognize the exact name of a method, while a vector search may recognize a description of the same method in different words. These searches assign scores in different units. Reciprocal rank fusion~\cite{rrf} combines the positions of a paper in the two lists. A first place in either list has the same weight.
 
-\tableblock{tab:prior}{
-\begin{tabularx}{\linewidth}{@{}lXX@{}}
-\toprule
-\textbf{Task} & \textbf{Starting point} & \textbf{Comparison in our study}\\
-\midrule
-Influence & Count direct citations & Follow citations and compare papers of the same age\\
-Draft references & Find papers with similar text & Search their reference lists too\\
-Topic search & Search for a topic phrase & Use citations to reorder the results\\
-\bottomrule
-\end{tabularx}}{In the draft search, we follow citations to find additional papers. In the topic search, we use citation counts to change the order of papers the text search has already found.}
+Even a list of relevant papers can give a narrow view of a subject. To measure coverage, we use surveys that group references by subtopic. Zhu et al.~\cite{zhu} collected the outlines of 156 computer science surveys. Zhang et al.~\cite{zhang} organized 3,815 references from 72 surveys on large language models.
+
+The section assignments let us distinguish two lists that contain the same number of survey references. A list with four papers from one section can introduce a reader to one subtopic. A list with one paper from each of four sections can introduce four. We use this difference to test whether adding citation counts to the text ranking helps us choose a broader reading list.
 
 \clearpage
 \input{collection}

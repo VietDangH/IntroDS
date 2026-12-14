@@ -36,6 +36,8 @@
 \setlength{\bibsep}{8pt plus .5pt minus .4pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape \ShortTitle}
+\newcommand{\taskheader}[1]{\fancyhead[L]{\small\itshape #1}}
+\newcommand{\stepheading}[1]{\subsection*{#1}}
 \fancyhead[R]{\small \RunningLabel}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{.25pt}

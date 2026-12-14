@@ -45,6 +45,25 @@ def test_cohort_comparison():
         assert round(series[-1], 2) == through_2025
 
 
+def test_award_comparison():
+    """Each row reports winners in the first 100 and 500 of the same ranking."""
+    study = result("studies")["foundation"]
+    n = study["award_n"]
+    assert n == 46
+    methods = ["Citations", "PageRank", "Authority", "Foundation", "Global"]
+    rates = np.array([study["award_recall"][method] for method in methods])
+    winners = np.rint(n * rates).astype(int)
+    np.testing.assert_allclose(winners / n, rates, atol=.0005)
+    np.testing.assert_array_equal(winners[:2], [[19, 29], [21, 36]])
+    assert np.all(winners[:, 0] <= winners[:, 1])
+
+    root = ET.parse(FIGURES / "graph_results.svg")
+    labels = [el.text for el in root.iter("{http://www.w3.org/2000/svg}text")]
+    assert f"Winners found (out of {n})" in labels
+    for top100, top500 in winners:
+        assert any(pair == (str(top100), str(top500)) for pair in zip(labels, labels[1:]))
+
+
 def test_draft_curves():
     extra, draft = result("figure_data"), result("studies")["draft"]
     k = extra["cutoff"].index(10)

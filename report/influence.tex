@@ -1,44 +1,47 @@
 \section{Methods}
-\subsection{How PageRank follows a chain of citations}
-Two papers cite A and two cite B in \fig{overview}. To see why readers might visit A more often, imagine choosing a reference at random. B and C each list only A, so a reader at either paper always goes to A. D and E each list B alongside another paper. From either of those papers, the chance of going to B is only one half.
+\taskheader{Ranking papers by influence}
+\subsection{Ranking papers by influence}\label{sec:influence}
+Our first comparison is between \emph{citation count} and \emph{PageRank}. Citation count adds one for every incoming arrow. This gives A and B two citations each in \fig{overview}. PageRank instead asks how often a reader following references would visit each paper. To see how the answer can differ, notice that B and C have only one destination, A. From D or E the reader has to choose between B and another paper.
 
-\plate{pagerank}{PageRank on the five papers in \fig{overview}. \textbf{a)} Start in a row and read across to see the chance of moving to each paper. A has no references, so we choose again from all five papers. \textbf{b)} The first step combines the two ways of choosing a paper. The entries run from A to E. \textbf{c)} Each curve tracks one paper over repeated steps. \textbf{d)} The final values give the share of visits to each paper.}{fig:pagerank}
+\plate{pagerank}{Following references in the example from \fig{overview}. \textbf{a)} Each row gives the chance of moving from one paper to each of the five papers. \textbf{b)} We combine a step along a reference with a random restart. Read the entries from A to E. \textbf{c)} Each curve tracks the chance of being at one paper after each step. \textbf{d)} The final values are the PageRank scores.}{fig:pagerank}
 
-\sublead{Following one reference.} We start at a randomly chosen paper. Each has probability $1/5=0.2$. The five probabilities form a column $p^{(0)}$. The rows of the matrix $P$ in \fig{pagerank}a tell us where to go next. To find the probability of reaching A, we multiply the chance of starting at each paper by the chance of moving from there to A. Adding the five possibilities gives
+\sublead{One step.} Choose the starting paper at random. Each paper has probability $1/5=0.2$. Write these five probabilities as a column $p^{(0)}$. Now pick a reference at random. The matrix $P$ in \fig{pagerank}a tells us the chance of each move. A has no references, so from A we choose again among all five papers.
+
+To find the chance of arriving at A, multiply the chance of starting at each paper by its entry in column A and add. In order from A to E this gives
 \[
   0.2(0.2)+0.2(1)+0.2(1)+0.2(0)+0.2(0)=0.44 .
 \]
-The first term covers a reader who starts at A. Since A has no references, the reader draws again from all five papers and has a one-in-five chance of choosing A again.
+For B, we get $0.2(0.2)+0.2(0.5)+0.2(0.5)=0.24$ because D and E each have two references.
 
-\sublead{Starting over.} Following references tends to lead back to older papers. To give readers a way to reach new work, we let them start over at any paper with probability 0.15 at each step. The other 85\% of the time they use $P$. For $n$ papers, the next probabilities are
+\sublead{Many steps.} Following references tends to take us back in time. To let the reader reach newer work too, we follow $P$ with probability 0.85 and start afresh at any paper with probability 0.15. For $n$ papers, the next probabilities are
 \begin{equation}
  p^{(t+1)}=0.85\,P^{\mathsf T}p^{(t)}+0.15\,\mathbf{1}/n .
 \end{equation}
-The transpose lets us add the incoming probabilities for every paper at once. The vector $\mathbf{1}/n$ gives each paper an equal chance on a restart. For A, the first step gives $0.85(0.44)+0.15(0.2)=0.404$.
+The transpose gives us all the column sums at once. The vector $\mathbf{1}/n$ gives each paper an equal chance on a restart. After the first step A has probability $0.85(0.44)+0.15(0.2)=0.404$.
 
-After many steps, A's probability settles near 0.403 and B's near 0.200. These are their PageRank scores. Over the next 1,000 steps we would expect about 403 visits to A and 200 to B, even though the two papers received the same number of citations.
+Repeating the calculation gives the curves in \fig{pagerank}c. The probabilities settle near 0.403 for A and 0.200 for B. A and B tie by citation count. PageRank puts A first because readers visit it about twice as often.
 
 \clearpage
-\subsection{Using a bibliography as a guide to the field}
-A survey can help readers find many important papers at once. In PageRank, adding more references to a survey reduces the chance that a reader will follow any particular one. The Hyperlink-Induced Topic Search algorithm (HITS)~\cite{kleinberg} uses a long bibliography differently. If the survey cites several important sources, its recommendation of each one can carry more weight.
+\stepheading{How the other references in a bibliography affect the result}
+PageRank gives B half of D's vote because D also cites C. A survey can have dozens of references, so each one receives only a small fraction of its vote. Yet a survey that cites many important papers can be a good guide to other work worth reading. We use a second graph method, Hyperlink-Induced Topic Search (HITS)~\cite{kleinberg}, to measure this kind of support.
 
 HITS gives each paper two scores. A high \emph{hub score} means the paper points to important sources. A high \emph{authority score} means that papers with high hub scores cite it. We can calculate both scores by alternating between these two definitions.
 
 \plate{authority}{\textbf{a)} Each arrow carries the number at its tail. Add the numbers arriving at a circle to get its value. The two highlighted arrows give B an authority score of six before rescaling. \textbf{b)} Each number counts a paper's neighbors when we ignore arrow direction. \textbf{c,d)} Requiring three neighbors removes A, C and E first. B and D then have only each other left.}{fig:authority}
 
-\sublead{One round of HITS.} Start at the left of \fig{authority}a with a hub score of one for each paper. Two papers cite A, so A receives $1+1=2$. B receives two as well. Now update the hub scores. D cites B and C, whose authority scores are two and one. D's hub score becomes three. E also scores three because it cites B and D.
+\sublead{Alternating between the two scores.} Start with a hub score of one for each paper. In the second column of \fig{authority}a, A and B both have authority two, since each has two citations. To update D's hub score, look at its references. It cites B and C, whose authority scores are two and one. D therefore gets $2+1=3$. E cites B and D, so E also gets three.
 
-On the next update, B receives three from D and three from E. A receives two from B and two from C. B now leads A by six to four. The difference comes from the other sources D and E cite. In HITS, each of these papers passes its full hub score to B.
+On the next update B receives three from D and three from E. A receives two from B and two from C. This puts B ahead of A by six to four. In PageRank, D's citation of C reduced the share that B received. In HITS, citing C increased D's hub score, and B received the full benefit of that increase.
 
 Let $h$ and $a$ be the columns of hub and authority scores. With the adjacency matrix $A$, we calculate $a\leftarrow A^{\mathsf T}h$ and then $h\leftarrow Aa$. We divide each new vector by its length to keep the numbers small. This preserves the ratios within a column. We repeat until the scores settle and use the authority scores to rank the sources.
 
-\sublead{Membership in a closely connected group.} A paper may have many neighbors that barely connect to one another. To check whether it belongs to a group whose members stay connected, we ignore arrow direction and repeatedly remove papers with fewer than $k$ neighbors. Each removal can leave other papers with too few neighbors.
+\sublead{Core number.} Citation count, PageRank and HITS all take the direction of the arrows into account. Our fourth measure looks for a group in which every paper has several neighbors, regardless of direction. We repeatedly remove papers with fewer than $k$ neighbors. Each removal can leave another paper with too few neighbors.
 
 The largest $k$ for which a paper survives is its \emph{core number}. All five papers survive at $k=2$. When we require three neighbors, \fig{authority}b--d shows why even B and D disappear. Every paper in this example has core number two.
 
 \clearpage
-\subsection{Estimating how much a paper relies on each reference}
-An author may cite a paper to acknowledge earlier work, compare results or explain a method that the author has extended. A list of references alone does not tell us which of these roles a paper played. We use three clues to estimate how closely the new work builds on each source.
+\stepheading{Estimating how much a paper relies on each reference}
+All four measures so far treat the links in a single bibliography alike. Yet the authors of D might have extended B's method and mentioned C only for comparison. To give B more credit in that case, we need a way to estimate how much D relied on each source. We lack the passages where authors discuss their references, so we use three clues from the text and bibliography.
 
 \sublead{Similarity of the two papers.} We give a word more weight if it occurs often in one paper and rarely in the collection. This is term frequency times inverse document frequency (TF--IDF). A word like \emph{paper} tells us little about the subject. A term like \emph{backpropagation} helps us distinguish papers about training neural networks.
 
@@ -50,9 +53,9 @@ We arrange the word weights in a table with one row per paper. Singular value de
 \end{equation}
 If the lists share two papers out of 20 distinct sources, their similarity is $2/20=0.10$. This passes the second test, which requires at least 0.05. If either list is missing, we have no evidence from this test. For the third test, we compare up to twelve key phrases from each paper in the same way. We require a similarity of at least 0.10.
 
-\sublead{Estimating the strength of a citation.} We label a citation weak if it passes no tests, intermediate if it passes one and strong if it passes two or three. These labels are estimates. We have the titles and abstracts but lack the passages where authors explain why they cited a source.
+\sublead{From three clues to one label.} A citation passes the first test when the texts are especially similar, the second when the papers share sources and the third when they share key phrases. We label a citation weak if it passes none of the tests, intermediate if it passes one and strong if it passes two or three.
 
-One reference might barely pass a test and another might exceed the threshold by a large margin. Both can still earn the same label. To give them different weights, we train a LightGBM classifier to estimate the probability of each label. It fits a sequence of decision trees using the similarities, the time between publications and how many of the author's other references also cite that source.
+The labels alone would give identical weights to two references even if one barely passed a test and the other far exceeded the threshold. To let their weights differ, we estimate the probability of each label. We train a LightGBM classifier using a sequence of decision trees. Its inputs include the similarities, the time between publications and how many of the citing paper's other references also cite the source.
 
 We split citations made through 2021 into five groups. All citations to the same paper stay together. We train on four groups and predict the fifth, taking each group in turn. This way, the classifier has seen no other citations to the source it is judging. For citations made after 2021, we average the predictions of the five models.
 
@@ -66,11 +69,11 @@ D to C & 0.45 & 0.40 & 0.15 & 0.50 & 0.40\\
 \bottomrule
 \end{tabular*}}{An example for D's two references. The probabilities in each row sum to one. The last column shows how much of D's credit we assign to each source.}
 
-We give the three labels weights of 0.20, 0.65 and 1.00. A weak citation still counts, while a strong one counts five times as much. For B the weighted average is $0.05(0.20)+0.60(0.65)+0.35(1)=0.75$. For C it is 0.50. Dividing each weight by their sum, 1.25, gives B 60\% of D's credit and C 40\%.
+We assign weights of 0.20, 0.65 and 1.00 to weak, intermediate and strong citations. In \tab{weights}, D's reference to B earns $0.05(0.20)+0.60(0.65)+0.35(1)=0.75$. For C the same calculation gives 0.50. To share one vote between the two sources, we divide each weight by $0.75+0.50=1.25$. B now gets 60\% and C gets 40\%, instead of the equal shares they received in PageRank.
 
 \clearpage
-\subsection{Giving credit to earlier work}
-Suppose an author uses a method from D, which builds on B. Even if the author cites only D, we would like B to receive some credit. In \fig{credit}a, E gives us an example where we can see both routes. E cites B directly and also cites D.
+\stepheading{Giving credit to earlier work}
+In our example D gives B 60\% of one vote. Now consider E, which cites D. If E's authors used a method that D adapted from B, we have a reason to pass some of E's credit through D to B. In \fig{credit}a, this indirect path adds to the credit B already gets because E cites B directly.
 
 We give each paper one unit of credit to divide among its sources. Each source can pass a fraction of the credit it receives to its own references. To prevent credit from circling back to the paper that sent it, we remove citations to later years and look for cycles within each year. We break each cycle by removing the least similar links first. This leaves 2,080,207 of the original 2,096,024 links.
 
@@ -87,28 +90,30 @@ We can find these totals without listing all the paths. Let $f(v)$ be the credit
 We start at E, which has no incoming citations, then process D, B, C and finally A. In this order each paper receives all its credit before passing any on.
 
 \clearpage
-\subsection{Combining eight measures of influence}
-Two papers with similar PageRank scores can have different histories. One might attract a burst of citations from researchers working on a single problem. The other might receive citations for years from researchers in several fields. To capture this difference, we add four measures of how later papers use the work.
+\stepheading{Combining a paper's position in the network with evidence of later use}
+We combine citation count, PageRank, the HITS authority score and core number into a single measure of a paper's position in the network. We call this combined score \emph{authority}. Papers with similar authority can have very different histories. One might receive a burst of citations from a single group. Another might attract citations for years from several fields. We combine four measures of later use into a second score, which we call \emph{foundation}.
 
-\sublead{Breadth and duration.} We compare the texts of the papers citing a source. If they cover a range of subjects, their vectors tend to point in different directions. We measure breadth by subtracting the average cosine between pairs of these vectors from one. When only a few papers cite the source, this average can vary sharply. We smooth it by giving the overall average the weight of five citing papers. We also count the years after publication in which at least one paper cited the source.
+\sublead{Breadth and duration.} To measure breadth, we compare the texts of papers that cite the same source. We subtract the mean cosine between pairs of their text vectors from one. Less similar texts give a larger value. With few citations, one pair can dominate. We smooth the estimate by giving the overall average the weight of five citing papers. To measure duration, we count how many different years after publication the source received a citation.
 
 \sublead{Reach and credit.} We start with a source and follow links forward to the papers that cite it. We follow only strong links for up to three steps. We count each paper we reach once. The three tests identified 563,326 strong citations. We also include 163 for which the classifier gave the highest probability to the strong class. Our fourth measure is the total credit $f$ from the previous section.
 
 \plate{scoring}{\textbf{a)} Each cell compares two rankings of 43,408 papers. Spearman's correlation $\rho$ is one for identical rankings, minus one for reversed rankings and zero for no linear association between ranks. The outlined cell compares PageRank with credit. \textbf{b)} We use the same row numbers for an example paper. Columns A and F show how much each measure contributes to the two scores.}{fig:scoring}
 
-\sublead{Putting the measures on the same scale.} For each measure we sort the papers from lowest to highest, average the ranks of tied papers and divide each rank by the number of papers. A value of 0.80 means the paper is in roughly the top fifth. We express these percentiles as fractions.
+\sublead{Comparing different units.} A PageRank probability and a count of years cannot be added directly. For each measure we order papers from lowest to highest, average tied ranks and divide by the number of papers. A value of 0.80 places a paper in roughly the top fifth.
 
-We combine citation count, PageRank, HITS and core number into an \emph{authority score}. In \fig{scoring}b it is $0.20(0.80)+0.35(0.60)+0.35(0.80)+0.10(0.60)=0.71$. For the \emph{foundation score}, we use column F and get $0.30(0.70)+0.30(0.80)+0.20(0.50)+0.20(0.90)=0.73$. If a measure is missing, we rescale the other weights in its group to sum to one. Averaging the two scores gives the \emph{global score}, $(0.71+0.73)/2=0.72$.
+In \fig{scoring}b the first four values give the authority score $0.20(0.80)+0.35(0.60)+0.35(0.80)+0.10(0.60)=0.71$. The last four give the foundation score $0.30(0.70)+0.30(0.80)+0.20(0.50)+0.20(0.90)=0.73$. When a measure is missing, we rescale the other weights in its group to sum to one. The mean of the two scores gives the \emph{global score}, $(0.71+0.73)/2=0.72$.
 
-We give PageRank and HITS more weight than citation count so the score reflects which papers made the citations. PageRank and credit give very similar rankings ($\rho=0.96$). We therefore test whether combining all eight measures helps us find more award winners than PageRank alone.
+We give PageRank and HITS more weight than citation count so that the identities of the citing papers matter. The correlation of 0.96 between PageRank and credit suggests that these two measures often agree. We test whether combining all eight measures finds more award winners than PageRank alone.
 
 \clearpage
-\subsection{Comparing papers of different ages}
-By the end of 2025, papers published in 2015 had ten full years to attract citations. Papers published in 2019 had only six. A comparison of their total citations gives the 2015 papers four extra years. We can see how much this matters by counting citations over the same number of years for both groups.
+\stepheading{Comparing papers of different ages}
+Citation count, PageRank and the global score all use citations up to the end of 2025. This gives a paper published in 2015 ten full years to receive citations and a paper published in 2019 only six. To see the effect of those extra four years, we compare the same groups of papers twice, first at the end of 2025 and then at the same age.
 
 \plate{cohorts}{Each line in \textbf{a)} and \textbf{b)} shows the average number of citations a paper received from other papers in the core collection after its publication year. \textbf{a)} Calendar time. Circles mark papers from 2015 and squares mark papers from 2019. \textbf{b)} Years since publication. \textbf{c)} Each line connects a group's rank at the end of 2025 with its rank after five years.}{fig:cohorts}
 
-By 2025, papers from 2015 had received 46.71 citations each on average. Papers from 2019 had received 35.17. Now compare the two groups at age five in \fig{cohorts}b. The 2015 papers averaged 24.59 citations and the 2019 papers averaged 30.99. The order reverses. The 2015 group drops from third place to sixth, while the 2019 group rises from fifth to third.
+\sublead{At the same date.} By the end of 2025, papers from 2015 averaged 46.71 citations from later papers. Papers from 2019 averaged 35.17. The 2015 papers led by 11.54 citations per paper.
+
+\sublead{At the same age.} In the first five years after publication, the 2015 papers averaged 24.59 citations and the 2019 papers averaged 30.99. The 2019 papers now led by 6.40. The two comparisons disagree because the first gives the 2015 papers more time to gather citations.
 
 \sublead{Comparing papers with their peers.} We call papers published in the same year a \emph{cohort}. Within a year, some fields also cite more often than others. To find papers on similar topics, we use $k$-means to divide the 128-dimensional text vectors into 20 groups. We assign a paper to a topic only if its abstract has at least 50 characters.
 
@@ -118,6 +123,6 @@ For a paper on computer vision from 2019, for example, we would first look for p
 
 Consider a paper from 2019 with two citations in 2020, three in 2022 and ten in 2025. Its five years run from 2020 through 2024. It qualifies with five citations spread over two years. The ten citations in 2025 affect the global score but arrive too late for the five-year score.
 
-For the \emph{five-year score}, we first average the percentiles for all citations and for strong citations. We then average the percentiles for breadth, the fraction of years with citations and the number of papers reached within three steps. We give these two averages equal weight. This lets us compare both how much attention a paper received and how widely that attention spread over the same five years.
+For the \emph{five-year score}, we average the percentiles of total and strong citation counts. Separately, we average the percentiles for breadth, the fraction of years with citations and three-step reach. We give the two averages equal weight. The cohort score compares a paper with its contemporaries. The five-year score lets us compare early influence across publication years.
 
 \clearpage

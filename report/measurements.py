@@ -90,18 +90,21 @@ def graph_results():
     d = Drawing(88)
     names = ["Citations", "PageRank", "Authority", "Foundation", "Global"]
     y = np.arange(5)
-    # Each horizontal pair shares a row label at the center of the figure.
+    # Convert measured recall back to the number of distinct award winners.
+    n = study["award_n"]
     d.panel(.5, 3, "a")
     ax = d.axes(8, 8, 59.6, 49)
-    ax.set(xlim=(.29, .86), ylim=(4.55, -.55), yticks=y,
-           xticks=[.3, .4, .5, .6, .7, .8], xlabel="Recall of award winners")
+    ax.set(xlim=(12, 41), ylim=(4.55, -.55), yticks=y,
+           xticks=[15, 20, 25, 30, 35, 40], xlabel=f"Winners found (out of {n})")
     ax.set_yticklabels([])
     for i, name in enumerate(names):
-        a, b = study["award_recall"][name]
+        a, b = (round(n * r) for r in study["award_recall"][name])
         ax.plot([a, b], [i, i], color=GREY, lw=.84)
         mark(ax, a, i, SEA, GREEN, "o", 5.8)
         mark(ax, b, i, CLAY, BROWN, "s", 5.4)
-        d.text(83, 8+49*(i+.55)/5.1, name, 10.2)
+        ax.text(a-1.15, i, str(a), ha="right", va="center", fontsize=10.5)
+        ax.text(b+1.15, i, str(b), ha="left", va="center", fontsize=10.5)
+        d.text(83, 8+49*(i+.55)/5.1, "Citation count" if i == 0 else name, 10.1)
     d.panel(93, 3, "b")
     ax = d.axes(98.4, 8, 64.2, 49)
     ax.set(xlim=(96, 99.9), ylim=(4.55, -.55), yticks=y, xticks=[96, 97, 98, 99],

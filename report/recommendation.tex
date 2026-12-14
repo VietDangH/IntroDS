@@ -1,7 +1,8 @@
-\subsection{Finding possible references for a draft}
-The paper that matters most to an author can have very few citations. A researcher testing a new method, for instance, may need to compare it with another method published only months ago. We start by looking for papers on the same problem. We use two text searches because authors can describe the same problem in different words.
+\taskheader{Recommending references for a draft}
+\subsection{Recommending references for a draft}\label{sec:draft}
+A highly influential paper may have little to do with a particular draft. We now start with the author's title and abstract. We first find up to 200 possible references, then decide which ten to suggest. As in the example of draft E in \fig{overview}, we include both papers with similar text and sources those papers cite.
 
-\sublead{Searching for the words in the draft.} Suppose we are writing about attention. Four mentions of \emph{attention} in an abstract tell us more than one, but the fourth mention adds less than the first. Also, the longer the abstract, the more chances the word has to appear. BM25~\cite{bm25} accounts for both effects.
+\sublead{Searching by keyword.} We run two searches on the draft. The first looks for the same words. Suppose a draft is about attention. Four mentions of \emph{attention} tell us more than one, but the fourth adds less than the first. A longer text also gives the word more chances to appear. BM25~\cite{bm25} accounts for both effects.
 
 \plate{similarity}{Two searches for the same draft. \textbf{a)} B and D each mention the term once, but D is twice as long. The curves flatten as the word repeats. \textbf{b)} The horizontal arrow represents the draft. The point where each dashed line meets the horizontal axis gives the cosine for that paper. \textbf{c)} A ranks first by word use. B ranks first by cosine similarity.}{fig:similarity}
 
@@ -11,54 +12,56 @@ Let $f$ count how often the term occurs in the title and abstract. Let $r$ be th
 \end{equation}
 For B, $b(1,1)=1$. The same word in D earns $b(1,2)=2.2/3.1\approx0.71$. In A, four mentions earn $b(4,1)\approx1.69$. We give rare words more weight and add the contributions of the terms in the draft. We use the BM25+ variant. It adds the same constant to every candidate's score for a given query. We subtract that constant so that papers with no word in common score zero.
 
-\sublead{Searching for similar wording and ideas.} We use SVD to summarize each paper's TF--IDF word weights in 256 coordinates. Words that often occur together can contribute to the same coordinate. Two papers can therefore have similar vectors even when they share few exact terms.
+\sublead{Searching by vector similarity.} Our second search can find papers that use different terms for the same idea. We use SVD to summarize the TF--IDF weights of the words in each paper in 256 coordinates. Words that tend to occur together can contribute to the same coordinate, bringing the two papers closer together.
 
-We scale each vector to length one. Its dot product with the draft's unit vector then gives the cosine of the angle between them. In \fig{similarity}b, B makes the smallest angle with the draft and earns the highest cosine, 0.97. We learned the vocabulary, word frequencies and SVD directions from 242,217 papers published through 2021. We apply the same rules to later drafts. Each search returns up to 300 papers with positive scores.
+We scale each vector to length one. The dot product with the draft's unit vector gives the cosine of the angle between them. B makes the smallest angle in \fig{similarity}b, so it ranks first by cosine even though A ranks first by keyword. We learned the vocabulary, word frequencies and SVD directions from 242,217 papers through 2021. Each search returns up to 300 papers with positive scores.
 
 \clearpage
-\subsection{Combining the two searches and following references}
-A scores 1.69 in the keyword search, while B's cosine is 0.97. We cannot use these numbers to decide which paper ranks higher. A cosine can never exceed one, but a keyword score can exceed one after just two mentions of a word.
+\stepheading{From two text rankings to one set of candidates}
+The two searches disagree about A and B. A leads the keyword search with 1.69. B leads the vector search with 0.97. We cannot tell which match is better by comparing these two numbers. A cosine can never exceed one, whereas two mentions of a word can already give a keyword score above one.
 
 \plate{retrieval}{\textbf{a)} Each search gives a paper at rank $r$ a contribution of $1/(60+r)$. The highlighted row shows why B finishes just ahead of C. \textbf{b)} We start at B, C or A. B and C cite X, and A cites Y. Both X and Y cite Z. \textbf{c)} The curves give the probability of reaching X, Y or Z at each step. The remaining probability is on the three starting papers.}{fig:retrieval}
 
-\sublead{Combining ranks.} We can compare positions in the two lists. Let $r_m(i)$ be the rank of paper $i$ in list $m$. Its reciprocal rank fusion score is
+\sublead{Combining ranks.} We give first place the same value in both searches, and do the same for every other position. Let $r_m(i)$ be the position of paper $i$ in list $m$. Its reciprocal rank fusion score is
 \begin{equation}
  u_i=\sum_{m:\,i\text{ in list }m}\frac{1}{60+r_m(i)} .
  \label{eq:rrf}
 \end{equation}
-A paper earns zero from a list it does not appear in. Adding 60 makes first and second place worth almost the same. This favors papers that appear near the top of both lists. B places third and first, earning $1/63+1/61=0.032266$. C places second twice, earning $2/62=0.032258$. We keep the 100 papers with the highest totals.
+An absent paper gets zero from that list. Adding 60 makes nearby positions worth nearly the same. B ranks third and first, so it gets $1/63+1/61=0.032266$. C ranks second twice and gets $2/62=0.032258$. B narrowly leads C. We keep the first 100 papers in this combined order.
 
-\sublead{Finding sources that the text missed.} Several close matches may cite a method whose name never appears in the draft. We look for it by following references from the first 15 text matches. We change one rule of PageRank. At each restart we choose one of these 15 papers at random. This keeps the search close to the draft. This is \emph{personalized PageRank}.
+\sublead{Adding references.} The 100 matches may still omit a method that several of them cite. We follow references from the top 15. In ordinary PageRank, a reader can restart at any paper in the collection. Here we restart at one of these 15, chosen at random, to keep the search close to the draft. This change is called \emph{personalized PageRank}.
 
 In \fig{retrieval}b we use just three starting papers. On the first step, the chance of reaching X is $0.85(2/3)$ and the chance of reaching Y is $0.85(1/3)$. Both paths then lead to Z, so the chance of reaching Z on step two is $0.85^2=0.7225$. Z has no references. From Z we return to a starting paper, which explains the repeated peaks in \fig{retrieval}c.
 
-We add up to 100 new papers, giving priority to those cited by at least two starting papers. Within each group we sort by PageRank. For ties, we prefer the paper cited by more starting papers. This gives us up to 200 candidates.
+We add up to 100 papers beyond the 100 text matches. We put papers cited by at least two starting papers in the first group and the others in the second. Within each group we sort by personalized PageRank, breaking ties by the number of starting papers citing the candidate.
 
 \clearpage
-\subsection{Counting votes from similar papers}
-In \fig{retrieval}, two starting papers cite X directly. A reader can also reach Z from both papers by way of X. PageRank rewards both X and Z. To decide which papers to recommend, we also want a measure that rewards the direct evidence for X. We count each citation from a close text match as a vote.
+\stepheading{Ranking candidates by votes from similar papers}
+The search can now offer up to 200 suggestions. To narrow them to ten, we compare two ways of putting them in order. The first counts votes from papers similar to the draft. The second learns from published bibliographies. We then test whether combining the two rankings improves the first ten results.
 
-We call the ten closest matches in the combined text ranking \emph{anchors}. An anchor that closely resembles the draft gets a stronger vote than one that shares little with it. We use the cosine $s_j$ between the draft and anchor $j$ as the weight of its vote. We set negative weights to zero. The total vote for candidate $i$, called its \emph{anchor support}, is
+\sublead{Which papers vote.} In \fig{retrieval}, two starting papers cite X directly. They lead us to Z only through X. To distinguish these cases we count direct citations from the first ten papers in the combined text ranking. We call these ten papers \emph{anchors}. Each anchor votes for every candidate it cites.
+
+A close match to the draft should carry more weight than a distant one. We use the cosine $s_j$ between the draft and anchor $j$ as its vote, replacing negative values by zero. The sum of votes for candidate $i$ is its \emph{anchor support},
 \begin{equation}
  h_i=\sum_{j\in\mathrm{anchors}}\max(0,s_j)\,A_{ji}.
 \end{equation}
-The entry $A_{ji}$ is one if anchor $j$ cites candidate $i$ and zero otherwise. Multiplying by this entry makes the vote count only for papers the anchor actually cites.
+The factor $A_{ji}$ is one if anchor $j$ cites $i$ and zero otherwise. It ensures that only papers in the anchor's bibliography receive its vote.
 
 \plate{support}{Ten anchors vote on four candidates. \textbf{a)} Each bar gives an anchor's similarity to the draft. \textbf{b)} A one means the anchor cites the candidate at the top of the column. \textbf{c)} We replace each one with the similarity from its row and add down each column. The highlighted column shows the four votes for B.}{fig:support}
 
 \sublead{Counting the votes for B.} Anchors 1, 4, 8 and 10 cite B. Their votes add up to $1.00+0.88+0.71+0.41=3.00$. The four votes have the same total weight as three votes from papers with a cosine of one. A receives eight votes worth 7.00 in total. C receives two votes worth 1.00. No anchor cites D.
 
-We start the earlier search from 15 papers to give ourselves more opportunities to find references. We take votes from just the closest ten so that the most similar papers decide the order. A source cited only by the eleventh paper can therefore enter the list of candidates and still receive no votes.
+The 15 starting papers and the ten anchors serve different purposes. We use the larger group to discover more candidates. We let only the closest ten vote on their order. A paper cited by the eleventh match alone can enter the candidate set without receiving any votes.
 
-If we used votes alone, the order would be A, B, C, D. Consider what happens if D describes the exact method the author wants to compare against, but appeared after the ten anchors. None could have cited it. To recognize a case like D, we need to consider the paper's age and its text as well as its votes.
+The order by votes is A, B, C, D. Now suppose D describes exactly the method our author needs but came out after all ten anchors. None could have cited D. A model that uses the text and publication dates might still recognize why D belongs near the top.
 
 \clearpage
-\subsection{Learning which candidates to recommend first}
-Suppose the authors of our example draft cited B but left A out of their bibliography. Ranking by anchor support puts A ahead of B. The model learns from these disagreements. It can rank B higher, for instance, if B describes the same experiment as the draft and A mentions it only in passing.
+\stepheading{Learning from the references authors actually chose}
+We use the same candidates as the vote ranking when we test the model. What changes is the evidence used to order them. Suppose the authors of the example draft cited B but omitted A. The votes alone put A first. We want the model to learn when the text match or the date of B makes it a better suggestion for this draft.
 
 \sublead{Choosing examples for training.} For each reference in a training paper, we look for nine papers the authors did not cite. We seek three that match many of the draft's words and four that share references, a venue or a subject with the cited paper. We pick two more at random. The close matches teach the model to distinguish between papers on the same subject. Random choices give it examples of papers on unrelated subjects. We remove duplicates and any known references from the alternatives.
 
-During training we include every eligible reference, even if the search missed it. This gives the model more examples of correct answers. For validation and testing, we let the model see only the papers the search actually found, just as it would for a new draft.
+We include all eligible references during training, even ones the search missed. This exposes the model to as many real choices as possible. At validation and test time we hide the bibliography and rank only the papers the search found. Inserting a missing reference at that point would make the task easier than it is for a new draft.
 
 \tableblock{tab:features}{
 \begin{tabularx}{\linewidth}{@{}p{28mm}r>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
@@ -72,17 +75,17 @@ Derived values & 8 & Ranks, scaled scores and products of inputs & Three votes m
 \bottomrule
 \end{tabularx}}{The model uses 24 features to compare candidates for the same draft. A candidate can score differently for two drafts because its subject, age and citation history matter in relation to each draft.}
 
-\sublead{Comparing a problem with a method.} We calculate one cosine using TF--IDF vectors and a second using the shorter SVD vectors. For the other three, we use BGE-small-en-v1.5~\cite{bge}, a model trained to turn text into vectors. We treat the first 40\% of an abstract's words as a description of the problem and the rest as a description of the method. This division is approximate.
+\sublead{Comparing a problem with a method.} The model uses five measures of text similarity. Two are the cosines calculated from TF--IDF and SVD vectors. For the other three, BGE-small-en-v1.5~\cite{bge} converts a passage of text to a vector. We treat the first 40\% of the words in an abstract as a description of the problem and the rest as a description of the method. This division is approximate.
 
-We compare the two texts in full, then the draft's problem with the candidate's method, then the two methods. The second comparison can help when the draft describes a task, such as finding tumors, and the candidate explains a technique for doing it.
+We compare the two complete texts, the draft's problem with the candidate's method, and the two methods with each other. The middle comparison can match the problem of finding tumors in a scan to a paper on image segmentation, even when the two abstracts discuss different applications.
 
 \sublead{Using citation history.} Alongside the anchor votes we count how often other papers cite both an anchor and the candidate. Frequent joint citations suggest that authors use the two together. We also give the model a score that favors votes from short bibliographies and a PageRank score that restarts at the ten anchors. We use two measures of recent interest. One is a PageRank score that gives newer papers a higher chance of being the starting point. The other is the average number of citations per year over the preceding two years.
 
-\sublead{Training the model.} LambdaMART~\cite{burges} adds one decision tree at a time. Each tree adjusts the scores of candidates that appear in the wrong order. A mistake near the top matters more than one near the bottom. Moving a cited paper from second to first has a larger effect on the training score than moving it from 92nd to 91st. We kept the model after 508 iterations based on its performance on validation drafts. Its score $L_i$ tells us how highly to rank candidate $i$ relative to the other candidates for this draft.
+\sublead{Training the ranking model.} LambdaMART~\cite{burges} fits a sequence of decision trees. For a given draft, a candidate the authors cited should usually outrank one they did not cite. When a pair appears in the wrong order, the next tree adjusts the candidates' scores. Corrections near the top receive more weight because the author is more likely to see those suggestions. We chose the model after 508 iterations on the basis of its validation results. Its output $L_i$ ranks candidate $i$ relative to the other papers for the same draft.
 
 \clearpage
-\subsection{Combining the model's ranking with the votes}
-The model takes anchor votes into account along with 23 other features. It can still prefer a paper with fewer votes. In \fig{blend}a, the model gives B the highest score, while the anchors favor A. We combine the votes with the model's scores to see if the two together give better recommendations. We use the validation drafts to decide how much weight to give each.
+\stepheading{Deciding how much weight to give each ranking}
+In \fig{blend}a the anchors put A first, with a weighted total of seven to B's three. The model puts B first, with a score of four to A's one. We want to decide how much to trust each ranking when they disagree. Adding the raw numbers would give the votes more influence simply because their values span a wider range.
 
 \plate{blend}{\textbf{a)} The four candidates from \fig{support}. We rescale both columns, multiply by the weights and add to get the final score $H_i$. \textbf{b)} Points on one dashed line have equal scores. With the weights shown, moving up raises the score three times as much as moving the same distance to the right. \textbf{c)} The lines cross where A and B tie. The dashed line marks the weight we chose.}{fig:blend}
 
@@ -93,28 +96,29 @@ We then scale each column separately. We subtract the smallest entry from every 
  H_i=\alpha\,g(L_i)+(1-\alpha)\,g\bigl(\log(1+h_i)\bigr).
 \end{equation}
 
-\sublead{Choosing between A and B.} On the validation drafts, $\alpha=0.25$ worked best. A scores $0.25(0.25)+0.75(1)=0.8125$ and B scores $0.25(1)+0.75(2/3)=0.7500$. The votes put A first. To find the point where the order changes, set the two scores equal, $1-3\alpha/4=2/3+\alpha/3$. They tie at $\alpha=4/13$. At higher weights B ranks first.
+\sublead{Choosing between A and B.} When $\alpha=0$ the votes alone decide. When $\alpha=1$ the model alone decides. The best validation result came at $\alpha=0.25$. A scores $0.25(0.25)+0.75(1)=0.8125$, ahead of B at $0.25(1)+0.75(2/3)=0.7500$. To find the weight at which they tie, set $1-3\alpha/4=2/3+\alpha/3$. This gives $\alpha=4/13$. Above that weight B ranks first.
 
 \sublead{Avoiding repeated suggestions.} We choose ten papers one at a time from the first 25. We look for established work, recent papers gaining attention, related methods and background reading. We give a small bonus to a paper that adds a type of reference missing from the list. We lower a candidate's score slightly if it closely resembles a paper already selected in wording, age and citation history. This can reverse the order of two papers with almost equal scores.
 
 \clearpage
-\subsection{Choosing a reading list from a short phrase}\label{sec:topic}
-The student searching for \sample{Attention Transformer} gave us two words. Without a draft or a date to narrow the search, we look for papers that fit the phrase across the whole core collection. We use citation counts to help choose 15 to read.
+\taskheader{Choosing a reading list for a topic}
+\subsection{Choosing a reading list for a topic}\label{sec:topic}
+The student in our opening example gives us only the phrase \sample{Attention Transformer}. We use that phrase to find 750 papers on the subject. We can now make two lists of 15 papers from exactly the same candidates. The first uses the text ranking alone. The second gives frequently cited papers a chance to move up.
 
 \plate{topic}{A topic search with five candidates. \textbf{a)} A dash means that none of the query words matched. The text score combines two ranks. \textbf{b)} In this example, citation counts of 0, 3, 15 and 255 give scores of 0, 0.25, 0.50 and 1. \textbf{c)} E moves from fifth to first when we add the citation score.}{fig:topic}
 
 \sublead{Finding papers on the subject.} BM25 looks for each distinct word in the query. MiniLM~\cite{minilm} turns the phrase and each paper's title and abstract into unit vectors with 384 coordinates. It reads up to 256 tokens (words or parts of words) per text. A high cosine can reveal a match even when no words coincide.
 
-We combine all positive keyword matches with the full MiniLM ranking using Equation~\eqref{eq:rrf}. In \fig{topic}a, E has no matching query word but ranks fourth by cosine. Its score is $1/(60+4)=0.015625$. We keep the first 750 papers in the combined ranking. This limits the effect of highly cited papers that are only loosely related to the topic.
+We combine all positive keyword matches and the complete MiniLM ranking by Equation~\eqref{eq:rrf}. E in \fig{topic}a has no keyword match but ranks fourth by cosine. Its text score is $1/(60+4)=0.015625$. We keep the top 750. A paper below rank 750 cannot enter either list.
 
-\sublead{Using citations to choose what to read first.} Let $u_i$ be the combined text score for paper $i$ and $c_i$ the number of core papers that cite it. We divide each text score by the highest score and scale the log citation counts from zero to one. We use only the 750 candidates to find the minimum and maximum values.
+\sublead{Adding citations to the text ranking.} Let $u_i$ be paper $i$'s combined text score and $c_i$ the number of core papers citing it. We scale each score to give text and citations at most one point each. The maxima and minima are over the 750 candidates.
 \begin{equation}
  R_i=\frac{u_i}{\max_j u_j},\qquad
  \ell_i=\log(1+c_i),\qquad
  I_i=\frac{\ell_i-\min_j\ell_j}{\max_j\ell_j-\min_j\ell_j}.
 \end{equation}
-The best text match earns $R_i=1$. The most cited paper earns $I_i=1$. If the counts all tie, we give each paper the same score for citations. Taking logs narrows the gap between papers with hundreds of citations and papers with thousands.
+We use $\log(1+c_i)$ to keep zero citations meaningful and narrow the gap between hundreds and thousands of citations. If all counts tie, we give every paper the same citation score.
 
-We return the 15 highest sums $R_i+I_i$, breaking ties by identifier. In the example, B has 15 citations, so $I_B=\log(16)/\log(256)=0.5$. B's total of $0.504+0.5=1.004$ puts it just ahead of A at 1.000. E's 255 citations bring its total to $0.480+1=1.480$.
+The first list orders papers by $R_i$ and the second by $R_i+I_i$, breaking ties by identifier. In the example, A is first by text with $R_A=1$ and E is last with $R_E=0.480$. A has no citations, so its total stays at 1. E has the most citations, 255. Its total rises to $0.480+1=1.480$, putting E first.
 
 \clearpage

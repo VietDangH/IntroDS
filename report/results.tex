@@ -1,24 +1,29 @@
 \section{Results}
-\subsection{Finding papers that won Test-of-Time awards}
-Test-of-Time awards recognize work that continued to influence research years after publication. We used these papers to test whether a reader could find influential work near the top of each ranking. We matched 47 winners to papers in our collection by title, venue and year. Of those, 46 met the age and citation requirements for the 2025 ranking.
+\taskheader{Results for influence ranking}
+\subsection{Ranking papers by influence}
+We used Test-of-Time awards to judge how well a ranking identifies lasting contributions. We matched 47 winners to papers in the collection by title, venue and year. One did not meet the conditions in \tab{eligible}. This left 46 winners among the 43,408 papers we ranked.
 
-\sublead{Counting winners in the first 100 and 500 papers.} Suppose a reader examines the first 100 results. The fraction of the 46 winners the reader finds is called \emph{recall at 100}. For example, 21 of those 100 results were winners under PageRank. The recall is $21/46=45.7\%$. We divide by 46 because we want to know how many of the winners the reader found.
+\sublead{Citation count and PageRank.} We sorted the 43,408 papers once by citation count and once by PageRank. We then marked the same 46 winners on both lists and counted how many a reader would find by stopping at the same position on each list.
 
-\plate{graph_results}{\textbf{a)} Each row shows the fraction of winners in the first 100 and first 500 papers for one ranking. \textbf{b)} Each point gives the average percentile of the 46 winners. Bars show 95\% bootstrap intervals. \textbf{c)} A negative correlation with publication year means older papers tend to rank higher. We use 21,941 papers for the five-year score and 43,408 for the other measures.}{fig:graphresults}
+At 100 papers, the reader would find 19 winners by citation count and 21 by PageRank. At 500 papers, the reader would find 29 by citation count and 36 by PageRank. The advantage of PageRank grew from two winners at the first cutoff to seven at the second.
 
-PageRank and the global score each placed 21 winners in the top 100. When we extended the list to 500, PageRank included 36 winners, the global score included 31 and citation count alone included 29. A reader who checked the top 500 by PageRank would see $36/46=78.3\%$ of the winners after examining just $500/43{,}408=1.15\%$ of the papers.
+\plate{graph_results}{\textbf{a)} Each row is a separate ranking of the same papers. The circle counts award winners among the first 100 papers. The square counts winners among the first 500, including those already counted at 100. \textbf{b)} Each point gives the mean percentile of the 46 winners. \textbf{c)} Negative correlations indicate a tendency to favor older papers. The five-year score covers 21,941 papers and the other scores cover 43,408.}{fig:graphresults}
 
-\sublead{Where the other winners ranked.} Recall at 500 treats a winner in 501st place the same as a winner in 40,000th place. To distinguish the two, we also calculated the percentile of each winner among the 43,408 papers. The average was 99.18 for PageRank and 98.82 for the global score. A percentile of 99 places a paper in roughly the top 1\%.
+\sublead{The fraction of winners found.} Dividing by the 46 winners gives \emph{recall}. At 500 papers, citation count achieves $29/46=63.0\%$ recall and PageRank achieves $36/46=78.3\%$. We also tried combining eight measures of influence. The global score placed 31 winners in its first 500 papers, two more than citation count and five fewer than PageRank.
 
-We used a bootstrap to see how much these averages depend on which papers won. We drew 46 winners at random with replacement, so a winner could appear more than once. We repeated this 2,000 times. The bars in \fig{graphresults}b span the middle 95\% of the resulting averages.
+\sublead{Looking beyond the cutoff.} A winner just outside the top 500 and one in last place both contribute zero to recall at 500. We therefore also looked at the percentile of every winner. The mean was 98.25 for citation count, 99.18 for PageRank and 98.82 for the global score. A percentile of 99 puts a paper in the top 1\%.
 
-PageRank also showed the strongest tendency to favor older work. Its correlation with publication year was $-0.606$, compared with $-0.450$ for the global score and $-0.002$ for the cohort score. Test-of-Time awards also favor older work by design. Our next comparison holds publication year fixed.
+To draw the intervals in \fig{graphresults}b, we sampled 46 winners with replacement, so the same winner could appear more than once. We calculated the mean percentile for each of 2,000 such samples. The bars cover the middle 95\% of these means.
+
+One reason PageRank may do well here is that it tends to favor older papers ($\rho=-0.606$ with publication year). Test-of-Time awards also recognize older work. To separate this effect from differences among papers of the same age, we next compare papers published in the same year.
 
 \clearpage
-\subsection{Comparing papers published in the same year}
-For 92 Best Paper or Outstanding Paper winners, we had at least five full years to observe citations. We calculated each winner's percentile among papers from the same year. For the cohort score we used the winner's year and topic when the group was large enough. The median gives the middle of the winners' percentiles.
+\stepheading{Holding publication year fixed}
+A paper that places high among all papers may have had many more years to attract citations than its competitors. We made two comparisons in which the papers being compared appeared in the same year. The first uses award winners. The second uses the type of presentation each conference selected.
 
-\sublead{Talks and posters.} To compare more papers, we looked at which papers conference organizers chose for oral, spotlight or highlight presentations. We call these talks for short. We paired each talk with every poster from the same conference and year. A ranking earns one point if it puts the talk first, half a point for a tie and zero if it puts the poster first.
+\sublead{Best Paper awards.} We found 92 Best Paper or Outstanding Paper winners with five full years of follow-up. For each winner we calculated its percentile among eligible papers published that year. For the cohort score, we also matched on topic when the group was large enough. We summarize the 92 percentiles by their median.
+
+\sublead{Talks and posters.} For a larger comparison, we grouped oral, spotlight and highlight presentations together as talks. We paired each talk with every poster at the same conference in the same year. A ranking earns one point if the talk comes first, half for a tie and zero if the poster comes first.
 
 \plate{auc}{Three talks and four posters. \textbf{a)} U and K have the same score. \textbf{b)} U ranks above J and ties with K, earning 1.5 points. Each row compares a talk with all four posters. \textbf{c)} We gradually lower the score needed to enter the list. The axes show the fractions of posters and talks that qualify. On the diagonal, the same fraction of each group qualifies.}{fig:auc}
 
@@ -37,36 +42,39 @@ Five-year score & 79.62 & 0.5827 [0.5579, 0.6081]\\
 \bottomrule
 \end{tabular*}}{We compared 7,566 papers in nine groups, each from one conference in one year between 2018 and 2020. We averaged the nine AUCs with equal weight. The intervals come from 1,000 bootstrap samples, drawing talks and posters separately within each group.}
 
-The median award winner ranked at the 84th percentile by PageRank, ahead of about four out of five peers. For talks and posters, both PageRank and the cohort score earned about 61\% of the possible points. The cohort score agreed with the presentation choices about as often as PageRank did, while showing little tendency to favor older papers.
+The median winner reached the 80th percentile by citation count and the 84th by PageRank. In the second comparison, citation count earned 58.9\% of the possible points and PageRank earned 60.9\%. The cohort score earned 60.8\%, almost the same as PageRank, with much less tendency to favor older papers ($\rho=-0.002$ in \fig{graphresults}c).
 
 \clearpage
-\subsection{Finding a draft's references and putting them in order}
-An author looking at ten suggestions can miss a useful reference for two reasons. The search may never find it, or it may find it and rank it eleventh. We measure these two steps separately because moving papers up the list can only help with the second problem.
+\taskheader{Results for draft recommendations}
+\subsection{Recommending references for a draft}
+The draft search makes two decisions. It chooses up to 200 candidates and then orders them to show the first ten to the author. If the author cannot find a reference in the first ten, we need to know whether the search missed it or the ranking placed it too low. We use the same example to measure both steps.
 
 \plate{gain}{A draft with five references that the search could have found. \textbf{a)} The search finds A and C but misses X, Y and Z. \textbf{b)} Moving C from third to second gives the best possible order for these candidates. \textbf{c)} The lower a reference appears on the list, the less it adds to the score. \textbf{d)} The total rises at each position occupied by a reference.}{fig:gain}
 
-\sublead{The fraction of references found.} For each draft $Q$ we compare the candidates $C_Q$ with the eligible references $Y_Q$ in the hidden bibliography. In \fig{gain}a, only A and C appear in both sets. The fraction we found, called \emph{retrieval recall}, is $|Y_Q\cap C_Q|/|Y_Q|=2/5=0.40$. Changing the order of A and C cannot improve this number.
+\sublead{Measuring the search.} We start with the entire eligible bibliography $Y_Q$ and count how many of its papers reached the candidate set $C_Q$. The bibliography in \fig{gain}a contains five papers. Only A and C reached the candidates. The search therefore has \emph{retrieval recall} $|Y_Q\cap C_Q|/|Y_Q|=2/5=40\%$.
 
-\sublead{The order of the suggestions.} We give more credit to references near the top because the author sees them first. Let $z_r$ be one if the paper at rank $r$ appears in the hidden bibliography and zero otherwise. The \emph{discounted cumulative gain} (DCG) adds up the credit for the first $k$ positions,
+\sublead{Measuring the order.} We now hold the candidates fixed. The best we can do is put A and C first and second. In the observed order, C comes third. To measure the cost of that one-place delay, we give a reference less credit the farther down the list it appears. Write $z_r=1$ if position $r$ contains a reference and zero otherwise. The \emph{discounted cumulative gain} (DCG) up to position $k$ is
 \begin{equation}
  \mathrm{DCG}@k=\sum_{r=1}^k \frac{z_r}{\log_2(r+1)} .
 \end{equation}
-A is first and earns $1/\log_2 2=1$. C is third and earns $1/\log_2 4=0.5$. The total is 1.5. If we moved C to second place, it would earn $1/\log_2 3\approx0.631$. This would give the highest total possible with these same candidates, 1.631.
+A earns $1/\log_2 2=1$ in either order. C earns $1/\log_2 4=0.5$ in third place and $1/\log_2 3\approx0.631$ in second. The observed order earns 1.500 points and the best possible order earns 1.631.
 
-The maximum depends on how many references the search found. To compare drafts, we divide each observed total by the best total for that draft. This gives a score between zero and one called \emph{normalized discounted cumulative gain} (NDCG). For the first ten positions we get
+Dividing by the best possible gain puts drafts with different numbers of references on the same scale. We call the ratio \emph{normalized discounted cumulative gain} (NDCG). For the first ten positions,
 \begin{equation}
  \ndcg@10=\frac{\mathrm{DCG}@10}{\mathrm{Ideal\ DCG}@10}
           =\frac{1.500}{1.631}\approx0.920 .
 \end{equation}
-The score is close to one because both references we found are near the top. The three missing references lower retrieval recall. When we find no references, recall is zero. We omit that draft from the NDCG comparison because its ideal gain is zero.
+The search found only two of five references. The ordering still earns 0.920 because both of the references it had available appear near the top. Moving C up one place would give a perfect ordering score of one while leaving retrieval recall at 40\%.
 
 \clearpage
-\subsection{Results on drafts from 2024 to 2026}
-We calculated the fraction of eligible references found for each draft and then averaged those fractions. The search found 39.20\% in training, 39.53\% in validation and 37.39\% in testing. For 325 of the 48,329 test drafts, the search found no references. We include these drafts in the 37.39\% but can compare rankings only for the other 48,004.
+\stepheading{Recommendations for drafts published from 2024 to 2026}
+\sublead{How many references the search found.} We calculated retrieval recall for each draft, then averaged over drafts. The averages were 39.20\% for training, 39.53\% for validation and 37.39\% for testing. All 48,329 test drafts contribute to the 37.39\%, including 325 for which the search found no references.
 
-\plate{draft_results}{\textbf{a)} The highest validation score occurs at $\alpha=0.25$. Each dot marks one weight we tried. \textbf{b)} NDCG for the first 10, 20 and 50 suggestions on test drafts. \textbf{c)} Of the references found by the search, the fraction in those first positions. The combined method includes the final adjustment for diversity.}{fig:draftresults}
+For those 325 drafts the best possible gain is zero. We cannot divide by zero, so we compare rankings on the other 48,004 drafts. Each method ranks exactly the same candidates for a given draft. For tied scores we average NDCG over the possible orders.
 
-\sublead{Choosing the model weight.} On the validation drafts, the best NDCG@10 was 0.4389 when we gave the model one quarter of the weight and the anchors three quarters. The neighboring model weights of 0.20 and 0.30 both gave 0.4385. We used 0.25 for testing. Each method ranked the same candidates. When scores tied, we averaged NDCG over the possible orders.
+\plate{draft_results}{\textbf{a)} We varied the weight $\alpha$ on the model and gave the votes the remaining weight. \textbf{b)} Test NDCG for lists of 10, 20 and 50 suggestions. \textbf{c)} Of the references the search found, the fraction that made it into lists of each length. The combined ranking includes the final adjustment for diversity.}{fig:draftresults}
+
+\sublead{Choosing the weight before testing.} On the validation drafts, giving the model 25\% of the weight and the votes 75\% gave the best NDCG@10, 0.4389. Model weights of 20\% and 30\% both gave 0.4385. We kept the 25\% setting for the test drafts.
 
 \tableblock{tab:rankers}{
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
@@ -78,15 +86,16 @@ LambdaMART & 0.3603 & 0.6156 & 18.90\%\\
 Anchor support & 0.3844 & 0.6096 & 19.30\%\\
 Combined with diversity & 0.4041 & 0.6463 & 20.86\%\\
 \bottomrule
-\end{tabular*}}{For mean reciprocal rank (MRR), we locate the first correct suggestion on each list. We give it 1 if it comes first, $1/2$ if it comes second, $1/3$ if it comes third, and so on. We average these values over drafts. The last column gives the percentage of the references found by the search that appeared in the first ten.}
+\end{tabular*}}{Mean reciprocal rank (MRR) measures how soon the first correct suggestion appears. A draft earns 1 for first place, $1/2$ for second, $1/3$ for third, and so on. We average over drafts. The last column includes only references that reached the candidate set.}
 
-\sublead{How the methods compare.} LambdaMART scored slightly higher than anchor support on the first correct suggestion (MRR). Anchor support did better across the first ten positions (NDCG@10). Combining the two raised NDCG@10 to 0.4039. The adjustment for diversity raised it to 0.4041. We compared that final score with anchor support for each draft. A one-sided Wilcoxon signed-rank test on the paired differences favored the final order ($p<10^{-40}$).
+\sublead{The first ten suggestions.} On the test drafts, NDCG@10 was 0.3603 for LambdaMART alone and 0.3844 for anchor votes alone. Combining them raised the score to 0.4039. The adjustment for diversity raised it to 0.4041. We paired each draft's final NDCG@10 with its NDCG@10 from votes alone. A one-sided Wilcoxon signed-rank test favored the final ranking ($p<10^{-40}$).
 
-Of the references the search found, 20.86\% appeared in the first ten suggestions and 54.26\% in the first fifty. The 37.39\% retrieval figure uses a different denominator. Suppose a draft has 20 eligible references. If the search finds five and puts two in the top ten, retrieval recall is $5/20=25\%$. The last column of \tab{rankers} counts only the five we found, so this draft contributes $2/5=40\%$.
+For the combined method, 20.86\% of the references found made the first ten and 54.26\% made the first fifty. The 37.39\% above measures the search across the whole eligible bibliography. In \fig{gain}, the search found two of five references (40\%). Both appeared in the top ten, so the last column would record two of two (100\%).
 
 \clearpage
-\subsection{Measuring how much of a topic a reading list covers}
-A survey on attention might discuss efficient computation, image recognition and interpretation in separate sections. A list with ten papers on image recognition could include ten papers from the survey and still tell the reader little about the other two subjects. We want to know both how many survey papers we found and which parts of the topic they cover.
+\taskheader{Results for topic reading lists}
+\subsection{Choosing a reading list for a topic}
+Suppose a survey on attention covers image recognition, efficient computation and interpretation. A list of 15 papers could include 15 references from the first section and leave the other two subjects untouched. We therefore measure how many survey references appear on a list and how many different parts of the survey those papers represent.
 
 We search for the survey topic. We identify each subtopic by its place in the outline, such as \emph{Applications / Image recognition}. We match Zhu's references to core papers by identifier. For Zhang's references, we require a unique match by title after cleaning. For query $q$, the references we can match form the set $G_q$. We can assess a subtopic only if at least one of its references belongs to this set.
 
@@ -101,17 +110,17 @@ Zhang full & 72 & 71 & 55 & 3,815 & 1,104\\
 \bottomrule
 \end{tabular*}}{We score surveys with at least one reference in our collection and group similar surveys into families. The last two columns count references assigned to sections and how many of these we can match to a core paper. Each paper counts once per survey.}
 
-\sublead{Hits and breadth.} A \emph{hit} is a paper in the first 15 results that also appears in $G_q$. Dividing the number of hits by $|G_q|$ gives recall. We measure \emph{breadth} as the fraction of subtopics for which we found at least one paper. A paper cited in two sections can count toward both.
+\sublead{Counting papers and sections.} A \emph{hit} is a paper in the first 15 that belongs to $G_q$. Recall divides the hits by the number of eligible survey references. Breadth is the fraction of eligible sections that cite at least one hit. One paper can count toward several sections.
 
 \plate{matching}{Each line connects a paper to a section that cites it. Solid lines and shaded cells mark our assignments. \textbf{a,d)} Papers 1 and 2 represent sections A and B. \textbf{b,e)} Assigning paper 1 to B and paper 2 to C frees A for paper 3. \textbf{c,f)} Paper 4 also covers C. None of the four papers covers D.}{fig:matching}
 
 \sublead{A different paper for each subtopic.} We connect papers on one side of a graph to sections on the other. In this \emph{bipartite graph}, we seek as many paper--section pairs as possible without using a paper or section twice. This is a maximum matching. We call the number of pairs \emph{Matches}.
 
-In \fig{matching}a the first two papers cover three of four sections, so breadth is $3/4$. They can form only two pairs. Paper 3 raises the number of pairs to three without changing breadth. Paper 4 adds a hit but leaves both other measures unchanged.
+In \fig{matching}a two hits cover three of four sections, giving 75\% breadth but only two matches. Paper 3 raises the number of matches to three while breadth stays at 75\%. Paper 4 adds a hit. It cannot add a match because it only covers C, which already has a paper.
 
 \clearpage
-\subsection{Choosing how many papers to consider}
-We used the Zhu development surveys to decide how many candidates to keep and how much weight to give citations. Several surveys on nearly the same subject could give that subject too much influence. We group related surveys into \emph{families} and give each family equal weight.
+\stepheading{Choosing the size of the candidate set}
+We kept the final list at 15 papers throughout. To choose how many candidates to consider before making that list, we compared four sizes on the Zhu development surveys. Some surveys cover nearly the same topic. To keep them from dominating the comparison, we gave each group of related surveys, or \emph{family}, the same weight.
 
 We link two surveys if their Jaccard similarity reaches 0.50 for words in the topics or 0.35 for references in the core collection. We also linked one pair of Zhu surveys manually. Surveys connected directly or through another survey belong to the same family.
 
@@ -119,21 +128,21 @@ Suppose three surveys in one family have 1, 2 and 3 matches, while the only surv
 
 \plate{selection}{Choosing from 75, 200, 750 or 1,500 papers. \textbf{a)} As we keep more candidates, we find a larger fraction of the survey's references. \textbf{b)} For each size, we try equal weights on text and citations, then double the weight on citations. Both horizontal axes use a logarithmic scale. The dashed lines mark our choice of 750 candidates.}{fig:selection}
 
-\sublead{Finding enough papers.} Increasing the number of candidates from 75 to 750 raised the fraction of eligible survey references we found from 23.5\% to 46.6\%. We call this fraction \emph{pool recall}. The larger pool also includes weaker text matches. A widely cited paper on a related subject can take one of the 15 places from a paper closer to the topic.
+\sublead{Finding more references.} We call the fraction of eligible survey references among the candidates \emph{pool recall}. Increasing the pool from 75 to 750 nearly doubled it, from 23.5\% to 46.6\%. But only 15 papers can reach the reader, so we judge the final order separately.
 
-\sublead{Choosing among the lists.} We wanted a different paper for each subtopic, so we awarded one point per match plus a quarter point per hit. The bars over the two terms denote averages over families.
+\sublead{Choosing a list of 15.} We want a different paper for each subtopic. We therefore award one point for each match and a quarter of a point for each hit. The bars denote family averages.
 \[
  U=\overline{\mathrm{Matches}@15}+0.25\,\overline{\mathrm{Hits}@15}.
 \]
-At 750 candidates, equal weights on text and citations gave $U=1.718$. Doubling the weight on citations lowered the score to 1.488.
+We compare $R_i+I_i$ with $R_i+2I_i$ for the same candidates. At 750 papers, equal weights give $U=1.718$. Doubling the citation weight lowers it to 1.488. A widely cited paper can displace a closer text match when citations carry more weight.
 
 We also varied how we scaled the scores and tested limits on how many papers could enter the top 15 from below rank 75. We kept settings within 0.10 of the best score, 1.766. We favored settings that put the original Transformer paper in the top 15 for our opening query. Its initial rank of 699 ruled out a search limited to 200 candidates.
 
 Among settings within 0.05 of the best remaining score, we chose the one with the highest average cosine between the query and the 15 papers. This favored a closer text match when coverage was similar. We selected 750 candidates, equal weights and no limit on the number of papers promoted from below rank 75.
 
 \clearpage
-\subsection{How citations changed the reading lists}
-BM25 and MiniLM each returned their own top 15. We then combined the two rankings by reciprocal rank fusion. Three methods chose 15 papers from the resulting top 750. \emph{Text fusion} kept that order. \emph{Citations} used citation counts alone. \emph{Combined} added the citation score to the text score.
+\stepheading{Comparing lists with and without citation counts}
+For a given topic, we made two lists from the same 750 candidates. \emph{Text fusion} takes the 15 best text matches. \emph{Combined} adds the citation score to each paper's text score before choosing 15. For context, we also show the keyword search (BM25), the vector search (MiniLM) and a ranking of the 750 candidates by citation count alone.
 
 \tableblock{tab:topic}{
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
@@ -154,34 +163,35 @@ Zhang full & BM25 & 0.605 & 0.777 & 7.1\% & 11.4\% & 39.7\%\\
 \bottomrule
 \end{tabular*}}{We averaged the results within each family, then across families. Pool recall uses all 750 candidates. Matches, hits, recall and breadth use the first 15 papers. The last three rows for each survey collection differ only in how they order the candidates.}
 
-On the Zhu test surveys, adding citations to text increased the average number of matches from 1.232 to 2.065. The gain of 0.833 means readers got a separate paper for almost one more subtopic per list. On the Zhang surveys the gain was 0.818. The share of eligible Zhang references in the first 15 results rose from 9.7\% to 17.5\%.
+On the Zhu test surveys, the text ranking covered 21.5\% of eligible sections. Adding citations raised coverage to 30.6\%. On the Zhang surveys the same change raised coverage from 15.5\% to 26.3\%. The number of sections with a separate paper also rose, from 1.232 to 2.065 per list on Zhu and from 0.908 to 1.726 on Zhang.
 
-\plate{topic_results}{\textbf{a)} Average number of subtopics with a separate paper on the list. \textbf{b)} Each point shows how many more matches the combined method found on average than text fusion or citation counts alone. Bars show the middle 95\% of 10,000 bootstrap samples of families, keeping all three rankings together.}{fig:topicresults}
+\plate{topic_results}{\textbf{a)} Average number of sections with a separate paper on each list. \textbf{b)} Each point shows how many more matches the combined method found per list than the indicated alternative. Zero means no difference. The bars span the middle 95\% of 10,000 bootstrap samples of survey families. Each sample uses the same families for all rankings.}{fig:topicresults}
 
-\sublead{Overlap between the surveys.} The Zhu and Zhang surveys share topics and references. For the row labeled \emph{Zhang reduced}, we removed Zhang families that met either similarity threshold with a Zhu survey. We also removed references that appeared in Zhu. We could still score 24 families with 232 eligible references. The gain over text alone fell to 0.208 matches per list, with a 95\% interval from 0.000 to 0.417. Of the 24 families, six gained matches, 17 tied and one lost matches.
+\sublead{The effect of shared topics.} On all Zhang surveys, adding citations to text gained $1.726-0.908=0.818$ matches per list. For \emph{Zhang reduced}, we removed families similar to a Zhu survey and references also found in Zhu. This left 24 families and 232 eligible references. The gain fell to 0.208, with a 95\% interval from 0.000 to 0.417. Six families gained matches, 17 tied and one lost matches.
 
 \clearpage
+\taskheader{\ShortTitle}
 \section{Conclusion}
-The student who searched for \sample{Attention Transformer} could have read hundreds of results before reaching the original paper. All 14 other papers on our final list cite it. Counting citations from the full collection moved it from 699th to 11th. That change was possible because the text search kept enough papers for the original to be among the candidates.
+A citation can tell us where to look for a paper or help us decide which of several papers to read first. The difference matters in the Transformer example. A text search found \emph{Attention Is All You Need}, but at rank 699. Using citations to change the order brought it to rank 11. That was enough to put it on a list of 15 papers.
 
-The authors of the same paper faced a different problem. Of their 39 references, 22 appeared outside the eight venues we started with. No change to the order of papers within those venues could have found those 22 references. We had to include papers from other venues before the search could suggest any of them.
+Now consider the 39 papers that the authors of \emph{Attention Is All You Need} cited. Our original collection contained only 17 of them. Changing the order could never recover the other 22. We had to expand the collection before the search could suggest any of those papers.
 
-\subsection{Finding work with lasting influence}
-PageRank placed 36 of 46 Test-of-Time winners in the first 500 papers. Counting citations found 29 and combining eight measures of influence found 31. A reader inspecting the same number of results would find seven more winners by following chains of references than by counting direct citations.
+\subsection{Identifying influential work}
+For a reader looking for work with lasting influence, following chains of references was more useful than counting direct citations alone. We compared the first 500 papers in each ranking against the same 46 Test-of-Time winners. Citation count found 29 winners. PageRank found 36, seven more for the same number of papers examined. Combining all eight measures found 31, so the additional measures did not improve on PageRank in this test.
 
-The comparison changes when we care about how quickly a paper attracts attention. By 2025, papers published in 2015 had received more citations on average than papers published in 2019. During the first five years after publication, the 2019 papers received more. We would use the five-year comparison to study early influence. To see how a paper stands among its contemporaries, we would compare it with papers from the same year and topic.
+The choice of method also depends on whether we care about lasting influence or early attention. The 2015 papers received more citations on average by the end of 2025, but the 2019 papers received more during their first five years. To compare how quickly other researchers took up the work, we would count the same five years after publication for both groups.
 
 \subsection{Suggesting references for a draft}
-The bibliographies of similar papers gave useful recommendations on their own. Ranking the candidates by anchor votes gave an NDCG@10 of 0.3844. Adding the model raised it to 0.4039. The final adjustment to avoid similar suggestions raised it only slightly, to 0.4041.
+The biggest loss occurred before the model ordered the candidates. The search found 37.39\% of each test draft's eligible references on average. Nearly two thirds of the references were missing from the list the model received.
 
-On average, the search found just 37.39\% of a test draft's eligible references. Even an ideal ranking would leave the missing references out. To improve the recommendations, we would first examine those missing papers. Recent papers may have few citations, so we could try a wider text search for them. For older papers that use different terms, we could try following references from more starting papers.
+For the papers we did find, combining the model with votes from similar papers gave the best first ten suggestions. The combined ranking placed 20.86\% of the retrieved references in the first ten, compared with 19.30\% for votes alone. To improve the search itself, we could check which missed papers used different terminology and which were too recent to have been cited by similar papers.
 
-\subsection{Choosing what to read on a new topic}
-On both survey collections, including citation counts helped us choose papers from more subtopics. The benefit was smaller after we removed topics and papers the two collections shared. The Zhu development and test surveys also shared 257 eligible papers. We examined both survey collections during development, so a new collection would give us a more independent test.
+\subsection{Exploring a topic}
+When we kept the reading list at 15 papers, adding citation counts to the text search helped cover more sections of a survey. The gain was smaller after we removed topics and references shared by the Zhu and Zhang collections. The Zhu development and test surveys also shared 257 eligible papers. We examined both collections during development, so a new set of surveys would give us a more independent test.
 
 The results also tell us which papers readers may miss. In the Zhang surveys, our lists included 71 of 384 references with at least 100 citations (18.5\%). For papers with 1 to 99 citations, they included 90 of 705 (12.8\%). They missed all 15 papers that had no citations. A recent paper can have few citations simply because other researchers have had little time to read it.
 
-For someone interested in recent work, we could reserve two of the 15 places for new papers chosen by text similarity alone. A comparison on new surveys could show how many additional recent papers readers would find and which subtopics, if any, they would lose from the list.
+For a student who wants to follow recent advances, we could reserve two of the 15 places for recent papers chosen by text similarity alone. We could then compare the two lists on the same new surveys, counting both the recent papers gained and any subtopics lost.
 
 \clearpage
 \begingroup
