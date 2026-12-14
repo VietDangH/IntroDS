@@ -161,9 +161,9 @@ def draft_results():
     return d
 
 
-def topic_results():
+def selection():
     study = data("studies")["topic"]
-    d = Drawing(82)
+    d = Drawing(76.3)
     d.panel(.4, 3, "a")
     ax = d.axes(15.8, 10.5, 62, 52)
     sizes = [str(n) for n in study["development_depth"]]
@@ -177,6 +177,37 @@ def topic_results():
     mark(ax, x, study["pool_recall"], CLAY, BROWN, size=5.9)
     pointer(ax, "46.6%", (x[2], 46.6), (2.43, 50.2))
     d.text(46, 4.35, "Zhu development", 10.4)
+    d.panel(81.4,3,"b")
+    a = d.axes(99.1,10.5,62,52)
+    a.set(xlim=(x.min()-.08,x.max()+.09),ylim=(1.40,1.80),yticks=[1.4,1.5,1.6,1.7,1.8],
+          ylabel=r"Selection score $U$",xlabel="Number of candidates")
+    a.set_xticks(x,sizes)
+    guides(a,x[2])
+    for i,(key,fc,ec,shape) in enumerate([("utility_one",SEA,GREEN,"o"),
+                                          ("utility_two",CLAY,BROWN,"s")]):
+        series(a,x,study[key],fc,ec,shape,str(i+1),size=5.7)
+        xx = [99,132][i]
+        d.base.plot(xx,4.3,shape,ms=5.4,mec=ec,mfc=fc,mew=.72)
+        d.text(xx+2.9,4.3,"Weight "+str(i+1),9.9,ha="left")
+    pointer(a,"1.718",(x[2],study["utility_one"][2]), (2.69,1.628),.2,size=9.6)
+    return d
+
+
+def topic_results():
+    study = data("studies")["topic"]
+    d = Drawing(76.3)
+    d.panel(.4, 3, "a")
+    a = d.axes(20.6,10.5,56.8,52)
+    a.set(xlim=(.10,2.28),ylim=(2.52,-.52),xticks=[.5,1,1.5,2],xlabel="Matches per list")
+    a.set_yticks([0,1,2],["Zhu\ntest","Zhang\nfull","Zhang\nreduced"])
+    for i, row in enumerate(study["matches"]):
+        a.plot([min(row[-3:]), max(row[-3:])], [i,i], color=GREY,lw=.87)
+        for v,(fc,ec,shape) in zip(row[-3:],[(SEA,GREEN,"o"),(CLAY,BROWN,"s"),(BLUE,NAVY,"^")]):
+            mark(a,v,i,fc,ec,shape,size=4.35)
+    for xx,lab,fc,ec,shape in [(11,"Text",SEA,GREEN,"o"), (29,"Citations",CLAY,BROWN,"s"),
+                                (54,"Combined",BLUE,NAVY,"^")]:
+        d.base.plot(xx,4.3,shape,ms=5.25,mec=ec,mfc=fc,mew=.7)
+        d.text(xx+2.5,4.3,lab,9.65,ha="left")
     d.panel(81.4, 3, "b")
     ax = d.axes(104.8, 10.5, 57, 52)
     ax.set(xlim=(-.1, 1.31), ylim=(2.52, -.52), xticks=[0, .4, .8, 1.2],

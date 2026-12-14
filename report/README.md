@@ -16,9 +16,9 @@ The script runs XeLaTeX, BibTeX and two more XeLaTeX passes. After checking the 
 
 ## Edit
 
-- [main.tex](main.tex) contains the abstract, literature survey, data preparation, task definitions and influence scores. [recommendation.tex](recommendation.tex) describes the two searches. [results.tex](results.tex) contains the evaluation and conclusion.
+- [main.tex](main.tex) introduces the three problems and reviews related work. [collection.tex](collection.tex) describes the data and defines the tasks. [influence.tex](influence.tex) develops the graph measures. [recommendation.tex](recommendation.tex) describes how to find references for a draft and select papers for a topic. [results.tex](results.tex) contains the evaluation and conclusion.
 - [metadata.tex](metadata.tex) sets the title, byline and running header. [references.bib](references.bib) supplies the bibliography.
-- [figures.py](figures.py) builds 14 figures in report order. [mechanisms.py](mechanisms.py) implements the worked examples and [measurements.py](measurements.py) plots the [study results](../results/README.md). They share [drawing primitives](report_art.py) and [figure utilities](figure_tools.py).
+- [figures.py](figures.py) builds 22 figures in report order. [mechanisms.py](mechanisms.py) and [walkthroughs.py](walkthroughs.py) draw the worked examples, including [PageRank](figures/pagerank.pdf), [anchor votes](figures/support.pdf) and [subtopic matching](figures/matching.pdf). [measurements.py](measurements.py) plots the [study results](../results/README.md). They share [drawing primitives](report_art.py) and [figure utilities](figure_tools.py).
 - Each figure has a print PDF and an editable SVG in [figures](figures/). Regeneration replaces both files. For a single figure, run `python report/figures.py credit` with the name used in the LaTeX source.
 
 ```sh

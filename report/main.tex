@@ -2,152 +2,66 @@
 \input{metadata}
 \input{report-style}
 \begin{document}
-\opening{We studied how citations help readers find scientific papers. Our collection covers 130,855 papers from eight computer science venues. To identify influential papers, we used PageRank, which gives more weight to citations from other influential papers. Its top 500 included 36 of 46 Test-of-Time award winners. To suggest references for a draft, we found similar papers and searched their bibliographies. On average, this search found 37\% of the draft's references available in our collection. For topic searches, we compared lists of 15 papers with the sections of published surveys. Lists based on both text and citations covered more subtopics than lists based on text alone.}
+\opening{We studied how citations help readers find scientific papers. Our collection contains 130,855 papers from eight computer science venues. To find influential work, we used PageRank to estimate how often a reader following references would reach each paper. It placed 36 of 46 Test-of-Time award winners in the top 500. To suggest references for a draft, we found similar papers and searched their bibliographies. On average, the search found 37\% of the draft's references available in our collection. To build a reading list, we combined text similarity with citation counts. Lists of 15 papers then covered more subtopics in published surveys than lists based on text alone.}
 
 \section{Introduction}
-The title of the paper that introduced the Transformer, \emph{Attention Is All You Need}~\cite{attention}, does not contain the word \emph{Transformer}. For the query \sample{Attention Transformer}, our search of titles and abstracts ranked the paper 699th. Adding citation counts moved it to 11th. All fourteen other papers in the resulting list cited it.
+A reader learning about Transformers wants to find the paper that introduced the model. With time to read only 15 papers, the reader starts with the search phrase \sample{Attention Transformer}. Vaswani et al. introduced the architecture in \emph{Attention Is All You Need}~\cite{attention}. The title contains \emph{Attention} but omits \emph{Transformer}. Our search of titles and abstracts placed the paper at rank 699, far below the first 15 results. When we also considered how often other papers cited it, the paper rose to rank 11.
 
-\plate{attention}{Citations for the query \sample{Attention Transformer}. \textbf{a)} A filled cell in row $i$, column $j$ indicates that the paper at rank $i$ cites the paper at rank $j$. Column 11 marks the original Transformer paper. \textbf{b)} Summing each column gives the citations received within the list. \textbf{c)} Citations to the Transformer paper from the full collection, by year of the citing paper. The hatched bar covers part of 2026.}{fig:attention}
+\plate{attention}{The 15 papers returned for \sample{Attention Transformer}. \textbf{a)} Read across a row to find the references of one paper. Read down a column to find the papers that cite it. \textbf{b)} Each point counts the filled cells in one column. \textbf{c)} Citations to the Transformer paper across all eight venues, grouped by the year of the citing paper. The hatched bar covers only part of 2026.}{fig:attention}
 
-In \fig{attention}b, the Transformer paper receives 14 citations and \emph{An Image Is Worth 16$\times$16 Words} at rank 2 receives 11. Across all eight venues, the Transformer paper receives 13,849 citations (\fig{attention}c).
+Follow the first row in \fig{attention}a. The top result cites five other papers on the list, including the one at rank 11. Now follow the orange column down. Every paper except the Transformer paper itself cites it. The 14 citations in this column tell us how the selected papers relate to one another.
 
-We use the network through 2025 to rank influential papers and combine citation counts with text similarity to find papers on a topic. To suggest references for a new draft, we start with its title and abstract, find related papers and follow their citations.
+The search used a larger count. Across the collection, 13,849 papers cited the Transformer paper. We could count these links before choosing the list. The 14 links within the list became visible to us only after we selected the 15 papers.
+
+\clearpage
+\subsection{Three uses of a bibliography}
+Consider the same Transformer paper from the perspective of its authors in 2017. The thousands of citations in \fig{attention}c had yet to appear. Suppose the authors wanted to find earlier approaches to sequence modeling. A search for their new architecture by name would miss those approaches. They could instead find papers describing the same problem and check which sources those papers cited. This search starts from the text of the draft and follows citations back to earlier work.
+
+For a researcher tracing the origins of a method, the difficulty is different. A survey may collect many citations because it summarizes the field, while an earlier paper introduced a technique that researchers now take for granted. Following chains of references can connect a reader to that earlier work. For a reader with time for only 15 papers, there is another constraint. A list of influential papers on a single technique may leave most of the subject unexplored.
+
+\plate{overview}{Three calculations on the same five papers. Each arrow points from a paper to a reference. A dark cell records one arrow. \textbf{a)} Counting incoming arrows gives A and B two citations each. \textbf{b)} Gray cells hide the links of draft E. Its closest text match, D, supplies two suggestions. \textbf{c)} Each paper receives a text score and a citation score. Adding the two rows gives the ranking for a topic.}{fig:overview}
+
+\sublead{Influence.} In \fig{overview}a, B and C both cite A, while D and E both cite B. A and B tie by citation count. Yet B itself cites A, so some of the attention that B receives may also lead readers to A. PageRank gives us a way to include this indirect connection.
+
+\sublead{References for a draft.} In \fig{overview}b, suppose E is a draft and its wording most closely resembles D. Reading across row D gives B and C. When we uncover E's own list, we find B and D. The search recovered one reference, B, and missed D. Including the text matches themselves would make D available as well.
+
+\sublead{Papers on a topic.} In \fig{overview}c, A and B have equal citation scores, but A is a closer text match. A scores $0.90+1.00=1.90$. C scores $1.00+0.63=1.63$, ahead of B at $0.20+1.00=1.20$. A and C therefore occupy the first two positions. The scores here illustrate the calculation. We derive both terms for a full search in Section~\ref{sec:topic}.
+
+\sublead{Evaluating the choices.} Each task has a different definition of a good result. To evaluate influence, we check whether a ranking places papers recognized for lasting contributions near the top. For a draft, we compare the suggestions with the author's bibliography. For a topic, we check whether different papers on the list represent different sections of a published survey.
 
 \clearpage
 \section{Literature survey}
-\subsection{Citation analysis}
-PageRank divides each paper's weight among its references. A citation from a paper with a short bibliography therefore carries more weight than one from an equally ranked paper with a long bibliography. Chen et al.~\cite{chen} applied PageRank to Physical Review papers published from 1893 to 2003 and identified papers that ranked much higher by PageRank than by citation count.
+\subsection{Measuring influence through citations}
+A citation count gives the same weight to a reference in a bibliography of five papers and one in a bibliography of fifty. PageRank~\cite{pagerank} models a reader who picks one of the references at random. Conditional on following a reference, the reader has a one-in-five chance of choosing a particular paper in the first bibliography and a one-in-fifty chance in the second. The frequency with which the reader reaches the citing paper also matters.
 
-Older papers have had more time to collect citations. Xu et al.~\cite{xu} compared 17 ranking measures with milestone papers and patents in three datasets. They found that the age distribution of the milestones affected which measure performed best. We compare papers of the same age and measure citations over a fixed period.
+Chen et al.~\cite{chen} applied PageRank to the Physical Review citation network from 1893 to 2003. They identified papers whose position by PageRank was much higher than their position by citation count. This comparison motivates our first experiment. We compare the two rankings on the same set of papers and count how many recipients of long-term research awards each one retrieves.
 
-\subsection{Citation recommendation}
-Bhagavatula et al.~\cite{bhagavatula} used a draft's text to retrieve similar papers and trained a model to rank them. Their experiments on DBLP and PubMed measured both the fraction of references retrieved and their positions in the ranking. Cohan et al.~\cite{specter} trained SPECTER on citation links from Semantic Scholar to learn vector representations of papers. We use citations during retrieval by following links from papers with text similar to the draft.
+Age affects this comparison. An older paper has had more time to accumulate citations, and a committee recognizing long-term impact also tends to consider older work. Xu et al.~\cite{xu} compared 17 ranking measures against milestone papers and patents in three datasets. They found that the age distribution of the milestones affected which measure performed best. We therefore examine both the publication years of highly ranked papers and their standing among papers of the same age.
 
-\subsection{Topic search}
-Reciprocal rank fusion combines search results using each paper's position in each list~\cite{rrf}. We apply it to keyword and semantic search, then use survey sections to measure which subtopics the results cover. Zhu et al.~\cite{zhu} collected 156 computer science survey taxonomies. Zhang et al.~\cite{zhang} organized 3,815 references from 72 surveys on large language models.
+\subsection{Finding references from a draft}
+A draft may describe a problem in the language of an application while the paper it needs describes a general method. Literal word matching can miss that connection. Cohan et al.~\cite{specter} used links from Semantic Scholar to train SPECTER, which represents each paper by a vector derived from its title and abstract. The training procedure encourages papers connected by citations to have similar representations.
 
-\plate{overview}{Three ranking tasks on five papers. A dark cell means the row paper cites the column paper. \textbf{a)} A and B each receive two citations. \textbf{b)} To suggest references for E, we hide its links and use D as its closest text match. D cites B and C. \textbf{c)} For a topic query we add text relevance to citation importance. A scores $0.90+1.00=1.90$ and C scores $1.00+0.63=1.63$.}{fig:overview}
+Bhagavatula et al.~\cite{bhagavatula} retrieved papers close to a draft in a learned vector space and trained a second model to order those papers. Their experiments on DBLP and PubMed distinguish two sources of error. A relevant paper may be absent from the candidate list, or it may appear so far down the list that a reader never sees it. We measure these errors separately. We also enlarge the candidate list by following the references of the closest text matches, as in \fig{overview}b.
 
-In \fig{overview}b, E cites B and D. Searching D's bibliography recovers B and misses D. We evaluate draft recommendations by comparing the proposed references with those the authors cited.
+\subsection{Selecting papers for a topic}
+A short search phrase gives fewer clues than a full abstract. An exact match can identify a technical name, while a vector search can also retrieve papers that describe the same idea in different words. The two search methods produce scores in different units. Reciprocal rank fusion~\cite{rrf} uses each paper's position in each list, so a first place in either search carries the same weight.
 
-\clearpage
-\section{Data preparation}
-\subsection{Paper collection}
-We collected paper lists for NeurIPS, ICML, ICLR, JMLR, AAAI, CVPR, ICCV and ECCV from Paper Copilot, DBLP, JMLR and CVF. We call the 130,855 papers on these lists the \emph{core collection}. They span 2010 through part of 2026. Titles, abstracts, years and bibliographies come mainly from Semantic Scholar and OpenAlex.
+For a reading list, several highly relevant papers may all discuss the same method. Published surveys let us test how many parts of a subject a list covers. Zhu et al.~\cite{zhu} collected 156 survey outlines in computer science. Zhang et al.~\cite{zhang} organized 3,815 references from 72 surveys on large language models. Both collections associate references with sections. We use those associations to check which subtopics appear in the first 15 results.
 
-Each core identifier has one reference list. No paper listed its own identifier or repeated a reference. In all, 1,856 papers lack abstracts and 14,454 have empty reference lists. Of 5,519,091 recorded links, 2,474,686 connect two core papers.
-
-\plate{corpus}{Distribution of citations between core papers. Each row sums to one. \textbf{a)} Publication years of the citing and cited papers. Column labels give the last two digits of the year. \textbf{b)} Venues of the citing and cited papers. The same numbering applies to both axes. \textbf{c,d)} The outlined rows show where papers published in 2025 and papers published at CVPR direct their citations. Black squares mark the largest entries in these rows.}{fig:corpus}
-
-Papers published in 2025 made 444,154 citations to other core papers. Of these, 95,662 (21.5\%) went to papers published in 2024 (\fig{corpus}c). CVPR papers directed 41.5\% of their core citations to other CVPR papers. The corresponding shares for ICCV and ECCV papers citing CVPR were 42.4\% and 41.6\%.
-
-\subsection{References outside the collection}
-The remaining 3,044,405 links point to 635,182 distinct papers outside the eight venue lists. We have metadata for the 277,741 outside papers cited at least twice. Including these records in the draft search lets the system recommend work from other venues. Their own bibliographies are unavailable.
-
-\clearpage
-\subsection{Graph construction}
-We represent a citation by a directed edge from the citing paper to the cited paper. We found 7,949 core citations to papers dated later than the citing paper. A preprint can appear before the publication date recorded in the database. We use the recorded year to determine when a reference becomes available for draft recommendations. \tab{population} gives the size of each graph.
-
-\tableblock{tab:population}{
-\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\tableblock{tab:prior}{
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
 \toprule
-\textbf{Graph} & \textbf{Papers} & \textbf{Citation links} & \textbf{Last year}\\
+\textbf{Task} & \textbf{Starting point} & \textbf{Comparison in our study}\\
 \midrule
-Influence ranking & 111,844 & 2,096,024 & 2025\\
-Draft search, including outside papers & 390,181 & 5,014,467 & 2026\\
-Topic search, core papers only & 130,855 & 2,474,686 & 2026\\
+Influence & Count direct citations & Trace paths and compare peers\\
+Draft references & Find papers with similar text & Add references of the closest matches\\
+Topic search & Rank by relevance to a phrase & Reorder using citation counts\\
 \bottomrule
-\end{tabularx}}{Counts include links with both endpoints in the indicated graph. The draft row precedes the removal of links for an individual query.}
-
-\sublead{Influence ranking.} We used MinHash locality-sensitive hashing to find possible duplicates and cosine similarity to check them. The historical graph contains 111,844 distinct papers through 2025, the last complete year. We excluded 39,827 papers younger than two years and a further 28,609 with fewer than five citations from the ranking. They remain in the network as sources of citations. The resulting ranking contains 43,408 papers. The historical rankings are retrospective. We applied each cutoff to papers and links, while the text representation and citation weights use information from several years.
-
-\sublead{Draft search.} We removed markup, URLs and citation commands, standardized mathematical symbols and collapsed whitespace. We discarded abstracts shorter than 15 words and retained the first 500 words of longer abstracts. When an abstract was missing or too short, we indexed the title alone.
-
-Among the outside records, 260,217 had an identifier, a valid year and usable text. We merged records with identical normalized titles and abstracts published within one year of each other, keeping the earlier version. This left
-\[
-  130{,}855+260{,}217-891=390{,}181\ \text{papers}.
-\]
-Of these, 259,328 are outside papers and 105,928 lack a usable abstract. We reassigned references to the retained identifiers, preserved the citing year and removed self-links, duplicate links, unknown targets and references dated after the citing paper.
-
-\sublead{Topic search.} We indexed every core title and available abstract. We counted all citations between core papers, including those from 2026. This index represents the collection at the time of search.
-
-\subsection{Training and test periods for citation recommendation}
-After merging, 130,853 core papers could serve as drafts. We required one eligible reference for training and five for validation or testing. Outside papers appear only as candidates.
-
-\tableblock{tab:splits}{
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
-\toprule
-\textbf{Split} & \textbf{Years} & \textbf{Drafts} & \textbf{Median refs.} & \textbf{Pairs} & \textbf{Positive pairs}\\
-\midrule
-Training & Through 2021 & 45,804 & 33 & 13,255,490 & 1,613,043\\
-Validation & 2022--23 & 21,660 & 48 & 4,305,402 & 415,377\\
-Test & 2024--26 & 48,329 & 45 & 9,627,784 & 838,035\\
-\bottomrule
-\end{tabular*}}{The 115,793 drafts yield 27,188,676 draft--candidate pairs. The median refers to all eligible references. In validation and testing a positive pair requires a retrieved reference.}
+\end{tabularx}}{Following citations can bring a new paper into the set of draft candidates. In topic search the set stays fixed and citation counts change the order.}
 
 \clearpage
-\section{Problem formulation}
-Let paper $i$ have text $x_i$ and year $y_i$. We write $i\to j$ when $i$ cites $j$. The adjacency matrix $A$ has $A_{ij}=1$ for a citation and zero otherwise. The sum of column $j$ gives its citation count $d^-(j)=\sum_i A_{ij}$. The matrices in \fig{views} show the links available for each task.
-
-\plate{views}{The same eight papers under three search conditions. \textbf{a,d)} Q cites C and D in the full graph. \textbf{b,e)} The cutoff $T$ excludes H. \textbf{c,f)} H is also newer than draft Q. We hide all links to and from Q, leaving C and D available. Gray rows and columns mark excluded papers.}{fig:views}
-
-\subsection{Influence ranking}
-For a cutoff $T$, retain papers with $y_i\leq T$ and links between them. Let $d_T^-(i)$ count incoming links in this graph. We rank the eligible papers
-\begin{equation}
- E_T=\{i:y_i\leq T-2,\ d_T^-(i)\geq 5\},\qquad T=2025 .
-\end{equation}
-The global score compares a paper with all members of $E_T$. The cohort score compares it with papers published in the same year.
-
-\subsection{Citation recommendation}
-For draft $Q$ with year $t_Q$, let $V_Q=\{i:i\ne Q,\ y_i\leq t_Q\}$. Denote the year of a recorded citation by $\tau_{ij}$. We separate the true references $Y_Q$ from the graph $G_Q$ used for search,
-\begin{equation}
- Y_Q=\{j\in V_Q:Q\to j,\ \tau_{Qj}\leq t_Q\},\qquad
- G_Q=(V_Q,\{i\to j:i,j\in V_Q,\ \tau_{ij}\leq t_Q\}).
-\end{equation}
-Using $x_Q$ and $G_Q$, we retrieve candidates $C_Q\subseteq V_Q$ and recommend up to ten. We allow papers from the same year because we lack exact publication dates.
-
-\subsection{Topic search}
-For a phrase $q$, we rank 750 candidates by text relevance and citation count. We evaluate the top 15 by the survey sections $P_q(i)$ assigned to each paper $i$.
-
-\clearpage
-\section{Methods}
-\subsection{Citation weights and indirect influence}
-The counts in \fig{overview}a give A and B the same rank. A also receives credit through B. In \fig{credit}a, E cites D, which cites B, which cites A. To compute credit along such paths we remove citations to later years and break cycles among papers published in the same year. This leaves 2,080,207 of the 2,096,024 links in the historical graph.
-
-\plate{credit}{Propagation of citation credit. \textbf{a)} Each paper divides one unit of credit among its references. \textbf{b)} Row $v$ of $W$ gives the weights assigned by paper $v$. \textbf{c)} Multiplying by the unit vector $e_A$ selects paths ending at A. Orange cells give the total weight from each source along paths of one, two and three links. \textbf{d)} Summing over sources and discounting each extra link by one half gives the credit for every paper.}{fig:credit}
-
-\sublead{Link weights.} We test whether a reference ranks at or above the 75th percentile of text similarity within the bibliography, whether the two papers' reference sets have Jaccard similarity of at least 0.05 and whether their extracted terms have Jaccard similarity of at least 0.10. Jaccard similarity is the size of the intersection divided by the size of the union. Missing reference lists leave the second test unavailable. Zero, one and at least two positive tests give weak, intermediate and strong labels.
-
-We trained LightGBM to predict these labels using citing papers through 2021, with five folds grouped by cited paper. We weighted the three predicted probabilities by $0.20$, $0.65$ and $1.00$ and normalized the resulting values within each bibliography. Let $w_{vu}$ be the weight assigned by $v$ to $u$.
-
-\sublead{Path calculation.} Each paper passes on one unit plus half the credit it receives,
-\begin{equation}
- f(u)=\sum_{v:\,v\to u}w_{vu}\bigl(1+0.5 f(v)\bigr).
-\end{equation}
-In the example, B and C each give A one unit directly. The two-link paths have total weight $0.6+0.4+0.2=1.2$. The paths through D contribute $0.8(0.6+0.4)=0.8$ over three links. Thus $f(A)=2+0.5(1.2)+0.25(0.8)=2.8$.
-
-\clearpage
-\subsection{Influence scores}
-We rank papers from smallest to largest on each of eight measures, average tied ranks and divide by the number of observations. A value of 0.80 places a paper near the top fifth. \fig{scoring} shows how we combine the eight percentiles.
-
-\plate{scoring}{\textbf{a)} Spearman correlations among eight measures on 43,408 eligible papers. The numbers above the columns follow the row order. PageRank and propagated credit have a correlation of 0.96. \textbf{b)} For an illustrative paper, multiply the transposed percentile vector by the weight matrix. The first four entries determine authority ($A$) and the last four determine foundation ($F$). Their mean is 0.72.}{fig:scoring}
-
-\sublead{Authority.} The first four measures are citation count, PageRank with damping 0.85, HITS authority and core number. HITS assigns higher authority to papers cited by papers that point to many high-authority references~\cite{kleinberg}. The core number is the largest $k$ for which the paper belongs to an undirected subgraph with minimum degree $k$.
-
-\sublead{Foundation.} We measure the spread of the citing papers' text vectors, the number of later years in which a citation occurs, the number of distinct papers reached by following strong links forward up to three steps, and the credit $f(i)$. A link counts as strong if the rule or the classifier assigns that label. The rule identified 563,326 links and the classifier added 163.
-
-For the two ordered vectors of percentiles $a_i$ and $b_i$, the global score is
-\begin{equation}
- S_i=\tfrac12(0.20,0.35,0.35,0.10)\,a_i+
-     \tfrac12(0.30,0.30,0.20,0.20)\,b_i .
-\end{equation}
-If a measure is missing, we rescale the remaining weights within its group to sum to one.
-
-\sublead{Cohorts.} We reduce TF--IDF vectors to 128 dimensions by singular value decomposition (SVD). We fit $k$-means with 20 groups to core papers with abstracts of at least 50 characters. For 42,614 papers we calculate percentiles within a group of at least 30 papers from the same year and topic. We use year alone for smaller groups.
-
-\sublead{Five-year window.} For the 21,941 papers with five complete years of follow-up and at least five citations in that period, we average two scores. One averages the percentiles of total and strong citation counts. The other averages those of spread, citing years and three-step reach.
-
-\clearpage
+\input{collection}
+\input{influence}
 \input{recommendation}
 \input{results}
 \end{document}

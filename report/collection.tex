@@ -1,0 +1,127 @@
+\section{Data preparation}
+\subsection{Papers and references}
+We began with lists of papers published at NeurIPS, ICML, ICLR, JMLR, AAAI, CVPR, ICCV and ECCV. The lists come from Paper Copilot, DBLP, JMLR and CVF. The 130,855 papers on these lists form the \emph{core collection}. They span 2010 through part of 2026. Titles, abstracts, publication years and reference lists come mainly from Semantic Scholar and OpenAlex.
+
+Each paper has an identifier. We use it to join a title and abstract to a bibliography and to locate the papers in that bibliography. Each core paper has one bibliography record. No record repeats a reference or includes its own identifier. There are 1,856 papers without an abstract and 14,454 with an empty reference list. A paper with an empty list can still receive citations.
+
+\plate{corpus}{Where core papers direct their citations. \textbf{a)} Each row groups citations by the year of the citing paper. Columns give the last two digits of the cited year. \textbf{b)} The same calculation by venue, with the row numbers repeated above the columns. Darker cells represent larger shares of a row. \textbf{c,d)} The two outlined rows plotted as percentages. Black squares in the upper panels mark their largest entries.}{fig:corpus}
+
+\sublead{Reading a row.} Of 5,519,091 recorded citations, 2,474,686 connect two core papers. Consider the 444,154 such citations made in 2025. Of these, 95,662 went to papers from 2024. Dividing gives the peak of $95{,}662/444{,}154=21.5\%$ in \fig{corpus}c. We divide each row by its own total so that years with different publication volumes are comparable.
+
+\sublead{Venue coverage.} Among citations to core papers, CVPR accounts for 41.5\% of those from CVPR, 42.4\% of those from ICCV and 41.6\% of those from ECCV. All three venues focus on computer vision. A paper's citation count therefore depends in part on which research communities appear in the collection.
+
+\clearpage
+\subsection{References beyond the eight venues}
+Of the 39 references in \emph{Attention Is All You Need}, only 17 appear on the eight venue lists. Even if a search found every one of them, it could recover only $17/39=43.6\%$ of this bibliography. To recommend references for drafts we therefore added papers cited by the core collection.
+
+The 3,044,405 citations that leave the collection point to 635,182 distinct papers. We have metadata for all 277,741 cited at least twice. Of these, 260,217 have an identifier, a usable year and enough text to index. We can recommend these papers and count links to them. We cannot follow their own references because the collection contains bibliographies only for core papers.
+
+\plate{editions}{Merging two records for a paper. \textbf{a)} The 2019 and 2020 versions have identical text. Only the later version records a citation to C. \textbf{b)} We keep the earlier identifier and retain the year of each link. The two references from D now point to the same paper and count once. \textbf{c)} A search in 2019 can use the link to B. The link to C first becomes available in 2020.}{fig:editions}
+
+\sublead{Text and dates.} We removed markup, URLs and citation commands, standardized mathematical symbols and collapsed extra spaces. An abstract shorter than 15 words often contains little more than a placeholder, so we used the title alone in those cases. We kept at most 500 words per abstract.
+
+For draft search, we merged records with identical cleaned titles and abstracts whose publication years differ by at most one. The earlier identifier represents the paper. The distinction between a paper's year and a citation's year in \fig{editions} prevents a later revision from changing what a search could have found earlier.
+
+\sublead{An example of a date error.} In \fig{editions}a, C was already available in 2018. A first cites it in the 2020 version of the paper. If we gave every link the year of the earliest version, the 2019 search would gain information from a bibliography written in 2020. We therefore record the first year in which we see each link separately from the year of either paper.
+
+\sublead{Size of the index.} We removed 891 duplicate records. The resulting $130{,}855+260{,}217-891=390{,}181$ papers comprise 130,853 core papers and 259,328 outside papers. We indexed 105,928 by title alone. After redirecting the links, we dropped self-links, repeated links, references without a known target and citations to papers dated later than the citation itself. The remaining 5,014,467 links can guide a search even when the two papers use different vocabulary.
+
+\clearpage
+\subsection{Constructing the three networks}
+For topic search, a reader can use every paper in the core collection, including those from the partial year 2026. We use each title and any available abstract for search. We count how many other core papers cite each paper. Keeping the source and target collections the same makes this count easy to interpret.
+
+For influence ranking, we compare papers as of the end of 2025, the last complete year. Two records for the same work can split its citations. We use MinHash to find pairs of titles with similar sets of words. MinHash summarizes each set with a short sequence of numbers, which lets us find likely duplicates without comparing every pair of titles.
+
+We check pairs published at most one year apart using cosine similarity, a measure of how closely two text vectors point in the same direction. Identical nonzero vectors score one. We merge pairs scoring at least 0.90 on the full text of the title and abstract when both abstracts are available. Otherwise we require at least 0.92 on the titles alone. A short title offers less evidence of identity, so the title check is stricter.
+
+\tableblock{tab:population}{
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Graph} & \textbf{Papers} & \textbf{Citation links} & \textbf{Last year}\\
+\midrule
+Influence ranking & 111,844 & 2,096,024 & 2025\\
+Draft search, including outside papers & 390,181 & 5,014,467 & 2026\\
+Topic search, core papers only & 130,855 & 2,474,686 & 2026\\
+\bottomrule
+\end{tabularx}}{A link counts only when both papers are present. The draft network includes outside references and gives the largest search space. Its size decreases when we set the date of an individual draft and hide its links.}
+
+\subsection{Publication dates and eligibility}
+We found 7,949 core citations to papers with a later publication year than the citing paper. A preprint can circulate before a journal or conference publishes it. Since we lack reliable dates for the first appearance of each paper, draft search uses the recorded publication year. Two papers from the same year may therefore appear in each other's searches.
+
+For influence ranking, a paper can provide evidence about earlier work before enough time has passed to judge its own influence. For example, a paper published in 2025 can cite one from 2018. We count that citation even though the 2025 paper is too recent to enter our ranking.
+
+\tableblock{tab:eligible}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Selection for the 2025 ranking} & \textbf{Set aside} & \textbf{Remaining}\\
+\midrule
+Papers in the historical network & --- & 111,844\\
+At least two years since publication & 39,827 & 72,017\\
+At least five incoming citations & 28,609 & 43,408\\
+\bottomrule
+\end{tabular*}}{We apply the age requirement first. The second count excludes only papers that passed the age requirement and received fewer than five citations.}
+
+Both requirements reduce the number of papers whose standing depends on one or two recent events. They also exclude new work and papers in small research communities. We use all 111,844 papers to calculate network measures and rank the 43,408 that meet both conditions. The historical comparisons use papers and links through the cutoff year. The text representation and citation model use observations from several years. For example, to make a forecast as of 2017 we would also have to fit those models using only observations available by 2017.
+
+\clearpage
+\section{Problem formulation}
+A citation has a direction. We write $i\to j$ when paper $i$ cites paper $j$. In the adjacency matrix $A$, row $i$ records the bibliography of $i$. The entry $A_{ij}$ is one if $i\to j$ and zero otherwise. Adding column $j$ gives the number of papers citing $j$. The three tasks use different entries of this matrix.
+
+\plate{views}{An example with eight papers. Each graph appears directly above its matrix. \textbf{a,d)} The orange row gives Q's references, C and D. \textbf{b,e)} H appeared after the cutoff. Its gray row and column remove the links from H to Q and G. \textbf{c,f)} Treating Q as a draft also hides its row and column. C and D remain searchable.}{fig:views}
+
+\subsection{Information available at the time of search}
+In \fig{views}a, D receives citations from Q and G. The reader can count both when searching today's collection. For a historical comparison we first remove H, the only paper newer than our chosen year. D still has two citations, but G loses its citation from H.
+
+Now suppose Q is the draft. We know its title and abstract. Its reference list is the answer we want to predict. If we left its row in the matrix, a search could read off C and D immediately. Even the link from G to Q would reveal which papers later drew on Q. We therefore remove Q's column as well. The remaining graph contains just one citation to D, from G.
+
+Removing Q's links leaves other useful evidence intact. If G has a similar abstract, following its bibliography leads to D and E. Checking these suggestions against the hidden row gives one correct reference, D. E may still be related to the draft. Our test measures agreement with the authors' choices.
+
+\tableblock{tab:links}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\textbf{Incoming citations} & \textbf{Full graph} & \textbf{Through $T$} & \textbf{Draft search}\\
+\midrule
+To G & 1 & 0 & 0\\
+To D & 2 & 2 & 1\\
+To Q & 2 & 1 & excluded\\
+\bottomrule
+\end{tabular*}}{Column sums from \fig{views}d--f. G remains a candidate even with zero incoming citations. Q is absent from the candidate set because it is the draft itself.}
+
+\clearpage
+\subsection{Inputs, outputs and evaluation}
+Let $x_i$ denote the title and abstract of paper $i$, and $y_i$ its year. The count $d^-_T(i)$ is the number of incoming citations to $i$ in the network through year $T$. The minus sign denotes incoming links. We use a capital $Q$ for a draft and a lowercase $q$ for a search phrase.
+
+\sublead{Influence ranking.} We assign scores to papers in the historical graph and report the eligible papers in decreasing order. The two conditions in \tab{eligible} give the set
+\begin{equation}
+ E_T=\{i:y_i\leq T-2,\quad d^-_T(i)\geq5\},\qquad T=2025 .
+\end{equation}
+For example, a paper from 2023 with five citations just qualifies. We compare its rank across $E_T$ with its rank among peers and check where each method places award winners.
+
+\sublead{References for a draft.} The draft has year $t_Q$. Its potential references are the papers $V_Q=\{i:i\ne Q,\ y_i\leq t_Q\}$. If $\tau_{ij}$ is the year when the link $i\to j$ was recorded, the hidden bibliography $Y_Q$ and the visible network $G_Q$ are
+\begin{align}
+ Y_Q &= \{j\in V_Q: Q\to j,\ \tau_{Qj}\leq t_Q\},\\
+ G_Q &= (V_Q,\{i\to j:i,j\in V_Q,\ \tau_{ij}\leq t_Q\}).
+\end{align}
+The first line collects the references that count as correct answers. The second line retains only links between the other papers that were available by the draft year. We search with $x_Q$ and $G_Q$, obtain a set of candidates $C_Q$ and recommend up to ten. We compare both $C_Q$ and the ordered suggestions with $Y_Q$.
+
+\sublead{Topic search.} Given a phrase $q$, we retrieve 750 candidates and select 15 papers. A survey on the subject associates each cited paper $i$ with a set of sections $P_q(i)$. We use these assignments after ranking to measure how many different subtopics the list represents.
+
+\subsection{Learning from earlier bibliographies}
+We use published papers as drafts so that we can check the recommendations against real bibliographies. One training example is a pair consisting of a draft and a possible reference. A pair is positive if the draft cites the candidate. We train the ranking model on earlier drafts, select its settings on the next two years and evaluate the selected model on later drafts. All pairs for one draft stay together. Otherwise the model could train on part of a bibliography and receive the rest of that same bibliography as its test.
+
+\tableblock{tab:splits}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textbf{Split} & \textbf{Years} & \textbf{Drafts} & \textbf{Median refs.} & \textbf{Pairs} & \textbf{Positive pairs}\\
+\midrule
+Training & Through 2021 & 45,804 & 33 & 13,255,490 & 1,613,043\\
+Validation & 2022--23 & 21,660 & 48 & 4,305,402 & 415,377\\
+Test & 2024--26 & 48,329 & 45 & 9,627,784 & 838,035\\
+\bottomrule
+\end{tabular*}}{The median counts eligible references per draft. Training includes all known eligible references and sampled alternatives. Validation and test pairs contain only candidates the search found.}
+
+One positive pair suffices for training. We require at least five eligible references in validation and testing so that one match changes a draft's retrieval rate by at most 20 percentage points. The three periods contain 115,793 drafts and 27,188,676 pairs.
+
+In the test row, the 838,035 positives count retrieved references across 48,329 drafts. The authors may have listed other eligible sources that the search missed. We keep their full eligible bibliographies separately. This lets us measure losses during search even though those missing papers have no row in the ranking data.
+
+\clearpage
