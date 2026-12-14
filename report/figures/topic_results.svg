@@ -43,7 +43,7 @@ z
 " style="stroke: #34837a; stroke-width: 0.7"/>
     </defs>
     <g clip-path="url(#p43963204a2)">
-     <use xlink:href="#mdbc83a501b" x="31.181102" y="12.188976" style="fill: #a0d9d3; stroke: #34837a; stroke-width: 0.7"/>
+     <use xlink:href="#mdbc83a501b" x="17.007874" y="12.188976" style="fill: #a0d9d3; stroke: #34837a; stroke-width: 0.7"/>
     </g>
    </g>
    <g id="line2d_2">
@@ -85,7 +85,7 @@ z
     <text style="font: 12.6px 'Source Sans 3'; text-anchor: start" x="1.133858" y="11.698234" transform="rotate(-0 1.133858 11.698234)">a)</text>
    </g>
    <g id="text_2">
-    <text style="font: 9.65px 'Source Sans 3'; text-anchor: start" x="38.267717" y="14.635402" transform="rotate(-0 38.267717 14.635402)">Text</text>
+    <text style="font: 9.65px 'Source Sans 3'; text-anchor: start" x="24.094488" y="14.635402" transform="rotate(-0 24.094488 14.635402)">Text fusion</text>
    </g>
    <g id="text_3">
     <text style="font: 9.65px 'Source Sans 3'; text-anchor: start" x="89.291339" y="14.635402" transform="rotate(-0 89.291339 14.635402)">Citations</text>
@@ -97,7 +97,7 @@ z
     <text style="font: 12.6px 'Source Sans 3'; text-anchor: start" x="230.740157" y="11.698234" transform="rotate(-0 230.740157 11.698234)">b)</text>
    </g>
    <g id="text_6">
-    <text style="font: 9.9px 'Source Sans 3'; text-anchor: start" x="321.732283" y="14.698781" transform="rotate(-0 321.732283 14.698781)">Text</text>
+    <text style="font: 9.9px 'Source Sans 3'; text-anchor: start" x="321.732283" y="14.698781" transform="rotate(-0 321.732283 14.698781)">Text fusion</text>
    </g>
    <g id="text_7">
     <text style="font: 9.9px 'Source Sans 3'; text-anchor: start" x="389.76378" y="14.698781" transform="rotate(-0 389.76378 14.698781)">Citations</text>

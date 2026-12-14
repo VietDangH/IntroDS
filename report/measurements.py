@@ -39,7 +39,7 @@ def attention():
     ax.bar(years, amount, width=.78, color=CLAY, edgecolor=BROWN, lw=.6)
     ax.bar(years[-1], amount[-1], width=.78, color="white", edgecolor=BROWN, lw=.75, hatch="////")
     ax.set(xlim=(2016.35, 2026.7), ylim=(0, 3100), xticks=[2017, 2020, 2023, 2026],
-           yticks=[0, 1000, 2000, 3000], ylabel="Core citations", xlabel="Year of citing paper")
+           yticks=[0, 1000, 2000, 3000], ylabel="Citations in collection", xlabel="Year of citing paper")
     pointer(ax, "2,687", (2025, 2700), (2021, 2650), -.18)
     return d
 
@@ -119,7 +119,7 @@ def graph_results():
     labels = ["Citations", "PageRank", "HITS", "Global", "Cohort", "Window"]
     for j, name in enumerate(labels):
         x, mid = 19+j*25.8, 79.25
-        d.text(x, 70.8, name, 9.7)
+        d.text(x, 70.8, "Five-year" if name == "Window" else name, 9.7)
         d.line((x-11, mid), (x+11, mid), color=SILVER, lw=.68)
         d.line((x, mid-1.95), (x, mid+1.95), color=GREY, lw=.6)
         v = rho[name]
@@ -147,7 +147,7 @@ def draft_results():
     for k, name in enumerate(["draft_ndcg", "draft_recall"]):
         left = [69, 124][k]
         d.panel(left-12.8, 3, "bc"[k])
-        d.text(left+18.9, 4.8, ["Test NDCG", "Test recall"][k], 10.35)
+        d.text(left+18.9, 4.8, ["Test NDCG", "Recall within candidates"][k], 10.35)
         ax = d.axes(left, 11.3, 39, 49.3)
         styles = [(PAPER, GREY, "v"), (SEA, GREEN, "o"), (BLUE, NAVY, "s"), (CLAY, BROWN, "^")]
         for (label, vals), (fc, ec, m) in zip(aux[name].items(), styles):
@@ -169,7 +169,7 @@ def selection():
     sizes = [str(n) for n in study["development_depth"]]
     x = np.log10(study["development_depth"])
     ax.set(xlim=(x.min()-.08, x.max()+.09), ylim=(18, 61), yticks=[20, 30, 40, 50, 60],
-           ylabel="Pool recall (%)", xlabel="Number of candidates")
+           ylabel="References found (%)", xlabel="Number of candidates")
     ax.set_xticks(x, sizes)
     ax.minorticks_off()
     guides(ax, x[2])
@@ -186,9 +186,9 @@ def selection():
     for i,(key,fc,ec,shape) in enumerate([("utility_one",SEA,GREEN,"o"),
                                           ("utility_two",CLAY,BROWN,"s")]):
         series(a,x,study[key],fc,ec,shape,str(i+1),size=5.7)
-        xx = [99,132][i]
+        xx = [94.8, 129.6][i]
         d.base.plot(xx,4.3,shape,ms=5.4,mec=ec,mfc=fc,mew=.72)
-        d.text(xx+2.9,4.3,"Weight "+str(i+1),9.9,ha="left")
+        d.text(xx+2.9,4.3,["Equal weights", "2× citation weight"][i],9.9,ha="left")
     pointer(a,"1.718",(x[2],study["utility_one"][2]), (2.69,1.628),.2,size=9.6)
     return d
 
@@ -204,7 +204,7 @@ def topic_results():
         a.plot([min(row[-3:]), max(row[-3:])], [i,i], color=GREY,lw=.87)
         for v,(fc,ec,shape) in zip(row[-3:],[(SEA,GREEN,"o"),(CLAY,BROWN,"s"),(BLUE,NAVY,"^")]):
             mark(a,v,i,fc,ec,shape,size=4.35)
-    for xx,lab,fc,ec,shape in [(11,"Text",SEA,GREEN,"o"), (29,"Citations",CLAY,BROWN,"s"),
+    for xx,lab,fc,ec,shape in [(6,"Text fusion",SEA,GREEN,"o"), (29,"Citations",CLAY,BROWN,"s"),
                                 (54,"Combined",BLUE,NAVY,"^")]:
         d.base.plot(xx,4.3,shape,ms=5.25,mec=ec,mfc=fc,mew=.7)
         d.text(xx+2.5,4.3,lab,9.65,ha="left")
@@ -215,7 +215,7 @@ def topic_results():
     ax.set_yticks([0, 1, 2], ["Zhu\ntest", "Zhang\nfull", "Zhang\nreduced"])
     guides(ax, 0)
     for i, (key, label, fc, ec, shape) in enumerate([
-        ("delta_fusion", "Text", SEA, GREEN, "o"), ("delta_citations", "Citations", CLAY, BROWN, "s")
+        ("delta_fusion", "Text fusion", SEA, GREEN, "o"), ("delta_citations", "Citations", CLAY, BROWN, "s")
     ]):
         for j, (m, lo, hi) in enumerate(study[key]):
             y = j + (i-.5)*.37

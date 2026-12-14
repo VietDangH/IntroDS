@@ -43,7 +43,7 @@ z
 " style="stroke: #34837a; stroke-width: 0.72"/>
     </defs>
     <g clip-path="url(#p43963204a2)">
-     <use xlink:href="#m7412b84c80" x="280.629921" y="12.188976" style="fill: #a0d9d3; stroke: #34837a; stroke-width: 0.72"/>
+     <use xlink:href="#m7412b84c80" x="268.724409" y="12.188976" style="fill: #a0d9d3; stroke: #34837a; stroke-width: 0.72"/>
     </g>
    </g>
    <g id="line2d_2">
@@ -56,7 +56,7 @@ z
 " style="stroke: #773c23; stroke-width: 0.72; stroke-linejoin: miter"/>
     </defs>
     <g clip-path="url(#p43963204a2)">
-     <use xlink:href="#m30392f050c" x="374.173228" y="12.188976" style="fill: #d18362; stroke: #773c23; stroke-width: 0.72; stroke-linejoin: miter"/>
+     <use xlink:href="#m30392f050c" x="367.370079" y="12.188976" style="fill: #d18362; stroke: #773c23; stroke-width: 0.72; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_1">
@@ -69,10 +69,10 @@ z
     <text style="font: 12.6px 'Source Sans 3'; text-anchor: start" x="230.740157" y="11.698234" transform="rotate(-0 230.740157 11.698234)">b)</text>
    </g>
    <g id="text_4">
-    <text style="font: 9.9px 'Source Sans 3'; text-anchor: start" x="288.850394" y="14.604422" transform="rotate(-0 288.850394 14.604422)">Weight 1</text>
+    <text style="font: 9.9px 'Source Sans 3'; text-anchor: start" x="276.944882" y="14.604422" transform="rotate(-0 276.944882 14.604422)">Equal weights</text>
    </g>
    <g id="text_5">
-    <text style="font: 9.9px 'Source Sans 3'; text-anchor: start" x="382.393701" y="14.604422" transform="rotate(-0 382.393701 14.604422)">Weight 2</text>
+    <text style="font: 9.9px 'Source Sans 3'; text-anchor: start" x="375.590551" y="14.604422" transform="rotate(-0 375.590551 14.604422)">2× citation weight</text>
    </g>
   </g>
   <g id="axes_2">
@@ -196,7 +196,7 @@ L -2.5 0
      </g>
     </g>
     <g id="text_16">
-     <text style="font: 10.6px 'Source Sans 3'; text-anchor: middle" x="26.471402" y="103.464567" transform="rotate(-90 26.471402 103.464567)">Pool recall (%)</text>
+     <text style="font: 10.6px 'Source Sans 3'; text-anchor: middle" x="26.471402" y="103.464567" transform="rotate(-90 26.471402 103.464567)">References found (%)</text>
     </g>
    </g>
    <g id="line2d_13">

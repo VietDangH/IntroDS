@@ -44,7 +44,7 @@ z
     <text style="font: 12.6px 'Source Sans 3'; text-anchor: start" x="315.212598" y="11.698234" transform="rotate(-0 315.212598 11.698234)">c)</text>
    </g>
    <g id="text_6">
-    <text style="font: 10.35px 'Source Sans 3'; text-anchor: middle" x="405.070866" y="16.230186" transform="rotate(-0 405.070866 16.230186)">Test recall</text>
+    <text style="font: 10.35px 'Source Sans 3'; text-anchor: middle" x="405.070866" y="16.230186" transform="rotate(-0 405.070866 16.230186)">Recall within candidates</text>
    </g>
   </g>
   <g id="axes_2">

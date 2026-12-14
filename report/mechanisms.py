@@ -173,7 +173,7 @@ def retrieval():
     d.panel(.5, 47.5, "b")
     points = dict(B=(10, 59), C=(10, 75), A=(10, 91),
                   X=(34, 67), Y=(34, 91), Z=(56, 79))
-    d.text(10, 51.6, "Seeds")
+    d.text(10, 51.6, "Start")
     d.text(45, 51.6, "References")
     names = list(points)
     # The rightmost vertex has no outgoing references. Walkers there return to the seeds.
@@ -219,7 +219,7 @@ def blend():
     d.text(22, 3.4, "Raw scores")
     matrix(d, 10, 14.1, raw, 12.2, 6.25, rows="ABCD", cols=[r"$L_i$",r"$h_i$"])
     outline(d, 10, 14.1, 24.4, 6.25, GREEN)
-    d.text(50.65, 18.3, "Log support\nand rescale", 9.65)
+    d.text(50.65, 18.3, r"$\log(1+h_i)$" + "\nthen rescale", 9.65)
     d.arrow((36, 26.6), (65, 26.6))
     d.text(82.8, 3.25, "Scaled scores")
     matrix(d, 67, 14.1, [[f"{x:.2f}", f"{y:.2f}"] for x,y in scaled], 15.6, 6.25,
@@ -327,7 +327,7 @@ def matching():
         x = 6 + k*55
         d.panel(x-5,3,"abc"[k])
         d.text(x+6,4, "Paper", 10.1)
-        d.text(x+34,4, "Path", 10.1)
+        d.text(x+34,4, "Section", 10.1)
         for i,j in sorted(paths):
             if i >= available:
                 continue

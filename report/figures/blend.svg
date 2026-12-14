@@ -293,8 +293,15 @@ z
     </g>
    </g>
    <g id="text_17">
-    <text style="font: 9.65px 'Source Sans 3'" transform="translate(119.294498 49.608746)">Log support</text>
-    <text style="font: 9.65px 'Source Sans 3'" transform="translate(120.515827 58.848184)">and rescale</text>
+    <!-- $\log(1+h_i)$ -->
+    <g transform="translate(121.524553 49.758773)">
+     <text>
+      <tspan style="font: 9.65px 'cmr10'" x="0 2.669052 7.489365 12.309677 16.052002 22.565073 40.240331" y="-0.765625">log(1+)</tspan>
+      <tspan style="font: 9.65px 'cmmi10'" x="31.747195" y="-0.765625">h</tspan>
+      <tspan style="font: 6.755px 'cmmi10'" x="37.301852" y="0.8754781250000008">i</tspan>
+     </text>
+    </g>
+    <text style="font: 9.65px 'Source Sans 3'" transform="translate(118.977104 59.248508)">then rescale</text>
    </g>
    <g id="text_18">
     <text style="font: 10.7px 'Source Sans 3'; text-anchor: middle" x="234.708661" y="11.925216" transform="rotate(-0 234.708661 11.925216)">Scaled scores</text>

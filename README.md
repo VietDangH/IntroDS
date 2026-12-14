@@ -4,7 +4,7 @@
 
 [Read the report](output/pdf/Group12_Data_Science_Report.pdf) · [Edit or rebuild the report](report/README.md) · [Results](results/README.md)
 
-We use titles, abstracts and citation links from 130,855 papers at eight computer science venues. Each task uses the citation network in a different way.
+We use the titles, abstracts and reference lists of 130,855 papers from eight machine learning venues. We follow citations to identify influential work, suggest references for a draft and choose papers for a reading list.
 
 | Task | Output | Evaluation |
 | --- | --- | --- |
