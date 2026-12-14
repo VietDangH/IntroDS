@@ -7,7 +7,7 @@
 \section{Introduction}
 A reader searching for \sample{Attention Transformer} might expect to find \emph{Attention Is All You Need}~\cite{attention}. In our combined keyword and semantic search, that paper ranked 699th. After we included citation counts, it ranked 11th. We looked up the bibliographies of the other fourteen papers on the final list. Every one cited it.
 
-\plate{attention}{The saved 15-paper list for \sample{Attention Transformer}. \textbf{a)} Row $i$ has a colored cell in column $j$ when paper $i$ cites paper $j$. Orange marks the original Transformer paper. Gray cells are the diagonal. \textbf{b)} Each bar counts all core papers from that year that cite the same paper. The last year is incomplete.}{fig:attention}
+\plate{attention}{Our top 15 papers for \sample{Attention Transformer}. \textbf{a)} Row $i$ has a colored cell in column $j$ when paper $i$ cites paper $j$. Orange marks the original Transformer paper. Gray cells are the diagonal. \textbf{b)} Each bar counts all core papers from that year that cite the same paper. The last year is incomplete.}{fig:attention}
 
 The orange column in \fig{attention} suggests a way to find work that a text query overlooks. But the use of a citation depends on the reader's question. A historian wants evidence that an idea influenced later work. A writer wants references that fit a particular draft. A newcomer wants a short list covering several directions.
 
@@ -23,7 +23,7 @@ Age complicates this comparison. Older papers have had more time to collect vote
 \subsection{Finding references from a draft}
 Bhagavatula et al.~\cite{bhagavatula} evaluated recommendations on DBLP and PubMed. They retrieved neighbors of a draft in a learned vector space and then trained a model to distinguish cited papers from the other candidates. Their separation of retrieval from ranking is important for our evaluation. A ranker can put an available reference first, but it cannot select a reference missing from its input.
 
-Cohan et al.~\cite{specter} used citation links from Semantic Scholar to train SPECTER, a document encoder, and evaluated it on multiple tasks in SciDocs. Our draft study uses links at a different stage. It follows the bibliographies of text neighbors, then uses those neighbors' support as a feature. We add pretrained text similarities after retrieval and train a tree ranker within draft groups.
+Cohan et al.~\cite{specter} used citation links from Semantic Scholar to train SPECTER, a document encoder, and evaluated it on multiple tasks in SciDocs. For draft recommendations, we follow the bibliographies of papers with similar text and measure how strongly those papers support each candidate. We add pretrained text similarities after retrieval and train a tree ranker within draft groups.
 
 \subsection{From individual references to a reading list}
 Search channels return scores on different scales. Reciprocal rank fusion combines positions instead~\cite{rrf}. This lets a precise keyword match compete with a semantic match even when the underlying numbers have different units. A short reading list introduces another question. Do the selected papers cover different parts of a topic?
@@ -61,22 +61,21 @@ Restricting a draft recommender to the core would exclude 55.2\% of recorded lin
 \sublead{Dates and direction.} We observed 7,949 internal links pointing to a later publication year. A preprint may precede its formal publication. We retain the source records and apply a time rule separately for each analysis.
 
 \clearpage
-\subsection{Three analysis populations}
-The source files and the sets used for evaluation differ. \tab{population} gives the population for each result. Counts in the first row come from the graph team's earlier export, which contained 3,287 JMLR papers. The shared release has 3,448. The other seven venue totals agree. Matching totals alone cannot establish which individual records changed.
+\subsection{Which papers enter each ranking?}
+The choice of papers depends on the question we ask (\tab{population}). For a historical ranking, we need time to observe how later work uses a paper. We therefore stop at 2025, the last complete year in our collection. For draft recommendations, we include references from outside the eight venues. For a topic search, we consider every core paper, including recent work.
 
 \tableblock{tab:population}{
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
 \toprule
-\textbf{Population} & \textbf{Papers} & \textbf{Citation links} & \textbf{Last year}\\
+\textbf{Task and scope} & \textbf{Papers} & \textbf{Citation links} & \textbf{Last year}\\
 \midrule
-Graph export, before cleaning & 130,694 & 5,510,628 & 2026\\
-Graph snapshot, internal & 111,844 & 2,096,024 & 2025\\
+Foundational ranking, core snapshot & 111,844 & 2,096,024 & 2025\\
 Draft search, including outside papers & 390,181 & 5,014,467 & 2026\\
 Topic search, core only & 130,855 & 2,474,686 & 2026\\
 \bottomrule
-\end{tabularx}}{The graph export counts all references, including outside targets. The next three rows count edges between nodes admitted to each analysis.}
+\end{tabularx}}{Each row counts links with both endpoints in the corresponding graph. The draft row describes the graph before we restrict it to the year of a particular draft and hide that draft's citations.}
 
-\sublead{Foundational ranking.} The graph study used MinHash locality-sensitive hashing to find possible duplicates and cosine similarity to check them. Merging 14 records left 130,680 core nodes. Excluding 18,836 papers from 2026 left 111,844 through 2025. Of these, 39,827 were too recent and a further 28,609 had fewer than five incoming citations. The remaining 43,408 papers form the global ranking population.
+\sublead{Foundational ranking.} We used MinHash locality-sensitive hashing to identify possible duplicates and cosine similarity to check them. After merging duplicate records and applying the cutoff, our historical snapshot contained 111,844 papers. Of these, 39,827 were too recent and a further 28,609 had fewer than five incoming citations. These papers still contribute links to the graph. We rank the remaining 43,408 papers.
 
 \sublead{Draft search.} We remove markup, URLs and citation commands, normalize mathematical text and collapse whitespace. We drop corpus abstracts shorter than 15 words and truncate those longer than 500. We keep a title when its abstract is missing and retain short text entered by a user. Candidates need an ID, a valid year and usable text.
 
@@ -157,7 +156,7 @@ The foundation vector $b_i$ contains the dispersion of citing-paper embeddings, 
      \tfrac12(0.30,0.30,0.20,0.20)\,b_i .
 \end{equation}
 
-\sublead{Cohort score.} We project TF--IDF text vectors into 128 dimensions by truncated singular value decomposition (SVD). We fit $k$-means with 20 groups on core papers with abstracts of at least 50 characters. We recompute component percentiles within publication year and topic when at least 30 eligible papers share the group. For smaller groups we use the year alone. The joint rule covers 42,614 of 43,408 eligible papers.
+\sublead{Cohort score.} We project TF--IDF text vectors into 128 dimensions by truncated singular value decomposition (SVD). We fit $k$-means with 20 groups on core papers with abstracts of at least 50 characters. We calculate component percentiles within publication year and topic when at least 30 eligible papers share the group. For smaller groups we use the year alone. The joint rule covers 42,614 of 43,408 eligible papers.
 
 \sublead{Five-year score.} We require five complete years after publication and at least five citations in that interval, leaving 21,941 papers. The authority half averages total and strong citation percentiles. The foundation half averages breadth, citing years and three-step reach. This gives a 2020 paper and a 2012 paper equal observation time.
 
@@ -186,7 +185,7 @@ We form training groups from all eligible references of each draft, including th
 
 \sublead{Features.} Seven text features combine lexical scores, SVD, term overlap and three dense cosines. We encode full text and two abstract segments with BGE-small-en-v1.5~\cite{bge}. The first 40\% of words approximate the problem and the rest approximate the method. The dense scores compare full texts, draft problem with candidate method, and the two method segments. They enrich existing rows without changing retrieval.
 
-Six graph features measure support from anchors, its degree-adjusted form, personalized PageRank, co-citation overlap, age-weighted centrality and recent citation velocity. Two age terms and venue or domain agreement complete the 16 inputs. Eight derived features include within-query ranks and interactions. The released seminal annotation is empty. Its local proxy combines centrality and velocity, independently of the foundational ranking.
+Six graph features measure support from anchors, its degree-adjusted form, personalized PageRank, co-citation overlap, age-weighted centrality and recent citation velocity. Two age terms and venue or domain agreement complete the 16 inputs. Eight derived features include within-query ranks and interactions. To estimate a candidate's prominence, we combine centrality and citation velocity in the graph visible to the draft.
 
 \sublead{Learning and fusion.} LambdaMART fits boosted trees to improve the ordering within each query~\cite{burges}. Validation selected iteration 508. Write $L_i$ for its output and $g$ for min--max scaling within the query, with a constant input mapped to zero. Validation selected
 \begin{equation}

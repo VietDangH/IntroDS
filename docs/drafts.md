@@ -19,7 +19,7 @@ For a small run, add `--limit-main 600 --limit-outside 900 --svd-dim 32` to `pre
 
 ## Train and use the hybrid model
 
-1. Get the [team's pair export](https://drive.google.com/drive/folders/16f-FRGc8Qe_lhtGhLJnLC6O16pmBZ2Ty) or rebuild it as described below. The release comprises 11 files, about 13.1 GB. Put the contents directly in `artifacts/f4/dataset_dense/` or set `F4_DATASET_DIR` to their folder.
+1. Get the [draft citation dataset](https://drive.google.com/drive/folders/16f-FRGc8Qe_lhtGhLJnLC6O16pmBZ2Ty) or rebuild it as described below. The release comprises 11 files, about 13.1 GB. Put the contents directly in `artifacts/f4/dataset_dense/` or set `F4_DATASET_DIR` to their folder.
 2. Install `requirements-notebooks.txt` with pip, run `python -m jupyter lab` and execute [draft_ranking.ipynb](../notebooks/draft_ranking.ipynb) in order. It uses the train, val and test pair CSVs. Allow space for Parquet copies and memory for 27.2 million pairs. The trained LightGBM model and metrics go to `artifacts/f4/experiment/`.
 3. Build the full preparation and index as above. Install the encoder requirements and score a draft with the fitted model.
 

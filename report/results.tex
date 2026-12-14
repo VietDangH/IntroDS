@@ -2,7 +2,7 @@
 \subsection{Which measures recover recognized papers?}
 We matched award and presentation records to papers by normalized title, venue and year. Of 47 Test-of-Time records, 46 met the global eligibility rule. Recall at 500 is the fraction of these 46 papers appearing in a method's first 500 positions.
 
-\plate{graph_results}{The 2025 graph study. \textbf{a)} Negative correlations favor older papers. The window score uses 21,941 papers and the other measures use 43,408. \textbf{b)} Each line joins the recovery rates at two cutoffs for the same 46 award recipients. Authority and foundation are the two halves of the global score.}{fig:graphresults}
+\plate{graph_results}{Foundational rankings through 2025. \textbf{a)} Negative correlations favor older papers. The window score uses 21,941 papers and the other measures use 43,408. \textbf{b)} Each line joins the recovery rates at two cutoffs for the same 46 award recipients. Authority and foundation are the two halves of the global score.}{fig:graphresults}
 
 PageRank and the global score each recovered 21 winners in the top 100. At 500, PageRank recovered 36, the global score 31 and citation count 29. PageRank also had a stronger association with earlier publication ($\rho=-0.6061$) than the global score ($-0.4501$). The cohort score's near-zero association ($-0.0018$) follows from ranking within years. It does not establish that all other sources of bias have disappeared.
 
@@ -34,7 +34,7 @@ With two retrieved references, placing them first and third gives $(1+1/\log_2 4
 
 \plate{draft_results}{\textbf{a)} Each point is one tested weight on validation queries with a retrieved reference. The square marks the maximum. \textbf{b)} Models order the same test candidates. The anchor baseline uses $h_i$ alone. The final system blends scores and then adjusts for diversity.}{fig:draftresults}
 
-\sublead{Where the improvement came from.} Anchor support reached 0.3844 NDCG@10. LambdaMART alone reached 0.3603, but the combination reached 0.4039. The diversity step moved it only to 0.4041. Nearly the entire 0.0197 gain over anchor support came from score fusion. The one-sided paired Wilcoxon comparison of the final system with anchors gave $p<10^{-40}$ in the saved experiment. It does not isolate the diversity adjustment.
+\sublead{Where the improvement came from.} Anchor support reached 0.3844 NDCG@10. LambdaMART alone reached 0.3603, but the combination reached 0.4039. The diversity step moved it only to 0.4041. Nearly the entire 0.0197 gain over anchor support came from score fusion. A one-sided paired Wilcoxon test comparing the final ranking with the anchor baseline gave $p<10^{-40}$. This test measures the combined effect of fusion and diversification.
 
 MRR rose from 0.6096 to 0.6463. The share of \emph{retrieved} references found in the first ten rose from 19.30\% to 20.86\%. This conditional recall uses a different denominator from 37.39\%. Multiplying the two averages would not recover mean end-to-end recall because each draft has a different retrieval rate.
 
@@ -63,7 +63,7 @@ Each paper and each path can support at most one match. A matching can reassign 
 
 \plate{matching}{Solid teal segments form a maximum matching. Dashed segments show other valid assignments. \textbf{a)} One paper touches A and B but can represent only one. \textbf{b)} Assigning the first paper to B frees A for the second. \textbf{c)} A third hit adds no representative because it reaches only A. C remains uncovered.}{fig:matching}
 
-\sublead{Weighting related queries.} Within a release, we connect surveys if the Jaccard overlap reaches 0.50 for topic terms or 0.35 for mapped references. Connected components define families, with one additional manual link in the Zhu data. We first average within each linked family and then weight families equally. This prevents a group of similar surveys from dominating the result. Full paths without a linked reference leave the denominator. An unlisted recommendation remains unjudged.
+\sublead{Weighting related queries.} Within each survey collection, we connect surveys if the Jaccard overlap reaches 0.50 for topic terms or 0.35 for mapped references. Connected components define families, with one additional manual link in the Zhu data. We first average within each linked family and then weight families equally. This prevents a group of similar surveys from dominating the result. Full paths without a linked reference leave the denominator. An unlisted recommendation remains unjudged.
 
 \clearpage
 \subsection{Does adding citations improve a topic list?}
@@ -90,25 +90,24 @@ Zhang full & Fusion & 0.908 & 1.114 & 9.7\% & 15.5\% & 48.8\%\\
 
 \clearpage
 \section{Conclusion}
-The opening example illustrates the value of using links after text search. Fourteen papers on a short reading list all pointed to the same earlier work. A search limited to the first 200 text matches would have missed it. The evidence from the three experiments suggests a different ranking rule for each use.
+Consider the Transformer paper in \fig{attention} from two directions. Only 17 of its 39 references belong to our eight venues. Even a perfect search restricted to those venues could recover at most $17/39 \approx 43.6\%$ of that bibliography. In the other direction, 13,849 core papers cite it, including all fourteen other papers on our reading list. The same network that misses much of the bibliography gives a reader a strong signal of the paper's prominence.
 
-\sublead{For a historical comparison, choose the reference group first.} PageRank recovered five more Test-of-Time winners than the composite score in the top 500. Cohort ranking largely removed the association with year and supports comparisons among contemporaries. A high cohort rank answers a different question from a high lifetime citation count.
+\subsection{What citations add to a ranking}
+PageRank recovered 36 of the 46 eligible Test-of-Time winners in its first 500 positions, five more than our composite score. It also favored older papers. When we ranked papers against others from the same year and, where possible, the same topic, the correlation with publication year fell close to zero. We would use PageRank to find widely recognized work and the cohort score to compare papers of similar age.
 
-\sublead{For a draft, improve candidate coverage first.} The learned score complemented anchor support even though it was weaker by itself. Diversification changed the final NDCG by 0.0002. Improving retrieval has more room to help since nearly two thirds of the eligible bibliography was absent from the average candidate set.
+When recommending citations for a draft, we found that support from the bibliographies of similar papers was a stronger predictor than LambdaMART alone. Combining their scores raised NDCG@10 from 0.3844 to 0.4039, and diversification added 0.0002. The larger limitation appeared before ranking. On average, only 37.39\% of a test draft's eligible references reached the candidate list.
 
-\sublead{For a reading list, combine relevance with prominence cautiously.} The combined rule covered more distinct survey directions on both primary panels. Its advantage was smaller on the overlap-reduced panel. On Zhang full it recovered 71 of 384 references with at least 100 citations and none of the 15 uncited references. A reading list intended to expose emerging work would need a separate check on recent and little-cited papers.
+The topic search shows how retrieval depth affects the value of citations. The Transformer paper ranked 699th by text relevance, so a pool of 200 would have excluded it. With 750 candidates, citation counts moved it to rank 11. Across both survey panels, adding citations to text relevance increased the number of distinct directions represented in the first 15 papers. The gain was smaller when we removed overlap between the panels.
 
 \subsection{Limits of the evidence}
-Award committees, conference presentation choices and survey authors each select papers for their own reasons. The evaluations measure agreement with these choices. They do not establish that a particular recommendation helps a reader write or learn. Only 976 of 4,544 placed Zhu test references and 1,104 of 3,815 Zhang references could be scored. The topic panels had also been examined during development, and the Zhu splits share 257 eligible papers. The reported intervals are exploratory.
+Award committees, conference organizers and survey authors select papers for different reasons. Our measures describe agreement with those choices. A useful recommendation may have no label at all. Only 976 of 4,544 placed Zhu test references and 1,104 of 3,815 Zhang references could be scored. We also examined the topic panels during development, and the Zhu splits share 257 eligible papers. We therefore interpret the reported intervals as exploratory.
 
-The graph cutoff applies to nodes and edges at scoring time. The text basis and edge models were built upstream across years. The resulting ranking is retrospective. A historical forecasting experiment would need to refit both steps at each cutoff. The strong-edge labels are heuristic, and the mean adjusted Rand index of 0.434 across clustering seeds shows that topic membership also varies.
+The historical ranking is retrospective. We restricted papers and links at each cutoff, but fitted the text representation and edge models across publication years. A forecasting experiment would need to refit both at each cutoff. Our strong-edge labels rely on heuristics, and topic assignments vary across clustering seeds, with a mean adjusted Rand index of 0.434.
 
-\subsection{Reproducing the study}
-As a check on the difference between releases, we rebuilt the internal graph through 2025 from the shared core without merging near duplicates. It contained 111,992 papers and 2,098,555 links. Applying the same age and citation thresholds left 43,484 papers and 46 eligible Test-of-Time winners. The top 500 again contained 36 winners for PageRank and 29 for indegree. This checks the two baselines independently of the learned edge weights.
+\subsection{Future work}
+One question remains open for both search tasks. How can we find useful papers that have few citations? On the Zhang panel, our reading lists recovered 71 of 384 references with at least 100 citations and none of the 15 uncited references.
 
-The repository contains checksums, split counts, scoring code and the numerical inputs to the figures. We recomputed the source inventory and the links in \fig{attention} from the JSONL files. The model comparisons use the teams' recorded runs. The graph study used an earlier export, and the survey run used a saved index. Running the code on the shared data need not reproduce those exact scores.
-
-A useful follow-up would freeze one new publication year before tuning, record all candidates and their ranks, and evaluate both full-bibliography recall and actual reader judgments. That would distinguish improvements in finding candidates from improvements in ordering them.
+We would test reserving a few positions for recent papers selected by text similarity alone. We would hold the list length fixed, set the number of reserved positions on validation data and evaluate on a new publication year. For drafts we would measure recall against the full bibliography. For reading lists we would measure coverage of survey directions and ask readers which papers helped them understand the topic.
 
 \clearpage
 \begingroup
@@ -116,5 +115,5 @@ A useful follow-up would freeze one new publication year before tuning, record a
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 \endgroup
-\subsection*{Data and experiment records}
-\noindent The \href{https://github.com/VietDangH/IntroDS}{Group 12 repository} records the three studies. The graph tables use the \href{https://github.com/VietDangH/IntroDS/blob/68a0d4a8f7f908fd3c2dac79629d26a1a89727b6/report/F3.tex}{2025 snapshot report}. Draft metrics use the \href{https://github.com/VietDangH/IntroDS/blob/14db13a58b054fefe43729427b4d7c2bc3468db3/citation_predict_EXPERIMENT.ipynb}{ranking notebook} and \href{https://drive.google.com/drive/folders/16f-FRGc8Qe_lhtGhLJnLC6O16pmBZ2Ty}{pair export}. Survey comparisons use the \href{https://github.com/VietDangH/IntroDS/blob/388f2f36761224237ea6b26005f9f9d36e88fa15/final_report.md}{topic evaluation record}. The source inventory and independent checks accompany the report in the repository's \texttt{results} directory.
+\subsection*{Code and data}
+\noindent Our \href{https://github.com/VietDangH/IntroDS/tree/submission}{project repository} contains the ranking methods, evaluation scripts and instructions for using the \href{https://drive.google.com/drive/folders/1hDcG4jAChkscWkhMF1wYydfyqDfPlSCt}{paper collection} and the \href{https://drive.google.com/drive/folders/16f-FRGc8Qe_lhtGhLJnLC6O16pmBZ2Ty}{draft citation dataset}. The \href{https://github.com/VietDangH/IntroDS/tree/submission/report}{report source} includes the code and vector drawings for all twelve figures.
