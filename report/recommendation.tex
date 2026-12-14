@@ -1,0 +1,55 @@
+\subsection{Candidate retrieval for a draft}
+We hide the draft's reference list and remove all its links. We search for papers with similar text and then follow their references. \fig{retrieval} traces both steps for a small collection.
+
+\plate{retrieval}{\textbf{a)} Each rank $r$ contributes $1/(60+r)$ to the sum for that paper. B narrowly precedes C. \textbf{b)} Three papers from the first list serve as starting points for a citation search. Two cite X, one cites Y and both X and Y cite Z. \textbf{c)} The curves show the probability of visiting each reference at successive iterations of the walk. The second iteration assigns $0.85^2=0.7225$ to Z.}{fig:retrieval}
+
+\sublead{Text search.} We fitted the vocabulary, inverse document frequencies and a 256-dimensional SVD on 242,217 papers published through 2021. We used the same transformations for all drafts. BM25+ ranks papers by term matches. The cosine between SVD vectors measures similarity in the reduced space. Each method returns up to 300 positive matches.
+
+For a paper $i$, let $r_m(i)$ denote its rank in list $m$, starting at one. We sum over the lists that contain the paper,
+\begin{equation}
+ u_i=\sum_{m:\,i\text{ in list }m}\frac{1}{60+r_m(i)} .
+ \label{eq:rrf}
+\end{equation}
+We keep the first 100 papers. In \fig{retrieval}a, B scores $1/63+1/61$ and C scores $2/62$. Their sums differ by about $0.000008$.
+
+\sublead{Citation search.} A personalized PageRank walk starts uniformly among the first 15 text matches. At each step it follows a reference with probability 0.85 and otherwise returns to a starting paper. It also restarts at papers with no references. Papers cited by at least two starting papers come first. Within each group we rank by the final walk probability and break ties by the number of starting papers citing each candidate. We add up to 100 papers absent from the text list.
+
+\sublead{Anchor support.} We call the first ten text matches \emph{anchors}. For a candidate $i$, we sum the positive cosines between the draft and the anchors that cite $i$. The resulting support $h_i$ gives greater weight to a citation from a paper closely related to the draft.
+
+\clearpage
+\subsection{Ranking candidate references}
+We train a model on groups of candidates for the same draft. Each training group includes all eligible references. For each reference we seek three alternatives from text search, four from the graph and two sampled at random. We remove duplicates. Validation and testing use the candidates returned by retrieval.
+
+\plate{blend}{Combining two scores within a draft. \textbf{a)} The four example candidates have model scores $L_i$ and anchor support $h_i$. We take $\log(1+h_i)$ before scaling each column. The displayed entries are rounded. \textbf{b)} Each dashed line gives combinations of the two features with equal score at $\alpha=0.25$. \textbf{c)} The ordering of A and B reverses at $\alpha=4/13$. The vertical line marks the weight selected on the validation set.}{fig:blend}
+
+\sublead{Features.} The model uses 16 measured and eight derived features. Seven text features include lexical scores, SVD similarity, term overlap and three cosine similarities from BGE-small-en-v1.5~\cite{bge}. We split each abstract after the first 40\% of its words to approximate a problem statement and a method description. We compare the full titles and abstracts, the draft's problem with the candidate's method, and the two methods.
+
+Six graph features measure anchor support, support adjusted for bibliography length, personalized PageRank, co-citation, age-weighted centrality and recent citation rate. Two age terms and a measure of venue and subject agreement complete the 16 inputs. The derived features include ranks, scaled values and products of features.
+
+\sublead{Combined score.} LambdaMART trains a sequence of decision trees to order the candidates for each draft~\cite{burges}. The validation score peaked after 508 iterations. Let $L_i$ be the model output and let $g$ rescale a column within a draft to $[0,1]$ using its minimum and maximum. A constant column maps to zero. We use
+\begin{equation}
+ H_i=\alpha\,g(L_i)+(1-\alpha)\,g\bigl(\log(1+h_i)\bigr),\qquad \alpha=0.25.
+\end{equation}
+For A in \fig{blend}, $H_A=0.25(0.25)+0.75(1)=0.8125$. For B, $H_B=0.25(1)+0.75(2/3)=0.75$.
+
+\sublead{Diversity.} From the top 25 candidates we select ten in sequence. Each choice favors a role absent from the list so far and penalizes candidates with similar text, centrality and age features. The four roles describe established work, recent growth, related methods and background.
+
+\clearpage
+\subsection{Topic search}
+We search the titles and abstracts of all core papers. BM25 scores matches to each distinct query term. MiniLM~\cite{minilm} represents the query and each paper by a 384-dimensional unit vector using up to 256 tokens. Their dot product gives the cosine similarity.
+
+\plate{topic}{Topic ranking for five example papers. \textbf{a)} A dash indicates no keyword match. Paper E ranks fourth by cosine similarity and last after the two text rankings are combined. Its 255 citations give it the largest importance score. \textbf{b)} The logarithm gives the first few citations more weight than later citations. \textbf{c)} Adding importance to relevance moves E from fifth to first.}{fig:topic}
+
+\sublead{Text relevance.} We combine the positive BM25 matches and the complete MiniLM ranking using Equation~\eqref{eq:rrf}. The 750 papers with the highest $u_i$ form the candidate set $C$. A paper with no keyword match can still enter $C$ through its semantic rank.
+
+\sublead{Citation count.} Let $c_i$ be the number of core papers citing paper $i$. We scale text relevance $R_i$ by the maximum text score and citation importance $I_i$ by the range of log counts in $C$,
+\begin{equation}
+ R_i=\frac{u_i}{\max_{j\in C}u_j},\qquad
+ \ell_i=\log(1+c_i),\qquad
+ I_i=\frac{\ell_i-\min_{j\in C}\ell_j}{\max_{j\in C}\ell_j-\min_{j\in C}\ell_j}.
+\end{equation}
+If all counts are equal, we set $I_i=0$ for zero counts and $I_i=1$ otherwise. We return the first 15 papers in descending order of $R_i+I_i$, breaking ties by paper identifier. In \fig{topic}, B receives $\log(16)/\log(256)=0.5$ and narrowly overtakes A.
+
+\sublead{Candidate set size.} On the Zhu development surveys we compared 75, 200, 750 and 1,500 candidates. We scored each setting by the mean number of represented subtopics plus one quarter of the mean number of survey references found. Among settings within 0.10 of the best score, we preferred those that placed the Transformer paper in the top 15 for the example query. Within 0.05 of the best remaining score we chose the highest mean query--paper cosine. The selected setting scored 1.718 with mean cosine 0.500.
+
+\clearpage

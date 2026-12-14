@@ -1,20 +1,23 @@
-# Evidence behind the report
+# Results
 
 [Report](../output/pdf/Group12_Data_Science_Report.pdf) · [Figure source](../report/figures.py) · [Project guide](../README.md)
 
 ## Corpus and graph statistics
 
-| File | Recreate from the repository root | What it establishes |
+| File | Recreate from the repository root | Contents |
 | --- | --- | --- |
 | [corpus.json](corpus.json) | `python -m citations audit --check` | Exact hashes of the three input files, record counts, link coverage and yearly totals |
 | [attention.json](attention.json) | `python -m scripts.example` | Links among the top 15 papers for the example query and annual incoming links to the original Transformer paper |
+| [citation_matrices.json](citation_matrices.json) | `python -m scripts.citation_matrices` | Counts by publication year and venue. Rows identify citing papers and columns identify cited papers. |
 | [snapshot_check.json](snapshot_check.json) | `python -m scripts.check_snapshot` | 2025 PageRank and indegree baselines before deduplication |
 
-The first two commands use the full shared collection. The third retains core endpoints through 2025, scores the whole snapshot, then filters for an age of at least two years and five incoming links. It breaks score ties by ascending ID.
+The cohort comparison divides each column of the year matrix by the number of papers published that year. It accumulates citations starting in the following year, stopping after five years or at the end of 2025.
+
+The snapshot check retains core endpoints through 2025, scores the whole snapshot, then filters for an age of at least two years and five incoming links. It breaks score ties by ascending ID.
 
 ## Ranking experiments
 
-[studies.json](studies.json) contains the results used to plot the comparison figures. Missing cells are left null. [draft_export.json](draft_export.json) retains the split statistics, model revision and file hashes from the released pair manifest. Use these hashes to check the downloaded pair files.
+[studies.json](studies.json) contains the model comparisons. [figure_data.json](figure_data.json) adds the correlations among the eight influence measures, bootstrap intervals for award percentiles, draft ranking scores at 10, 20 and 50 positions, and survey hits by citation count. Missing cells are left null. [draft_export.json](draft_export.json) retains the split statistics, model revision and file hashes from the released pair manifest. Use these hashes to check the downloaded pair files.
 
 | Task | Experiment record | Scope |
 | --- | --- | --- |

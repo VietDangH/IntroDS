@@ -2,7 +2,7 @@
 
 [Read the finished PDF](../output/pdf/Group12_Data_Science_Report.pdf) · [Repository guide](../README.md)
 
-The document uses a single A4 column and a 166 mm text block. It adapts the supplied [report style and drawing helpers](https://github.com/toanmtran/dissecting-multi-head-attention/tree/28edbd53386749e63667e0cde8f209da9c00d052/report). The original diagrams use the panel lettering, restrained colors and direct labels of Simon J. D. Prince's *Understanding Deep Learning*. The diagram sources are specific to this study.
+The report uses a single 166 mm column on A4 paper. The type settings and drawing helpers come from the [earlier report on attention heads](https://github.com/toanmtran/dissecting-multi-head-attention/tree/28edbd53386749e63667e0cde8f209da9c00d052/report). The figures use the palette of [Understanding Deep Learning](https://github.com/udlbook/udlbook/tree/main/PDFFigures) by Simon J. D. Prince.
 
 ## Build
 
@@ -16,10 +16,10 @@ The script runs XeLaTeX, BibTeX and two more XeLaTeX passes. After checking the 
 
 ## Edit
 
-- [main.tex](main.tex) covers the introduction through the methods. [results.tex](results.tex) contains results, conclusions and source links.
-- [metadata.tex](metadata.tex) sets the title and running header. [references.bib](references.bib) supplies the bibliography.
-- [figures.py](figures.py) draws the 12 multi-panel figures in [figures](figures/). Each diagram has an SVG for editing and a PDF for printing. The script uses [report_art.py](report_art.py) and the [numerical records](../results/README.md). Several panels use explicitly labeled illustrative calculations.
-- To change a figure persistently, edit the drawing code. Regeneration replaces both formats. Review the typeset tables and text separately when changing numerical inputs.
+- [main.tex](main.tex) contains the abstract, literature survey, data preparation, task definitions and influence scores. [recommendation.tex](recommendation.tex) describes the two searches. [results.tex](results.tex) contains the evaluation and conclusion.
+- [metadata.tex](metadata.tex) sets the title, byline and running header. [references.bib](references.bib) supplies the bibliography.
+- [figures.py](figures.py) builds 14 figures in report order. [mechanisms.py](mechanisms.py) implements the worked examples and [measurements.py](measurements.py) plots the [study results](../results/README.md). They share [drawing primitives](report_art.py) and [figure utilities](figure_tools.py).
+- Each figure has a print PDF and an editable SVG in [figures](figures/). Regeneration replaces both files. For a single figure, run `python report/figures.py credit` with the name used in the LaTeX source.
 
 ```sh
 python -m pip install -r report/requirements.txt

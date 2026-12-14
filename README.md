@@ -2,19 +2,19 @@
 
 **Group 12 · Introduction to Data Science · Semester 20261**
 
-[Read the report](output/pdf/Group12_Data_Science_Report.pdf) · [Edit or rebuild the report](report/README.md) · [Trace the results](results/README.md)
+[Read the report](output/pdf/Group12_Data_Science_Report.pdf) · [Edit or rebuild the report](report/README.md) · [Results](results/README.md)
 
-A citation connects a paper to earlier work. We use the same relation to answer three questions, with a different set of visible papers and links in each case.
+We use titles, abstracts and citation links from 130,855 papers at eight computer science venues. Each task uses the citation network in a different way.
 
-| Question | What the system returns | How we check it |
+| Task | Output | Evaluation |
 | --- | --- | --- |
-| [Which papers shaped a field?](docs/foundation.md) | A historical ranking, a cohort ranking and a fixed-window ranking | Test-of-Time awards, Best Papers and presentation categories |
-| [What should a draft cite?](docs/drafts.md) | A shortlist based on similar papers and their bibliographies | Retrieval coverage and ranking of withheld references |
-| [Where should I start reading?](docs/topics.md) | A topic reading list with optional groups | Coverage of distinct directions in published surveys |
+| [Influence ranking](docs/foundation.md) | Rankings across years, within a year and over five years | Test-of-Time winners, Best Paper awards and presentation types |
+| [Citation recommendation](docs/drafts.md) | References for a draft based on its text and the bibliographies of similar papers | Retrieval recall and ranking of withheld references |
+| [Topic search](docs/topics.md) | A reading list for a search phrase | Coverage of subtopics in published surveys |
 
-![Two panels show references within the top 15 and the yearly citations of the Transformer paper.](report/figures/attention.svg)
+![The same network of five papers gives three rankings using citation counts, references from a similar paper, and a topic query.](report/figures/overview.svg)
 
-For the query *Attention Transformer*, all 14 other papers in our reading list cited the paper at rank 11. The left panel shows those 14 links in orange. The right panel uses the full set of core papers. The last year is incomplete.
+In this example A and B each receive two citations. To recommend references for E, we hide its links and use D as the closest text match. D cites B and C. The topic search adds citation importance to text relevance and ranks A and C first.
 
 ## Run all three tasks offline
 
@@ -41,15 +41,16 @@ Place the UTF-8 JSON Lines files from the [course corpus](https://drive.google.c
 ```sh
 python -m citations audit --check
 python -m scripts.example
+python -m scripts.citation_matrices
 python -m scripts.check_snapshot
 ```
 
-The first command compares all three files with [the release manifest](results/corpus.json). For a different release or just the two core files, use `python -m citations audit`. The other commands reconstruct the links in Figure 1 and check the two graph baselines through 2025. All three print JSON.
+The first command compares all three files with [the release manifest](results/corpus.json). For a different release or just the two core files, use `python -m citations audit`. The other commands list the links in the Transformer example, count citations by year and venue, and check the two graph baselines through 2025. Each command prints JSON.
 
 ## Run a study
 
-- **Foundational ranking** uses `python -m citations foundation` and then `python -m scripts.eval_f3_ground_truth`. The [graph guide](docs/foundation.md) explains the 2025 snapshot and the eligibility criteria for each comparison.
-- **Draft citation ranking** starts with `python -m citations draft prepare` and `python -m citations draft index`. The [draft guide](docs/drafts.md) covers predictions, training from the released pairs, and rebuilding the dataset.
-- **Topic reading lists** require `python -m pip install -r requirements-encoders.txt`. Build an index with `python -m citations topic-index data/raw artifacts/e6/index` and run `python -m citations topic artifacts/e6/index --topic "Attention Transformer"`.
+- **Influence ranking** uses `python -m citations foundation` and then `python -m scripts.eval_f3_ground_truth`. The [graph guide](docs/foundation.md) explains the 2025 snapshot and the eligibility criteria for each comparison.
+- **Citation recommendation** starts with `python -m citations draft prepare` and `python -m citations draft index`. The [draft guide](docs/drafts.md) covers predictions, training from the released pairs, and rebuilding the dataset.
+- **Topic search** requires `python -m pip install -r requirements-encoders.txt`. Build an index with `python -m citations topic-index data/raw artifacts/e6/index` and run `python -m citations topic artifacts/e6/index --topic "Attention Transformer"`.
 
-Full runs can take substantial time and memory. The [result records](results/README.md), report and demonstration are usable without the large data files. The [command line](citations/) connects the [foundational ranking](f3/), [draft recommender](f4/) and [topic search](e6/) modules. Generated datasets, indexes, fitted models and logs stay under `artifacts/` and are ignored by Git.
+Full runs can take substantial time and memory. The [result records](results/README.md), report and demonstration are usable without the large data files. The [command line](citations/) connects the [influence ranking](f3/), [draft recommender](f4/) and [topic search](e6/) modules. Generated datasets, indexes, fitted models and logs stay under `artifacts/` and are ignored by Git.

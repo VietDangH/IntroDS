@@ -11,14 +11,14 @@ from matplotlib.patches import PathPatch
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-INK, GREY, SUBTLE = '#0c0c0d', '#424b4f', '#61696c'
-SEA, GREEN = '#a0d9d3', '#317f79'
-CLAY, BROWN = '#d18362', '#793e28'
-BLUE, NAVY = '#aec3cf', '#46697c'
-PAPER, SILVER = '#c6cecf', '#c4c4c4'
+INK, GREY, SUBTLE = '#000000', '#424b4f', '#757575'
+SEA, GREEN = '#a0d9d3', '#34837a'
+CLAY, BROWN = '#d18362', '#773c23'
+BLUE, NAVY = '#aec3cf', '#476779'
+PAPER, SILVER = '#c6cdcf', '#c4c4c4'
 WARM = LinearSegmentedColormap.from_list('weight', [
-    (0, '#ffffff'), (.065, '#ffeed7'), (.16, '#ffdabe'), (.28, '#eca781'),
-    (.43, '#d18362'), (.6, '#a15b43'), (.8, '#6e3328'), (1, '#3b1411')], 256)
+    (0, '#ffffff'), (.065, '#ffeed7'), (.16, '#fcd8b9'), (.28, '#eaaf92'),
+    (.43, '#d18362'), (.6, '#a96350'), (.8, '#6e342a'), (1, '#3b1411')], 256)
 W = 166
 
 
@@ -27,11 +27,12 @@ def style():
         font_manager.fontManager.addfont(str(f))
     mpl.rcParams.update({
         'font.family': 'Source Sans 3', 'font.size': 10.7, 'text.color': INK,
-        'axes.labelsize': 10.6, 'axes.labelcolor': INK, 'axes.linewidth': .83,
+        'axes.labelsize': 10.6, 'axes.labelcolor': INK, 'axes.linewidth': .88,
         'axes.edgecolor': INK, 'xtick.color': SUBTLE, 'ytick.color': SUBTLE,
         'xtick.labelsize': 9.6, 'ytick.labelsize': 9.6,
         'axes.unicode_minus': True, 'mathtext.fontset': 'cm',
         'pdf.fonttype': 42, 'ps.fonttype': 42, 'svg.fonttype': 'none',
+        'svg.hashsalt': 'Group12',
         'figure.facecolor': 'white', 'savefig.facecolor': 'white',
         'lines.solid_capstyle': 'round', 'lines.solid_joinstyle': 'round',
         'path.simplify': False
@@ -57,8 +58,8 @@ class Drawing:
 
     def axes(self, x, y, w, h):
         a = self.fig.add_axes([x/self.w, 1-(y+h)/self.h, w/self.w, h/self.h])
-        a.tick_params(which='major', length=2.6, pad=2.1, color=INK, width=.67)
-        a.tick_params(which='minor', length=1.5, color=INK, width=.55)
+        a.tick_params(which='major', length=2.5, pad=2.1, color='#808080', width=.77)
+        a.tick_params(which='minor', length=1.5, color='#808080', width=.55)
         a.xaxis.labelpad, a.yaxis.labelpad = 2, 2
         return a
 

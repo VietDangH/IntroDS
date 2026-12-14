@@ -1,10 +1,14 @@
 \section{Results}
-\subsection{Which measures recover recognized papers?}
-We matched award and presentation records to papers by normalized title, venue and year. Of 47 Test-of-Time records, 46 met the global eligibility rule. Recall at 500 is the fraction of these 46 papers appearing in a method's first 500 positions.
+\subsection{Influence rankings and research awards}
+We matched award records by title, venue and year. Of 47 Test-of-Time winners, 46 qualified for the 2025 ranking. We measured their positions among the 43,408 eligible papers.
 
-\plate{graph_results}{Foundational rankings through 2025. \textbf{a)} Negative correlations favor older papers. The window score uses 21,941 papers and the other measures use 43,408. \textbf{b)} Each line joins the recovery rates at two cutoffs for the same 46 award recipients. Authority and foundation are the two halves of the global score.}{fig:graphresults}
+\plate{graph_results}{\textbf{a)} Share of Test-of-Time winners in the first 100 and first 500 positions. \textbf{b)} Mean percentile of the winners with 95\% intervals from 2,000 bootstrap samples. \textbf{c)} Spearman correlation $\rho$ between score and publication year. The vertical marks indicate zero. Negative values favor older papers. The five-year window covers 21,941 papers.}{fig:graphresults}
 
-PageRank and the global score each recovered 21 winners in the top 100. At 500, PageRank recovered 36, the global score 31 and citation count 29. PageRank also had a stronger association with earlier publication ($\rho=-0.6061$) than the global score ($-0.4501$). The cohort score's near-zero association ($-0.0018$) follows from ranking within years. It does not establish that all other sources of bias have disappeared.
+PageRank and the global score each placed 21 winners in the top 100. At 500, PageRank included 36 winners, the global score 31 and citation count 29. The mean percentile of the winners was 99.18 for PageRank and 98.82 for the global score.
+
+PageRank favored older papers ($\rho=-0.606$), as did the global score ($\rho=-0.450$). Comparing papers within their publication year reduced the correlation to $-0.002$ for the cohort score.
+
+\sublead{Presentation types.} For papers with five years of follow-up, we compared oral, spotlight and highlight presentations with posters from the same venue and year. The area under the receiver operating characteristic curve (AUC) gives the probability that a randomly selected paper in the first group outranks a poster, counting ties as half. PageRank and the cohort score both gave a probability near 61\%.
 
 \tableblock{tab:tiers}{
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
@@ -17,97 +21,103 @@ Global score & 81.04 & 0.5921 [0.5680, 0.6161]\\
 Cohort score & 83.11 & 0.6077 [0.5831, 0.6293]\\
 Five-year score & 79.62 & 0.5827 [0.5579, 0.6081]\\
 \bottomrule
-\end{tabular*}}{Two additional checks on papers eligible for the five-year window. The middle column uses 92 Best or Outstanding Papers compared with their publication year. The right column averages nine venue-year AUCs over 7,566 presentations from 2018--20.}
-
-Within a venue and year, AUC measures how often a randomly chosen oral, spotlight or highlight paper scores above a poster, with half credit for ties. The cohort score and PageRank both reach about 0.61. A presentation distinction can itself attract attention, so this modest separation has no simple causal interpretation.
+\end{tabular*}}{The median uses the within-year percentiles of 92 Best or Outstanding Papers. We averaged AUC across nine venue and year groups with 7,566 papers from 2018 to 2020. Intervals use 1,000 bootstrap samples stratified by group and presentation type.}
 
 \clearpage
-\subsection{How much of a bibliography can we recover?}
-We compute candidate recall for each draft as $|Y_Q\cap C_Q|/|Y_Q|$ and average over queries. It was 39.20\% in training, 39.53\% in validation and 37.39\% on the 48,329 test queries. Even a perfect ordering cannot bring a missing reference back into the list.
+\subsection{Retrieval and ranking of draft references}
+For each draft $Q$ we divided the number of retrieved references by the number of eligible references in its bibliography. The mean of this fraction, $|Y_Q\cap C_Q|/|Y_Q|$, was 39.20\% in training, 39.53\% in validation and 37.39\% on the 48,329 test drafts. The search found at least one reference for 48,004 test drafts. The other 325 contributed zero to retrieval recall.
 
-The ranking experiment asks a narrower question. It retains 48,004 test queries with at least one retrieved reference. The 325 remaining queries contribute zero to retrieval recall and are excluded from the ranking means. For relevance $z_r\in\{0,1\}$ at position $r$, we compute discounted gain and divide by the gain from an ideal ordering of the \emph{same candidates},
+\sublead{Ranking accuracy.} We evaluated the ordering for the 48,004 drafts with at least one retrieved reference. Let $z_r$ equal one if the paper in position $r$ belongs to the draft's bibliography and zero otherwise. Discounted cumulative gain (DCG) gives more weight to references near the top. We normalize it by the largest gain achievable with the same candidates,
 \begin{equation}
- \mathrm{DCG}@10=\sum_{r=1}^{10}\frac{z_r}{\log_2(r+1)},\qquad
- \ndcg@10=\frac{\mathrm{DCG}@10}{\mathrm{IDCG}@10}.
+ \mathrm{DCG}@k=\sum_{r=1}^{k}\frac{z_r}{\log_2(r+1)},\qquad
+ \ndcg@k=\frac{\mathrm{DCG}@k}{\mathrm{IDCG}@k}.
 \end{equation}
-With two retrieved references, placing them first and third gives $(1+1/\log_2 4)/(1+1/\log_2 3)\approx 0.920$. A third reference outside the pool has no effect on this number. We average over tied score orders for NDCG. Mean reciprocal rank (MRR) averages the reciprocal of the first relevant position.
+Suppose the search finds two references and ranks them first and third. The ideal ordering places them first and second. The normalized discounted cumulative gain (NDCG) at ten is then
+\[
+ \ndcg@10=\frac{1+1/\log_2 4}{1+1/\log_2 3}\approx 0.920 .
+\]
+When scores tie, we average over all orders of the tied candidates.
 
-\plate{draft_results}{\textbf{a)} Each point is one tested weight on validation queries with a retrieved reference. The square marks the maximum. \textbf{b)} Models order the same test candidates. The anchor baseline uses $h_i$ alone. The final system blends scores and then adjusts for diversity.}{fig:draftresults}
+\plate{draft_results}{\textbf{a)} Validation NDCG at ten for eight values of the model weight $\alpha$. The dashed line marks the maximum at 0.25. \textbf{b)} Test NDCG for the first 10, 20 and 50 candidates. \textbf{c)} Fraction of the retrieved references in those positions. The combined method includes the diversity adjustment.}{fig:draftresults}
 
-\sublead{Where the improvement came from.} Anchor support reached 0.3844 NDCG@10. LambdaMART alone reached 0.3603, but the combination reached 0.4039. The diversity step moved it only to 0.4041. Nearly the entire 0.0197 gain over anchor support came from score fusion. A one-sided paired Wilcoxon test comparing the final ranking with the anchor baseline gave $p<10^{-40}$. This test measures the combined effect of fusion and diversification.
+\sublead{Model comparison.} Anchor support alone scored 0.3844 on test NDCG@10 and LambdaMART scored 0.3603. Combining them raised the score to 0.4039. Adjusting the first ten positions for diversity added 0.0002. A paired, one-sided Wilcoxon test comparing the final ordering with anchor support gave $p<10^{-40}$.
 
-MRR rose from 0.6096 to 0.6463. The share of \emph{retrieved} references found in the first ten rose from 19.30\% to 20.86\%. This conditional recall uses a different denominator from 37.39\%. Multiplying the two averages would not recover mean end-to-end recall because each draft has a different retrieval rate.
+The mean reciprocal rank of the first correct reference rose from 0.6096 for anchor support to 0.6463 for the combined method. The first ten positions contained 20.86\% of the retrieved references on average, up from 19.30\%. At 50 positions the corresponding shares were 54.26\% and 51.10\%.
 
 \clearpage
-\subsection{How many directions can a list represent?}
-A survey places papers under paths such as a section and its subsection. We treat the complete path as the direction. We link the Zhu references by exact identifier and the Zhang references by unique normalized title. A query is linked when at least one assigned paper survives this projection.
+\subsection{Coverage of survey subtopics}
+A survey may cite a paper in several sections. We use the full path from section to subsection to identify each subtopic. We linked survey references to core papers by identifier for Zhu and by unique normalized title for Zhang. A survey enters the evaluation if we can link at least one of its references.
 
 \tableblock{tab:link}{
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-\textbf{Survey panel} & \textbf{Queries} & \textbf{Linked} & \textbf{Families} & \textbf{Placed} & \textbf{Eligible}\\
+\textbf{Surveys} & \textbf{Queries} & \textbf{Linked} & \textbf{Families} & \textbf{Placed} & \textbf{Eligible}\\
 \midrule
 Zhu development & 89 & 88 & 47 & 6,378 & 1,721\\
 Zhu test & 67 & 65 & 59 & 4,544 & 976\\
 Zhang full & 72 & 71 & 55 & 3,815 & 1,104\\
 \bottomrule
-\end{tabular*}}{Placed and eligible counts refer to paper occurrences across surveys. A paper assigned to two directions within one survey counts once. Families here include at least one linked query.}
+\end{tabular*}}{Placed references have a section assignment. Eligible references also link to a core paper. We count each paper once per survey, even when several sections cite it. The family count includes families with at least one linked survey.}
 
-Let $G_q$ be the linked reference set and $H_q$ the selected papers that belong to it. Hits counts $|H_q|$. Recall divides this count by $|G_q|$. Breadth counts the fraction of surviving survey paths touched by any hit. To measure distinct representatives, connect each hit $i$ to its assigned paths $P_q(i)$ and find the largest set of disjoint edges,
+For a query $q$, let $G_q$ contain the linked references and $H_q$ the members of $G_q$ in the first 15 results. We count $|H_q|$ hits and compute recall as $|H_q|/|G_q|$. Breadth is the fraction of linked subtopics that contain at least one hit.
+
+To count subtopics represented by different papers, we connect each hit $i$ to its assigned paths $P_q(i)$. We find the largest set $M$ of links in which each paper and each path occurs at most once,
 \begin{equation}
  \mathrm{Matches}@15=\max_M |M|,\qquad
  M\subseteq\{(i,p):i\in H_q,\ p\in P_q(i)\},\qquad
  \deg_M(v)\leq 1\quad \forall v .
 \end{equation}
-Each paper and each path can support at most one match. A matching can reassign an earlier hit when another paper enters the list, as \fig{matching} shows.
 
-\plate{matching}{Solid teal segments form a maximum matching. Dashed segments show other valid assignments. \textbf{a)} One paper touches A and B but can represent only one. \textbf{b)} Assigning the first paper to B frees A for the second. \textbf{c)} A third hit adds no representative because it reaches only A. C remains uncovered.}{fig:matching}
+\plate{matching}{Matching papers to subtopics as the list grows. Solid lines and shaded cells show the chosen assignments. \textbf{a,d)} Papers 1 and 2 represent A and B. \textbf{b,e)} Paper 3 can represent only A. Moving 1 to B and 2 to C frees A for 3. \textbf{c,f)} Paper 4 can represent only C. The four papers give three matches because none covers D.}{fig:matching}
 
-\sublead{Weighting related queries.} Within each survey collection, we connect surveys if the Jaccard overlap reaches 0.50 for topic terms or 0.35 for mapped references. Connected components define families, with one additional manual link in the Zhu data. We first average within each linked family and then weight families equally. This prevents a group of similar surveys from dominating the result. Full paths without a linked reference leave the denominator. An unlisted recommendation remains unjudged.
+\sublead{Related surveys.} We grouped surveys within each collection if their Jaccard similarity reached 0.50 for topic terms or 0.35 for linked references. Connected groups form families. We added one link manually in Zhu. We averaged the results within each family and gave each family equal weight.
 
 \clearpage
-\subsection{Does adding citations improve a topic list?}
-We compare five methods at a fixed budget of 15 papers. BM25 and MiniLM each use their own retrieval order. Fusion, citation-only ranking and the final method use the same 750 candidates. A difference among those three methods therefore comes from their ordering. For example, the Zhang pool included 48.8\% of the linked references on average. The final list recovered 17.5\%, compared with 9.7\% for fusion alone.
+\subsection{Effect of citations on topic search}
+We compared five ways to select 15 papers. BM25 and MiniLM each produced their own list. Text fusion combined their rankings. We then took the first 750 papers from text fusion and sorted them by citation count alone or by the sum of text relevance and citation importance.
 
-\plate{topic_results}{\textbf{a)} Mean distinct paper--direction matches by method. \textbf{b)} Subtract the indicated method's mean from the final mean for each family. Bars are descriptive 95\% intervals from 10,000 paired family bootstrap resamples. The dashed line marks zero improvement.}{fig:topicresults}
+\plate{topic_results}{\textbf{a)} Fraction of linked survey references among the candidates on Zhu development surveys. The horizontal axis uses a logarithmic scale. At 750 candidates the search retrieved 46.6\% of the references. \textbf{b)} Mean difference in matches per list between the combined method and each baseline. Circles compare with text fusion and squares with citation count. Bars give 95\% intervals from 10,000 paired bootstrap samples of survey families.}{fig:topicresults}
 
 \tableblock{tab:topic}{
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
-\textbf{Panel} & \textbf{Method} & \textbf{Matches} & \textbf{Hits} & \textbf{Recall} & \textbf{Breadth} & \textbf{Pool recall}\\
+\textbf{Surveys} & \textbf{Method} & \textbf{Matches} & \textbf{Hits} & \textbf{Recall} & \textbf{Breadth} & \textbf{Pool recall}\\
 \midrule
-Zhu test & Fusion & 1.232 & 1.350 & 13.8\% & 21.5\% & 55.4\%\\
+Zhu test & BM25 & 0.845 & 0.895 & 10.9\% & 16.1\% & 46.0\%\\
+ & MiniLM & 1.161 & 1.246 & 12.4\% & 20.1\% & 54.1\%\\
+ & Text fusion & 1.232 & 1.350 & 13.8\% & 21.5\% & 55.4\%\\
  & Citations & 1.297 & 1.500 & 8.1\% & 13.7\% & 55.4\%\\
  & Combined & 2.065 & 2.438 & 21.8\% & 30.6\% & 55.4\%\\
 \midrule
-Zhang full & Fusion & 0.908 & 1.114 & 9.7\% & 15.5\% & 48.8\%\\
+Zhang full & BM25 & 0.605 & 0.777 & 7.1\% & 11.4\% & 39.7\%\\
+ & MiniLM & 0.880 & 0.998 & 8.4\% & 15.4\% & 46.1\%\\
+ & Text fusion & 0.908 & 1.114 & 9.7\% & 15.5\% & 48.8\%\\
  & Citations & 1.036 & 1.186 & 8.9\% & 15.6\% & 48.8\%\\
  & Combined & 1.726 & 2.135 & 17.5\% & 26.3\% & 48.8\%\\
 \bottomrule
-\end{tabular*}}{The first four measures use the top 15. Pool recall uses all 750 candidates. Means are computed separately, so more hits need not imply higher mean recall.}
+\end{tabular*}}{Matches, hits, recall and breadth use the first 15 results. Pool recall uses all 750 candidates. The last three methods in each group rank the same candidates.}
 
-\sublead{Overlap between surveys.} The combined method gained 0.833 matches on Zhu test and 0.818 on Zhang full relative to fusion. To check how much evidence survives without overlap, we removed Zhang families similar to Zhu surveys and excluded every Zhu reference. This left 24 linked families and 232 eligible occurrences. The gain fell to 0.208, with a 95\% interval of $[0.000,0.417]$. Six families improved, 17 tied and one declined. The reduction changes both the sample and its labels, so it cannot identify the cause of the smaller gain.
+Adding citations to text relevance raised the mean number of matches from 1.232 to 2.065 on Zhu and from 0.908 to 1.726 on Zhang. On Zhang the proportion of linked references in the first 15 results rose from 9.7\% to 17.5\%.
+
+\sublead{Overlap between collections.} We removed Zhang families similar to any Zhu survey and excluded every reference that appeared in Zhu. This left 24 linked families and 232 eligible references. Relative to text fusion, the combined method gained 0.208 matches per list, with a 95\% interval of $[0.000,0.417]$. Six families gained matches, 17 tied and one lost matches.
 
 \clearpage
 \section{Conclusion}
-Consider the Transformer paper in \fig{attention} from two directions. Only 17 of its 39 references belong to our eight venues. Even a perfect search restricted to those venues could recover at most $17/39 \approx 43.6\%$ of that bibliography. In the other direction, 13,849 core papers cite it, including all fourteen other papers on our reading list. The same network that misses much of the bibliography gives a reader a strong signal of the paper's prominence.
+For the query \sample{Attention Transformer}, text search placed the original Transformer paper at rank 699. A list of 200 candidates would have excluded it. Among 750 candidates, its citation count moved it to rank 11. Across the Zhu and Zhang surveys, adding citations to text relevance increased the average number of subtopics represented by different papers in a list of 15.
 
-\subsection{What citations add to a ranking}
-PageRank recovered 36 of the 46 eligible Test-of-Time winners in its first 500 positions, five more than our composite score. It also favored older papers. When we ranked papers against others from the same year and, where possible, the same topic, the correlation with publication year fell close to zero. We would use PageRank to find widely recognized work and the cohort score to compare papers of similar age.
+The Transformer paper itself cites 39 earlier works. Only 17 appear in our eight venues. For draft recommendations we extended the search to 259,328 papers from other sources. Retrieval still found only 37.39\% of the eligible references in a test bibliography on average. Among the retrieved papers, citations from similar papers predicted the authors' choices better than the trained model alone. Combining the two scores gave the highest ranking accuracy.
 
-When recommending citations for a draft, we found that support from the bibliographies of similar papers was a stronger predictor than LambdaMART alone. Combining their scores raised NDCG@10 from 0.3844 to 0.4039, and diversification added 0.0002. The larger limitation appeared before ranking. On average, only 37.39\% of a test draft's eligible references reached the candidate list.
+\subsection{Publication age and citation counts}
+PageRank placed 36 of the 46 Test-of-Time winners in the top 500, five more than the global score. PageRank also favored older papers. To examine how the time available to collect citations affects a comparison, we grouped core papers by publication year and followed each group through 2025.
 
-The topic search shows how retrieval depth affects the value of citations. The Transformer paper ranked 699th by text relevance, so a pool of 200 would have excluded it. With 750 candidates, citation counts moved it to rank 11. Across both survey panels, adding citations to text relevance increased the number of distinct directions represented in the first 15 papers. The gain was smaller when we removed overlap between the panels.
+\plate{cohorts}{Mean cumulative citations per paper in 11 publication years. \textbf{a)} Each curve begins in the year of publication and counts citations from subsequent years. Circles mark the 2015 papers and squares mark the 2019 papers. \textbf{b)} The same curves aligned by age and restricted to the next five years. \textbf{c)} The two columns rank publication years by their final values in a and b, highest first.}{fig:cohorts}
 
-\subsection{Limits of the evidence}
-Award committees, conference organizers and survey authors select papers for different reasons. Our measures describe agreement with those choices. A useful recommendation may have no label at all. Only 976 of 4,544 placed Zhu test references and 1,104 of 3,815 Zhang references could be scored. We also examined the topic panels during development, and the Zhu splits share 257 eligible papers. We therefore interpret the reported intervals as exploratory.
+By the end of 2025, papers published in 2015 had received an average of 46.71 citations from later core papers. The 2019 papers averaged 35.17. With five years of follow-up for each group, the order reversed. The 2015 papers averaged 24.59 and the 2019 papers averaged 30.99 (\fig{cohorts}b).
 
-The historical ranking is retrospective. We restricted papers and links at each cutoff, but fitted the text representation and edge models across publication years. A forecasting experiment would need to refit both at each cutoff. Our strong-edge labels rely on heuristics, and topic assignments vary across clustering seeds, with a mean adjusted Rand index of 0.434.
+\subsection{Coverage of recent and rarely cited work}
+The topic lists recovered 71 of 384 references in the Zhang surveys with at least 100 citations, 90 of 705 with 1 to 99 citations and none of the 15 uncited references. These counts give each reference equal weight within a survey. The averages in \tab{topic} give each survey family equal weight.
 
-\subsection{Future work}
-One question remains open for both search tasks. How can we find useful papers that have few citations? On the Zhang panel, our reading lists recovered 71 of 384 references with at least 100 citations and none of the 15 uncited references.
-
-We would test reserving a few positions for recent papers selected by text similarity alone. We would hold the list length fixed, set the number of reserved positions on validation data and evaluate on a new publication year. For drafts we would measure recall against the full bibliography. For reading lists we would measure coverage of survey directions and ask readers which papers helped them understand the topic.
+The Zhu development and test surveys share 257 eligible papers. We examined both collections during development. On new surveys, we could reserve two places in each list for recent papers selected by text alone and measure how often the lists include rarely cited papers and how many subtopics they cover.
 
 \clearpage
 \begingroup
@@ -115,5 +125,3 @@ We would test reserving a few positions for recent papers selected by text simil
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 \endgroup
-\subsection*{Code and data}
-\noindent Our \href{https://github.com/VietDangH/IntroDS/tree/submission}{project repository} contains the ranking methods, evaluation scripts and instructions for using the \href{https://drive.google.com/drive/folders/1hDcG4jAChkscWkhMF1wYydfyqDfPlSCt}{paper collection} and the \href{https://drive.google.com/drive/folders/16f-FRGc8Qe_lhtGhLJnLC6O16pmBZ2Ty}{draft citation dataset}. The \href{https://github.com/VietDangH/IntroDS/tree/submission/report}{report source} includes the code and vector drawings for all twelve figures.
