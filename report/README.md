@@ -6,7 +6,9 @@ The report uses a single 166 mm column on A4 paper. The type settings and drawin
 
 ## Build
 
-Use XeLaTeX and BibTeX with Latin Modern, natbib, microtype, titlesec, booktabs, caption and the other standard packages loaded in [report-style.tex](report-style.tex). Source Sans 3 is included with its [font license](fonts/OFL.txt). The prebuilt vector figures allow compilation without Python plotting packages or the original data.
+On Overleaf, upload the complete source ZIP as a new project. Set the main document to **main.tex** and the compiler to **XeLaTeX** for the released layout. The source also compiles with **pdfLaTeX**, which can change line and page breaks.
+
+For a local build, make XeLaTeX and BibTeX available on your PATH. The prebuilt vector figures allow compilation without Python plotting packages or the original data. Run the following from the repository root.
 
 ```sh
 python report/build.py

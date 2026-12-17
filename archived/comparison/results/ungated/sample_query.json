@@ -1,0 +1,228 @@
+{
+ "topic": "positional embeddings",
+ "budget": 15,
+ "old_variant": "E6",
+ "screened": 130855,
+ "floor": -1,
+ "sets": {
+  "OldFinal": [
+   "7509c66a666e2e3f14bc8676b969b945ee6e136f",
+   "cc9b137697046c29363b971e06b41cd5412b1831",
+   "16c0b7462d042553d370b8c44b6cb274db4112c2",
+   "9ca329408813d209b1dcb36936f7f9cba82506bd",
+   "8256f48f759cf85044db251cc512f965834945b3",
+   "9653d5c2c7844347343d073bbedd96e05d52f69b",
+   "d6c5aab433d9871cabc01ffb1e5e1ea89141155b",
+   "819bbdc2dac9e13d9ca3e2508a6e063186ce5e40",
+   "6f6e2e0311589a9af045f6acd00b7dee6d19fce4",
+   "732579c394cb4315ddfb76f69ee0f53aa67c8dd8",
+   "386160cdedd43da642128bfe8d829c1acd188f1c",
+   "454304628bf10f02aba1c2cfc95891e94d09208e",
+   "1590bd1bca945fc6ff50b8cdf2da14ea2061c79a",
+   "2c7cf79e7a5b7e2d12fa7553f27ffe2a9284f094",
+   "94576783bc73bf55a0091203a3d45a0a4665a1ae"
+  ],
+  "Current": [
+   "1ac3f806316e1e5b27c68c1da7616ced2a7e3c25",
+   "db3e0eac799d7193e88ab11618e82675d75792e6",
+   "6f6e2e0311589a9af045f6acd00b7dee6d19fce4",
+   "77f6f70da3aaa9da0e6da8288a206539e30a07be",
+   "08e8fafd5aa80eb118a5dab36fa27fe38a62c582",
+   "c7f7c28db4d79fb4a3eeabb9394091a5236be12c",
+   "c16592632c96098228b6b38050d9d4bf08fdc411",
+   "5faee4af70f65e609eafe1f23f26593423f03750",
+   "13ea42a4879f39eb13cb0aae7c2d53e2c574826c",
+   "853384b4d50f6fb5e432631bd0e461f7bc1b8431",
+   "7e43e41fcdfafbbfacdccbe1b4eaf09c70cd1373",
+   "d47277e0ae524d456b17c1d8246d558e3bf2a06d",
+   "f8089cc2b6c587cd0f90811058fba28a0e969902",
+   "f48431967a38dd6c12729f2be38a68aeffa8f330",
+   "69d1187938e10872fedb7d7d739728c5869d2e79"
+  ],
+  "Combined": [
+   "7509c66a666e2e3f14bc8676b969b945ee6e136f",
+   "cc9b137697046c29363b971e06b41cd5412b1831",
+   "16c0b7462d042553d370b8c44b6cb274db4112c2",
+   "8256f48f759cf85044db251cc512f965834945b3",
+   "2be0fd9f41740a2da312cb5ad32abfaf14966255",
+   "2c7cf79e7a5b7e2d12fa7553f27ffe2a9284f094",
+   "4f704246afef5ef2cd28edbd5058080fb19a8435",
+   "d6c5aab433d9871cabc01ffb1e5e1ea89141155b",
+   "9ca329408813d209b1dcb36936f7f9cba82506bd",
+   "732579c394cb4315ddfb76f69ee0f53aa67c8dd8",
+   "94576783bc73bf55a0091203a3d45a0a4665a1ae",
+   "454304628bf10f02aba1c2cfc95891e94d09208e",
+   "819bbdc2dac9e13d9ca3e2508a6e063186ce5e40",
+   "386160cdedd43da642128bfe8d829c1acd188f1c",
+   "44c2049a1a1a01dc367cf5bdca3daae5a5c7374d"
+  ]
+ },
+ "papers": {
+  "f8089cc2b6c587cd0f90811058fba28a0e969902": {
+   "title": "Learning the RoPEs: Better 2D and 3D Position Encodings with STRING",
+   "year": 2025,
+   "conference": "ICML"
+  },
+  "db3e0eac799d7193e88ab11618e82675d75792e6": {
+   "title": "LEAP: Local ECT-Based Learnable Positional Encodings for Graphs",
+   "year": 2026,
+   "conference": "ICLR"
+  },
+  "cc9b137697046c29363b971e06b41cd5412b1831": {
+   "title": "On the Equivalence between Positional Node Embeddings and Structural Graph Representations",
+   "year": 2020,
+   "conference": "ICLR"
+  },
+  "9ca329408813d209b1dcb36936f7f9cba82506bd": {
+   "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+   "year": 2022,
+   "conference": "ICLR"
+  },
+  "386160cdedd43da642128bfe8d829c1acd188f1c": {
+   "title": "Round and Round We Go! What makes Rotary Positional Encodings useful?",
+   "year": 2025,
+   "conference": "ICLR"
+  },
+  "1590bd1bca945fc6ff50b8cdf2da14ea2061c79a": {
+   "title": "Poincaré Embeddings for Learning Hierarchical Representations",
+   "year": 2017,
+   "conference": "NeurIPS"
+  },
+  "77f6f70da3aaa9da0e6da8288a206539e30a07be": {
+   "title": "DAPE: Data-Adaptive Positional Encoding for Length Extrapolation",
+   "year": 2024,
+   "conference": "NeurIPS"
+  },
+  "454304628bf10f02aba1c2cfc95891e94d09208e": {
+   "title": "Graph Neural Networks with Learnable Structural and Positional Representations",
+   "year": 2022,
+   "conference": "ICLR"
+  },
+  "08e8fafd5aa80eb118a5dab36fa27fe38a62c582": {
+   "title": "Comparing Graph Transformers via Positional Encodings",
+   "year": 2024,
+   "conference": "ICML"
+  },
+  "853384b4d50f6fb5e432631bd0e461f7bc1b8431": {
+   "title": "URoPE: Universal Relative Position Embedding across Geometric Spaces",
+   "year": 2026,
+   "conference": "ECCV"
+  },
+  "7509c66a666e2e3f14bc8676b969b945ee6e136f": {
+   "title": "CAPE: Encoding Relative Positions with Continuous Augmented Positional Embeddings",
+   "year": 2021,
+   "conference": "NeurIPS"
+  },
+  "4f704246afef5ef2cd28edbd5058080fb19a8435": {
+   "title": "Rethinking Addressing in Language Models via Contexualized Equivariant Positional Encoding",
+   "year": 2025,
+   "conference": "ICML"
+  },
+  "732579c394cb4315ddfb76f69ee0f53aa67c8dd8": {
+   "title": "Geographic Location Encoding with Spherical Harmonics and Sinusoidal Representation Networks",
+   "year": 2024,
+   "conference": "ICLR"
+  },
+  "c16592632c96098228b6b38050d9d4bf08fdc411": {
+   "title": "Self-Supervised Learning of Intertwined Content and Positional Features for Object Detection",
+   "year": 2025,
+   "conference": "ICML"
+  },
+  "2c7cf79e7a5b7e2d12fa7553f27ffe2a9284f094": {
+   "title": "Spiral RoPE: Rotate Your Rotary Positional Embeddings in the 2D Plane",
+   "year": 2026,
+   "conference": "ICML"
+  },
+  "16c0b7462d042553d370b8c44b6cb274db4112c2": {
+   "title": "ComRoPE: Scalable and Robust Rotary Position Embedding Parameterized by Trainable Commuting Angle Matrices",
+   "year": 2025,
+   "conference": "CVPR"
+  },
+  "13ea42a4879f39eb13cb0aae7c2d53e2c574826c": {
+   "title": "Selective Rotary Position Embedding",
+   "year": 2026,
+   "conference": "ICLR"
+  },
+  "7e43e41fcdfafbbfacdccbe1b4eaf09c70cd1373": {
+   "title": "CR2PQ: Continuous Relative Rotary Positional Query for Dense Visual Representation Learning",
+   "year": 2025,
+   "conference": "ICLR"
+  },
+  "8256f48f759cf85044db251cc512f965834945b3": {
+   "title": "Rethinking Positional Encoding in Language Pre-training",
+   "year": 2021,
+   "conference": "ICLR"
+  },
+  "f48431967a38dd6c12729f2be38a68aeffa8f330": {
+   "title": "Rotary Position Encodings for Graphs",
+   "year": 2026,
+   "conference": "ICML"
+  },
+  "1ac3f806316e1e5b27c68c1da7616ced2a7e3c25": {
+   "title": "On the Stability of Expressive Positional Encodings for Graphs",
+   "year": 2024,
+   "conference": "ICLR"
+  },
+  "d47277e0ae524d456b17c1d8246d558e3bf2a06d": {
+   "title": "Continuous-Multiple Image Outpainting in One-Step via Positional Query and A Diffusion-based Approach",
+   "year": 2024,
+   "conference": "ICLR"
+  },
+  "44c2049a1a1a01dc367cf5bdca3daae5a5c7374d": {
+   "title": "Deconstructing Positional Information: From Attention Logits to Training Biases",
+   "year": 2026,
+   "conference": "ICLR"
+  },
+  "c7f7c28db4d79fb4a3eeabb9394091a5236be12c": {
+   "title": "Understanding Truncated Positional Encodings for Graph Neural Networks",
+   "year": 2026,
+   "conference": "ICML"
+  },
+  "6f6e2e0311589a9af045f6acd00b7dee6d19fce4": {
+   "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+   "year": 2023,
+   "conference": "NeurIPS"
+  },
+  "819bbdc2dac9e13d9ca3e2508a6e063186ce5e40": {
+   "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+   "year": 2024,
+   "conference": "ICLR"
+  },
+  "2be0fd9f41740a2da312cb5ad32abfaf14966255": {
+   "title": "A Circular Argument : Does RoPE need to be Equivariant for Vision?",
+   "year": 2025,
+   "conference": "NeurIPS"
+  },
+  "69d1187938e10872fedb7d7d739728c5869d2e79": {
+   "title": "ASCENT: Annotation-free Self-supervised Contrastive Embeddings for 3D Neuron Tracking in Fluorescence Microscopy",
+   "year": 2025,
+   "conference": "ICCV"
+  },
+  "d6c5aab433d9871cabc01ffb1e5e1ea89141155b": {
+   "title": "KERPLE: Kernelized Relative Positional Embedding for Length Extrapolation",
+   "year": 2022,
+   "conference": "NeurIPS"
+  },
+  "5faee4af70f65e609eafe1f23f26593423f03750": {
+   "title": "Region-Aware Pretraining for Open-Vocabulary Object Detection with Vision Transformers",
+   "year": 2023,
+   "conference": "CVPR"
+  },
+  "9653d5c2c7844347343d073bbedd96e05d52f69b": {
+   "title": "Pointer Networks",
+   "year": 2015,
+   "conference": "NeurIPS"
+  },
+  "94576783bc73bf55a0091203a3d45a0a4665a1ae": {
+   "title": "Learnable Fourier Features for Multi-Dimensional Spatial Positional Encoding",
+   "year": 2021,
+   "conference": "NeurIPS"
+  }
+ },
+ "notes": [
+  "The lists encode sets. Sequence is not a reading order.",
+  "All eligible papers passed the topic screen. Check topic specificity and the semantic floor.",
+  "The display limit hides some inspected papers."
+ ],
+ "device": "cuda"
+}

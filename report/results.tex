@@ -1,7 +1,6 @@
-\section{Results}
-\taskheader{Results for influence ranking}
-\subsection{Ranking papers by influence}
-We used Test-of-Time awards to judge how well a ranking identifies lasting contributions. We matched 47 winners to papers in the collection by title, venue and year. One did not meet the conditions in \tab{eligible}. This left 46 winners among the 43,408 papers we ranked.
+\chapter{Results}
+\section{Ranking papers by influence}
+For Task~1, we used Test-of-Time awards to assess how well each ranking identifies lasting contributions. We matched 47 winners to papers in the collection by title, venue and year. One did not meet the conditions in \tab{eligible}. This left 46 winners among the 43,408 papers we ranked.
 
 \sublead{Citation count and PageRank.} We sorted the 43,408 papers once by citation count and once by PageRank. We then marked the same 46 winners on both lists and counted how many a reader would find by stopping at the same position on each list.
 
@@ -17,7 +16,6 @@ To draw the intervals in \fig{graphresults}b, we sampled 46 winners with replace
 
 One reason PageRank may do well here is that it tends to favor older papers ($\rho=-0.606$ with publication year). Test-of-Time awards also recognize older work. To separate this effect from differences among papers of the same age, we next compare papers published in the same year.
 
-\clearpage
 \stepheading{Holding publication year fixed}
 A paper that places high among all papers may have had many more years to attract citations than its competitors. We made two comparisons in which the papers being compared appeared in the same year. The first uses award winners. The second uses the type of presentation each conference selected.
 
@@ -44,10 +42,8 @@ Five-year score & 79.62 & 0.5827 [0.5579, 0.6081]\\
 
 The median winner reached the 80th percentile by citation count and the 84th by PageRank. In the second comparison, citation count earned 58.9\% of the possible points and PageRank earned 60.9\%. The cohort score earned 60.8\%, almost the same as PageRank, with much less tendency to favor older papers ($\rho=-0.002$ in \fig{graphresults}c).
 
-\clearpage
-\taskheader{Results for draft recommendations}
-\subsection{Recommending references for a draft}
-The draft search makes two decisions. It chooses up to 200 candidates and then orders them to show the first ten to the author. If the author cannot find a reference in the first ten, we need to know whether the search missed it or the ranking placed it too low. We use the same example to measure both steps.
+\section{Recommending references for a draft}
+For Task~2, we evaluate retrieval and ranking separately against each draft's hidden bibliography. Retrieval finds up to 200 candidates. Ranking selects up to ten suggestions. If the author cannot find a reference in the first ten, we need to know whether the search missed it or the ranking placed it too low. We use the same example to measure both steps.
 
 \plate{gain}{A draft with five references that the search could have found. \textbf{a)} The search finds A and C but misses X, Y and Z. \textbf{b)} Moving C from third to second gives the best possible order for these candidates. \textbf{c)} The lower a reference appears on the list, the less it adds to the score. \textbf{d)} The total rises at each position occupied by a reference.}{fig:gain}
 
@@ -57,6 +53,7 @@ The draft search makes two decisions. It chooses up to 200 candidates and then o
 \begin{equation}
  \mathrm{DCG}@k=\sum_{r=1}^k \frac{z_r}{\log_2(r+1)} .
 \end{equation}
+
 A earns $1/\log_2 2=1$ in either order. C earns $1/\log_2 4=0.5$ in third place and $1/\log_2 3\approx0.631$ in second. The observed order earns 1.500 points and the best possible order earns 1.631.
 
 Dividing by the best possible gain puts drafts with different numbers of references on the same scale. We call the ratio \emph{normalized discounted cumulative gain} (NDCG). For the first ten positions,
@@ -64,9 +61,9 @@ Dividing by the best possible gain puts drafts with different numbers of referen
  \ndcg@10=\frac{\mathrm{DCG}@10}{\mathrm{Ideal\ DCG}@10}
           =\frac{1.500}{1.631}\approx0.920 .
 \end{equation}
+
 The search found only two of five references. The ordering still earns 0.920 because both of the references it had available appear near the top. Moving C up one place would give a perfect ordering score of one while leaving retrieval recall at 40\%.
 
-\clearpage
 \stepheading{Recommendations for drafts published from 2024 to 2026}
 \sublead{How many references the search found.} We calculated retrieval recall for each draft, then averaged over drafts. The averages were 39.20\% for training, 39.53\% for validation and 37.39\% for testing. All 48,329 test drafts contribute to the 37.39\%, including 325 for which the search found no references.
 
@@ -92,25 +89,33 @@ Combined with diversity & 0.4041 & 0.6463 & 20.86\%\\
 
 For the combined method, 20.86\% of the references found made the first ten and 54.26\% made the first fifty. The 37.39\% above measures the search across the whole eligible bibliography. In \fig{gain}, the search found two of five references (40\%). Both appeared in the top ten, so the last column would record two of two (100\%).
 
-\clearpage
-\taskheader{Results for topic reading lists}
-\subsection{Choosing a reading list for a topic}
-Suppose a survey on attention covers image recognition, efficient computation and interpretation. A list of 15 papers could include 15 references from the first section and leave the other two subjects untouched. We therefore measure how many survey references appear on a list and how many different parts of the survey those papers represent.
+\section{Choosing a reading list for a topic}\label{sec:topic-results}
+\stepheading{Benchmarks and evaluation procedure}
+For Task~3, we ask whether a short reading list covers several research directions within a topic. We draw all recommendations from our collection of 130,855 papers. Two published benchmarks provide the topics and the evidence we use to judge each list.
 
-We search for the survey topic. We identify each subtopic by its place in the outline, such as \emph{Applications / Image recognition}. We match Zhu's references to core papers by identifier. For Zhang's references, we require a unique match by title after cleaning. For query $q$, the references we can match form the set $G_q$. We can assess a subtopic only if at least one of its references belongs to this set.
+\emph{TaxoBench-CS}~\cite{zhu} covers 156 computer science surveys and reviews. \emph{TaxoBench}~\cite{zhang} covers 72 surveys on large language models. Both were designed to evaluate how systems organize papers into hierarchies of subtopics, called \emph{taxonomies}. We adapt them to evaluate reading lists. Each survey's taxonomy tells us which papers its authors cited under each subtopic.
+
+\sublead{From survey to reading list.} We form one query $q$ from each survey topic or title. For example, a title such as \emph{A Survey of Efficient Transformers} would give the query \sample{Efficient Transformers}. The recommender receives only the topic phrase, retrieves 750 candidates and returns 15 papers. We then check which survey references appear on the list and which sections cite those papers.
+
+\sublead{Matching references to our collection.} We match TaxoBench-CS references by exact paper identifier. For TaxoBench, we require a unique match after title normalization. The matched references form $G_q$. We score only surveys and sections with at least one matched reference. For example, 65 of the 67 TaxoBench-CS test surveys met this condition (\tab{link}).
+
+\sublead{Evaluation sets.} We grouped similar surveys into families and kept each family together when we split TaxoBench-CS. We used the development set to select ranking settings and the test set to compare methods. We also compared methods on the full TaxoBench dataset. Task~3 requires no model training, so the publication-year split for Task~2 does not apply.
 
 \tableblock{tab:link}{
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-\textbf{Surveys} & \textbf{Total} & \textbf{Scored} & \textbf{Families} & \textbf{In sections} & \textbf{In collection}\\
+\textbf{Evaluation set} & \textbf{Total} & \textbf{Scored} & \textbf{Families} & \textbf{Cited} & \textbf{Matched}\\
 \midrule
-Zhu development & 89 & 88 & 47 & 6,378 & 1,721\\
-Zhu test & 67 & 65 & 59 & 4,544 & 976\\
-Zhang full & 72 & 71 & 55 & 3,815 & 1,104\\
+TaxoBench-CS (development) & 89 & 88 & 47 & 6,378 & 1,721\\
+TaxoBench-CS (test) & 67 & 65 & 59 & 4,544 & 976\\
+TaxoBench (full) & 72 & 71 & 55 & 3,815 & 1,104\\
 \bottomrule
-\end{tabular*}}{We score surveys with at least one reference in our collection and group similar surveys into families. The last two columns count references assigned to sections and how many of these we can match to a core paper. Each paper counts once per survey.}
+\end{tabular*}}{Task~3 evaluation sets. We report the total number of surveys, how many we could score and how many families they represent. The last two columns count papers cited in sections and those matched to our collection. Each paper counts once per survey.}
 
-\sublead{Counting papers and sections.} A \emph{hit} is a paper in the first 15 that belongs to $G_q$. Recall divides the hits by the number of eligible survey references. Breadth is the fraction of eligible sections that cite at least one hit. One paper can count toward several sections.
+\stepheading{Scoring a reading list}
+Each section represents one research direction, identified by its full path in the outline, such as \emph{Applications / Image recognition}. Let $P_q(i)$ be the set of sections that cite paper $i$ directly.
+
+\sublead{Counting papers and sections.} A \emph{hit} is a paper in the first 15 that belongs to $G_q$. Recall divides the hits by the number of eligible survey references. Breadth is the fraction of eligible sections covered by the hits. We take the union of the sets $P_q(i)$ over all hits, so one paper can cover several sections and each section counts once.
 
 \plate{matching}{Each line connects a paper to a section that cites it. Solid lines and shaded cells mark our assignments. \textbf{a,d)} Papers 1 and 2 represent sections A and B. \textbf{b,e)} Assigning paper 1 to B and paper 2 to C frees A for paper 3. \textbf{c,f)} Paper 4 also covers C. None of the four papers covers D.}{fig:matching}
 
@@ -118,13 +123,13 @@ Zhang full & 72 & 71 & 55 & 3,815 & 1,104\\
 
 In \fig{matching}a two hits cover three of four sections, giving 75\% breadth but only two matches. Paper 3 raises the number of matches to three while breadth stays at 75\%. Paper 4 adds a hit. It cannot add a match because it only covers C, which already has a paper.
 
-\clearpage
-\stepheading{Choosing the size of the candidate set}
-We kept the final list at 15 papers throughout. To choose how many candidates to consider before making that list, we compared four sizes on the Zhu development surveys. Some surveys cover nearly the same topic. To keep them from dominating the comparison, we gave each group of related surveys, or \emph{family}, the same weight.
-
-We link two surveys if their Jaccard similarity reaches 0.50 for words in the topics or 0.35 for references in the core collection. We also linked one pair of Zhu surveys manually. Surveys connected directly or through another survey belong to the same family.
+\sublead{Averaging across topics.} To keep similar surveys from dominating the results, we average each metric within families and then give every family equal weight. Within each benchmark, we link surveys if their Jaccard similarity reaches 0.50 for topic words or 0.35 for matched references. We also linked one pair in TaxoBench-CS manually. Surveys connected directly or indirectly form a family.
 
 Suppose three surveys in one family have 1, 2 and 3 matches, while the only survey in a second family has 4. The two family means are 2 and 4. We report $(2+4)/2=3$. Averaging the four surveys directly would give $10/4=2.5$ and give the first family three times as much influence.
+
+\FloatBarrier
+\stepheading{Choosing the size of the candidate set}
+On the TaxoBench-CS development set, we varied the number of candidates while keeping the final list at 15 papers.
 
 \plate{selection}{Choosing from 75, 200, 750 or 1,500 papers. \textbf{a)} As we keep more candidates, we find a larger fraction of the survey's references. \textbf{b)} For each size, we try equal weights on text and citations, then double the weight on citations. Both horizontal axes use a logarithmic scale. The dashed lines mark our choice of 750 candidates.}{fig:selection}
 
@@ -134,66 +139,70 @@ Suppose three surveys in one family have 1, 2 and 3 matches, while the only surv
 \[
  U=\overline{\mathrm{Matches}@15}+0.25\,\overline{\mathrm{Hits}@15}.
 \]
+
 We compare $R_i+I_i$ with $R_i+2I_i$ for the same candidates. At 750 papers, equal weights give $U=1.718$. Doubling the citation weight lowers it to 1.488. A widely cited paper can displace a closer text match when citations carry more weight.
 
-We also varied how we scaled the scores and tested limits on how many papers could enter the top 15 from below rank 75. We kept settings within 0.10 of the best score, 1.766. We favored settings that put the original Transformer paper in the top 15 for our opening query. Its initial rank of 699 ruled out a search limited to 200 candidates.
+We varied the scaling rule and the number of papers allowed into the list from below rank 75. The highest development score ($U=1.7662$) came from 1,500 candidates, double citation weight and at most three papers from below rank 75. We kept settings within 0.10 of this score and gave preference to those that placed \emph{Attention Is All You Need} in the top 15 for the development query \sample{Attention Transformer}. At 200 candidates, equal weights gave $U=1.728$ but excluded that paper at rank 699.
 
-Among settings within 0.05 of the best remaining score, we chose the one with the highest average cosine between the query and the 15 papers. This favored a closer text match when coverage was similar. We selected 750 candidates, equal weights and no limit on the number of papers promoted from below rank 75.
+Among settings within 0.05 of the best remaining $U$, we chose the highest family average of the mean query--paper cosine across each list. The 750-candidate rule with equal weights and no quota achieved $U=1.7177$ and a mean cosine of 0.4998, compared with 0.4837 for the highest-$U$ setting. This choice traded a small decrease in the development score for closer text matches.
 
-\clearpage
-\stepheading{Comparing lists with and without citation counts}
-For a given topic, we made two lists from the same 750 candidates. \emph{Text fusion} takes the 15 best text matches. \emph{Combined} adds the citation score to each paper's text score before choosing 15. For context, we also show the keyword search (BM25), the vector search (MiniLM) and a ranking of the 750 candidates by citation count alone.
+\FloatBarrier
+\stepheading{Results}
+\tab{topic} reports results for five methods on both benchmarks. Hybrid retrieval combines the BM25 and MiniLM rankings by reciprocal rank fusion (RRF). The citation-only baseline and our method use the same 750 candidates as hybrid retrieval.
 
 \tableblock{tab:topic}{
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-\textbf{Surveys} & \textbf{Method} & \textbf{Matches} & \textbf{Hits} & \textbf{Recall} & \textbf{Breadth} & \textbf{Pool recall}\\
+\textbf{Method} & \textbf{Matches} & \textbf{Hits} & \textbf{Recall} & \textbf{Breadth} & \textbf{Pool recall}\\
 \midrule
-Zhu test & BM25 & 0.845 & 0.895 & 10.9\% & 16.1\% & 46.0\%\\
- & MiniLM & 1.161 & 1.246 & 12.4\% & 20.1\% & 54.1\%\\
- & Text fusion & 1.232 & 1.350 & 13.8\% & 21.5\% & 55.4\%\\
- & Citations & 1.297 & 1.500 & 8.1\% & 13.7\% & 55.4\%\\
- & Combined & 2.065 & 2.438 & 21.8\% & 30.6\% & 55.4\%\\
+\multicolumn{6}{@{}l}{\textit{TaxoBench-CS (test)}}\\
+Keyword retrieval (BM25) & 0.845 & 0.895 & 10.9\% & 16.1\% & 46.0\%\\
+Dense retrieval (MiniLM encoder) & 1.161 & 1.246 & 12.4\% & 20.1\% & 54.1\%\\
+Hybrid retrieval (BM25 + MiniLM, RRF) & 1.232 & 1.350 & 13.8\% & 21.5\% & \textbf{55.4\%}\\
+Citation-only ranking & 1.297 & 1.500 & 8.1\% & 13.7\% & \textbf{55.4\%}\\
+\textbf{Our method} & \textbf{2.065} & \textbf{2.438} & \textbf{21.8\%} & \textbf{30.6\%} & \textbf{55.4\%}\\
 \midrule
-Zhang full & BM25 & 0.605 & 0.777 & 7.1\% & 11.4\% & 39.7\%\\
- & MiniLM & 0.880 & 0.998 & 8.4\% & 15.4\% & 46.1\%\\
- & Text fusion & 0.908 & 1.114 & 9.7\% & 15.5\% & 48.8\%\\
- & Citations & 1.036 & 1.186 & 8.9\% & 15.6\% & 48.8\%\\
- & Combined & 1.726 & 2.135 & 17.5\% & 26.3\% & 48.8\%\\
+\multicolumn{6}{@{}l}{\textit{TaxoBench (full)}}\\
+Keyword retrieval (BM25) & 0.605 & 0.777 & 7.1\% & 11.4\% & 39.7\%\\
+Dense retrieval (MiniLM encoder) & 0.880 & 0.998 & 8.4\% & 15.4\% & 46.1\%\\
+Hybrid retrieval (BM25 + MiniLM, RRF) & 0.908 & 1.114 & 9.7\% & 15.5\% & \textbf{48.8\%}\\
+Citation-only ranking & 1.036 & 1.186 & 8.9\% & 15.6\% & \textbf{48.8\%}\\
+\textbf{Our method} & \textbf{1.726} & \textbf{2.135} & \textbf{17.5\%} & \textbf{26.3\%} & \textbf{48.8\%}\\
 \bottomrule
-\end{tabular*}}{We averaged the results within each family, then across families. Pool recall uses all 750 candidates. Matches, hits, recall and breadth use the first 15 papers. The last three rows for each survey collection differ only in how they order the candidates.}
+\end{tabular*}}{We averaged the results within each family, then across families. Pool recall uses all 750 candidates. Matches, hits, recall and breadth use the first 15 papers. Bold values indicate the best results for each metric within each benchmark, including ties.}
 
-On the Zhu test surveys, the text ranking covered 21.5\% of eligible sections. Adding citations raised coverage to 30.6\%. On the Zhang surveys the same change raised coverage from 15.5\% to 26.3\%. The number of sections with a separate paper also rose, from 1.232 to 2.065 per list on Zhu and from 0.908 to 1.726 on Zhang.
+Our method achieved the highest averages for matches, hits, recall and breadth on both benchmarks. It covered 30.6\% of eligible sections on the TaxoBench-CS test set and 26.3\% on the full TaxoBench dataset. Among the baselines, hybrid retrieval achieved the highest recall on both benchmarks, while citation-only ranking produced the most matches.
 
-\plate{topic_results}{\textbf{a)} Average number of sections with a separate paper on each list. \textbf{b)} Each point shows how many more matches the combined method found per list than the indicated alternative. Zero means no difference. The bars span the middle 95\% of 10,000 bootstrap samples of survey families. Each sample uses the same families for all rankings.}{fig:topicresults}
+\plate{topic_results}{\textbf{a)} Average number of sections with a separate paper on each list. \textbf{b)} Each point shows how many more matches our method found per list than the indicated alternative. Zero means no difference. The bars span the middle 95\% of 10,000 bootstrap samples of survey families. Each sample uses the same families for all rankings.}{fig:topicresults}
 
-\sublead{The effect of shared topics.} On all Zhang surveys, adding citations to text gained $1.726-0.908=0.818$ matches per list. For \emph{Zhang reduced}, we removed families similar to a Zhu survey and references also found in Zhu. This left 24 families and 232 eligible references. The gain fell to 0.208, with a 95\% interval from 0.000 to 0.417. Six families gained matches, 17 tied and one lost matches.
+\FloatBarrier
+\sublead{The effect of shared topics.} Across the 71 scorable surveys in TaxoBench, the family-averaged gain over hybrid retrieval was $1.726-0.908=0.818$ matches per list. For the \emph{reduced} TaxoBench set, we excluded families linked to any TaxoBench-CS survey by either similarity threshold. We then removed references shared with TaxoBench-CS and scored the same lists again. Of 26 remaining surveys, 24 had eligible references, giving 24 families and 232 survey--paper pairs. Six families gained matches, 17 tied and one lost matches. The mean gain fell to 0.208 and the 95\% interval $[0.000,0.417]$ includes zero.
 
-\clearpage
-\taskheader{\ShortTitle}
-\section{Conclusion}
-A citation can tell us where to look for a paper or help us decide which of several papers to read first. The difference matters in the Transformer example. A text search found \emph{Attention Is All You Need}, but at rank 699. Using citations to change the order brought it to rank 11. That was enough to put it on a list of 15 papers.
+\chapter{Conclusion}
+The same citation serves a different purpose in each task. It contributes to a paper's standing in the field in Task~1. In Task~2, it can lead an author from a similar paper to a possible source. In Task~3, it can help a reader discover an influential paper that ranked low on text similarity.
 
-Now consider the 39 papers that the authors of \emph{Attention Is All You Need} cited. Our original collection contained only 17 of them. Changing the order could never recover the other 22. We had to expand the collection before the search could suggest any of those papers.
+\emph{Attention Is All You Need} illustrates the difference between the two recommendation tasks. To suggest sources for its authors, a draft search would need to look beyond the eight venues, which contain only 17 of its 39 references. For a student exploring \sample{Attention Transformer}, the paper itself is a candidate. Counting citations moved it from 699th to 11th, bringing it into the reading list.
 
-\subsection{Identifying influential work}
+\section{Ranking papers by influence}
 For a reader looking for work with lasting influence, following chains of references was more useful than counting direct citations alone. We compared the first 500 papers in each ranking against the same 46 Test-of-Time winners. Citation count found 29 winners. PageRank found 36, seven more for the same number of papers examined. Combining all eight measures found 31, so the additional measures did not improve on PageRank in this test.
 
 The choice of method also depends on whether we care about lasting influence or early attention. The 2015 papers received more citations on average by the end of 2025, but the 2019 papers received more during their first five years. To compare how quickly other researchers took up the work, we would count the same five years after publication for both groups.
 
-\subsection{Suggesting references for a draft}
+\clearpage
+\section{Recommending references for a draft}
 The biggest loss occurred before the model ordered the candidates. The search found 37.39\% of each test draft's eligible references on average. Nearly two thirds of the references were missing from the list the model received.
 
 For the papers we did find, combining the model with votes from similar papers gave the best first ten suggestions. The combined ranking placed 20.86\% of the retrieved references in the first ten, compared with 19.30\% for votes alone. To improve the search itself, we could check which missed papers used different terminology and which were too recent to have been cited by similar papers.
 
-\subsection{Exploring a topic}
-When we kept the reading list at 15 papers, adding citation counts to the text search helped cover more sections of a survey. The gain was smaller after we removed topics and references shared by the Zhu and Zhang collections. The Zhu development and test surveys also shared 257 eligible papers. We examined both collections during development, so a new set of surveys would give us a more independent test.
+\section{Choosing a reading list for a topic}
+At 15 papers per list, adding citation counts improved survey coverage, although the gain shrank after we removed shared topics and references. The TaxoBench-CS development and test sets shared 257 eligible papers. We examined both benchmarks during development, so these comparisons remain exploratory.
 
-The results also tell us which papers readers may miss. In the Zhang surveys, our lists included 71 of 384 references with at least 100 citations (18.5\%). For papers with 1 to 99 citations, they included 90 of 705 (12.8\%). They missed all 15 papers that had no citations. A recent paper can have few citations simply because other researchers have had little time to read it.
+Only 2,697 of 10,922 references assigned to sections in TaxoBench-CS (24.7\%) and 1,104 of 3,815 in TaxoBench (28.9\%) mapped to core papers. We can measure coverage only for this subset. A useful paper may be absent from a survey, and our snapshot can include papers and citations that appeared after the survey.
+
+Citation counts can also favor older work. We counted each paper once per survey and pooled the results across the TaxoBench surveys. Our method recovered 71 of 384 references with at least 100 citations (18.5\%), 90 of 705 with 1 to 99 citations (12.8\%) and none of the 15 uncited references. These fractions weight individual survey--paper pairs equally. A recent paper may have few citations simply because readers have had little time to discover it.
 
 For a student who wants to follow recent advances, we could reserve two of the 15 places for recent papers chosen by text similarity alone. We could then compare the two lists on the same new surveys, counting both the recent papers gained and any subtopics lost.
 
-\clearpage
 \begingroup
 \raggedright
 \bibliographystyle{unsrtnat}

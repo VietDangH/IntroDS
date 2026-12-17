@@ -1,0 +1,10 @@
+method,phase,n,median_ms,p95_ms,sample,source
+BM25,scoring and pool retrieval,72,29.164501499991502,47.24763454998424,all transfer topics,new
+MiniLM,scoring and pool retrieval,72,37.477806499992994,41.41785254999775,all transfer topics,new
+HiReview,scoring and pool retrieval,72,48.67515050003135,59.26945889998194,all transfer topics,new
+RRF,post-retrieval selector,71,0.1501410000059877,0.22752400002445933,linked transfer topics,archived
+Citation-only,post-retrieval selector,71,0.1612290000139182,0.2173549999611168,linked transfer topics,archived
+Final E6,post-retrieval selector,71,0.1498789999914151,0.2270264999708615,linked transfer topics,archived
+Final E6,"retrieval, selector and metadata",72,89.17483999999826,201.32424395000612,all transfer topics,archived
+Final E6,online query incl. encoding and metadata,72,130.98116400004744,312.04115974998666,all transfer topics,archived
+MiniLM encoder,query encoding,72,19.397880500036948,38.630351949990384,all transfer topics,archived

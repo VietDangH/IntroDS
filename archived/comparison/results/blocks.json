@@ -1,0 +1,243 @@
+{
+ "blocks": {
+  "vectors_000000.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 504796160,
+   "seconds": 5.292791823000016,
+   "sha": "62b83adb96b05e7fcdda41ff41c94e2a2828915559a6479cb8d2cba60b2cdea6",
+   "truncated": 0
+  },
+  "vectors_004096.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 575319040,
+   "seconds": 11.156949429000008,
+   "sha": "3556f052cc29c7f2ac6eb06061f52592ed72ff33cbc9c1e27abf3311ce83c848",
+   "truncated": 0
+  },
+  "vectors_008192.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 585749504,
+   "seconds": 12.524185558999989,
+   "sha": "50304d2ddd476cca97abaef3d66a90c694a3089ea2f33640229b06a5b22e9be7",
+   "truncated": 0
+  },
+  "vectors_012288.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 642216960,
+   "seconds": 13.85642255099998,
+   "sha": "3e9800a4a2562fe528966ad05f9f71aca47feb2b10bb1328535a580352d9ef66",
+   "truncated": 0
+  },
+  "vectors_016384.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 695503872,
+   "seconds": 14.840610040000001,
+   "sha": "848dc1035b9cd792bc87510bfd7f97393798fa514cdc1cf0dedd2e9cfe6a7505",
+   "truncated": 0
+  },
+  "vectors_020480.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 695503872,
+   "seconds": 15.592711162,
+   "sha": "e3969094de32728b7ef6c76a7c5527a411d3d8ad356b3c56966c38fa9934fc5e",
+   "truncated": 0
+  },
+  "vectors_024576.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 695503872,
+   "seconds": 16.24087039899996,
+   "sha": "b8ae31049bb103d3ee02be6c692651b3679d70fa7699e4276c3e819f1de592d1",
+   "truncated": 0
+  },
+  "vectors_028672.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 695503872,
+   "seconds": 18.122032629000046,
+   "sha": "371ce64d2e53c4d4e11a48c78a8623a8a82309730fa01640760e73d789718596",
+   "truncated": 0
+  },
+  "vectors_032768.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 695503872,
+   "seconds": 21.033117293999965,
+   "sha": "fa544656110517fdc5b7b7b339fef42077a41a10d642d43d12ac71a826454fe9",
+   "truncated": 0
+  },
+  "vectors_036864.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 734497792,
+   "seconds": 22.395141196999987,
+   "sha": "1e7de128c73062fe621b15badb8f1f9c0bd1adc2cea18798347cd50e334d5615",
+   "truncated": 0
+  },
+  "vectors_040960.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 734497792,
+   "seconds": 24.14356392199994,
+   "sha": "1a18bb58800a90e6ef66b867603cef4fc3b871ce9379e7f4997442702dd21be4",
+   "truncated": 0
+  },
+  "vectors_045056.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 796318720,
+   "seconds": 24.810540608999986,
+   "sha": "4ed255940440423f617575c04209881d3f53ab471af1877b6ade864bb2094cc4",
+   "truncated": 0
+  },
+  "vectors_049152.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 796318720,
+   "seconds": 27.044506705999993,
+   "sha": "4a2d3c918ed9075fa4612b2436c8109d0fe1644ef4a131ed0391257ef61d62af",
+   "truncated": 0
+  },
+  "vectors_053248.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 796318720,
+   "seconds": 24.314166172,
+   "sha": "9d0e84490122d9f9710c63b8431bf66c4486b9c8f7590de666cae7d6e910f496",
+   "truncated": 0
+  },
+  "vectors_057344.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 838768640,
+   "seconds": 25.810221993000027,
+   "sha": "40d1d57c3e1a4ad405d4ebcbfbe584f529461c38748d1166ba2b6b41cf67e0da",
+   "truncated": 0
+  },
+  "vectors_061440.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 859772928,
+   "seconds": 25.049643633000073,
+   "sha": "f59b5c910ae66a9dac93cb99af6c44b2c3139558d216d62a9374aa40b934c40e",
+   "truncated": 0
+  },
+  "vectors_065536.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 859772928,
+   "seconds": 25.106361324999966,
+   "sha": "5a78c952948866b18041cf32fe50ba4092a00d935fb3d62a4a41e6d63bd1749d",
+   "truncated": 0
+  },
+  "vectors_069632.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 859772928,
+   "seconds": 24.798864234000007,
+   "sha": "54ac2bcff77fe42c806c4cc2974ed643e933b3883cee2fdf3c1ca25b9e40ae7d",
+   "truncated": 0
+  },
+  "vectors_073728.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 859772928,
+   "seconds": 25.413432427999965,
+   "sha": "b9103ad457341e467a7ed9f7681c1f11d40730ed8e144d0797eb9f33a150be0a",
+   "truncated": 0
+  },
+  "vectors_077824.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 859772928,
+   "seconds": 25.147233611000047,
+   "sha": "274897df89daf32dc898c3b3d2e479971397ae1cc39b4f6dd5538f8d4ab65e76",
+   "truncated": 0
+  },
+  "vectors_081920.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 869385216,
+   "seconds": 28.58748510099997,
+   "sha": "21059dd6fcd9a20378cd0154da3b29df3e51b6914b8269ce24d1b2a1942b7d01",
+   "truncated": 0
+  },
+  "vectors_086016.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 869385216,
+   "seconds": 26.626583847999996,
+   "sha": "a4b2a72694d104f6c1bca2cf9b9c3345b3b062ba8504e26ee39a4e80366fb756",
+   "truncated": 0
+  },
+  "vectors_090112.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 869385216,
+   "seconds": 26.346811995000053,
+   "sha": "f54b381dfc4008733e0fb6f5697494ef849f2682712b7d09b0cf3fa3ebea2b59",
+   "truncated": 0
+  },
+  "vectors_094208.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 869385216,
+   "seconds": 27.346348982999984,
+   "sha": "f6b855b380674e9640fbf0916a91bf62cf746861369311ce1946843c6aac2815",
+   "truncated": 0
+  },
+  "vectors_098304.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 869385216,
+   "seconds": 27.347943657000087,
+   "sha": "552d34e2c10cca847bffb7d53e738dc5839b410d49a41db15cc7a64ceb19955a",
+   "truncated": 0
+  },
+  "vectors_102400.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 888187392,
+   "seconds": 28.113630429000068,
+   "sha": "214974a857d60c8c0de58ea48032d87544446dd3b4daf7ef176b9b59bf975fd0",
+   "truncated": 1
+  },
+  "vectors_106496.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 888187392,
+   "seconds": 29.917072468000015,
+   "sha": "7eae838a12fbc44ddcfbe20222261c6703d6d644b9a2233927c74bdd3afabc68",
+   "truncated": 0
+  },
+  "vectors_110592.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 888187392,
+   "seconds": 33.09547685199993,
+   "sha": "48c1e1b36a40fc92cdd066b5090739308d79635e2fda0807cd3639d0d07b15a7",
+   "truncated": 2
+  },
+  "vectors_114688.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 888187392,
+   "seconds": 31.490740103000007,
+   "sha": "4cdda14a7fe06226e8cdf675f861823a11f22a253c3e783568ab6e61a880a061",
+   "truncated": 2
+  },
+  "vectors_118784.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 888187392,
+   "seconds": 34.64547130300002,
+   "sha": "65d578daa8a1bac12a86133052be3728a97f472c06238c17619482fdc34643df",
+   "truncated": 9
+  },
+  "vectors_122880.npz": {
+   "n": 4096,
+   "peak_gpu_bytes": 888187392,
+   "seconds": 36.05989244000011,
+   "sha": "86ddcfd9ef979f05b4d97e9a97fb1c64a08f7c5f6a6679e6a732a41b50734a2a",
+   "truncated": 14
+  },
+  "vectors_126976.npz": {
+   "n": 3879,
+   "peak_gpu_bytes": 888187392,
+   "seconds": 39.055320072000086,
+   "sha": "d6222f206f491f84b571b4ae5a7cee93995d951789e68f67bb563addd90d6b4c",
+   "truncated": 81
+  }
+ },
+ "spec": {
+  "block": 4096,
+  "encoder": {
+   "family": "allenai/SPECTER2",
+   "max_length": 512,
+   "revisions": {
+    "specter2": "2081559630a80fc5851d8f798a05ba81e9468089",
+    "specter2_adhoc_query": "3f4448817028388648a74349ece07af4518ec5bd",
+    "specter2_base": "3447645e1def9117997203454fa4495937bfbd83"
+   }
+  },
+  "order": "characters, ID",
+  "papers": "2ea09967d7d9d004e2cfabc8c1421580947d97c9e808783df6add62e8523be2a",
+  "precision": "float16"
+ }
+}

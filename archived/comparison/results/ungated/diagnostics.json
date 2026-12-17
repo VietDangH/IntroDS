@@ -1,0 +1,172 @@
+{
+  "probes": {
+    "total": 534,
+    "positive": 67,
+    "mean": 7.970149253731344,
+    "median": 8.0,
+    "maximum": 8
+  },
+  "positive": {
+    "total": 231,
+    "positive": 67,
+    "mean": 3.4477611940298507,
+    "median": 3.0,
+    "maximum": 7
+  },
+  "charged": {
+    "total": 13400,
+    "positive": 67,
+    "mean": 200.0,
+    "median": 200.0,
+    "maximum": 200
+  },
+  "duplicates": {
+    "total": 411,
+    "positive": 67,
+    "mean": 6.134328358208955,
+    "median": 6.0,
+    "maximum": 17
+  },
+  "extra": {
+    "total": 2728,
+    "positive": 67,
+    "mean": 40.71641791044776,
+    "median": 40.0,
+    "maximum": 63
+  },
+  "gained_hits": {
+    "total": 19,
+    "positive": 12,
+    "mean": 0.2835820895522388,
+    "median": 0.0,
+    "maximum": 4
+  },
+  "lost_hits": {
+    "total": 20,
+    "positive": 15,
+    "mean": 0.29850746268656714,
+    "median": 0.0,
+    "maximum": 3
+  },
+  "renewal_change": {
+    "total": 1,
+    "positive": 1,
+    "mean": 0.014925373134328358,
+    "median": 0.0,
+    "maximum": 1
+  },
+  "groups": {
+    "total": 1083,
+    "positive": 67,
+    "mean": 16.16417910447761,
+    "median": 16.0,
+    "maximum": 28
+  },
+  "scans": {
+    "total": 601,
+    "positive": 67,
+    "mean": 8.970149253731343,
+    "median": 9.0,
+    "maximum": 9
+  },
+  "screen": {
+    "total": 8767285,
+    "positive": 67,
+    "mean": 130855.0,
+    "median": 130855.0,
+    "maximum": 130855
+  },
+  "eligible": {
+    "total": 976,
+    "positive": 65,
+    "mean": 14.567164179104477,
+    "median": 12.0,
+    "maximum": 60
+  },
+  "purged": {
+    "total": 532,
+    "positive": 61,
+    "mean": 7.940298507462686,
+    "median": 5.0,
+    "maximum": 35
+  },
+  "pools": {
+    "ordinary": {
+      "n": 13400,
+      "hits": 294,
+      "matched": 234
+    },
+    "paired": {
+      "n": 12989,
+      "hits": 293,
+      "matched": 235
+    },
+    "alternative": {
+      "n": 12990,
+      "hits": 293,
+      "matched": 235
+    },
+    "open": {
+      "n": 13400,
+      "hits": 294,
+      "matched": 234
+    }
+  },
+  "pool_difference": 67,
+  "negative_turns": 44,
+  "time_s": {
+    "retrieval": {
+      "mean": 0.16008054846268813,
+      "median": 0.15278782799987312,
+      "p95": 0.23886728679995028
+    },
+    "graph": {
+      "mean": 0.05919134944776908,
+      "median": 0.05619903700016948,
+      "p95": 0.08094695440008763
+    },
+    "facets": {
+      "mean": 0.08033202619404321,
+      "median": 0.07356748500023969,
+      "p95": 0.1093587821002984
+    },
+    "e6": {
+      "mean": 0.006096405597031323,
+      "median": 0.0051230779999968945,
+      "p95": 0.009713348499963099
+    },
+    "paired": {
+      "mean": 1.6009537674775611,
+      "median": 1.5429666640002324,
+      "p95": 2.2827365877998997
+    },
+    "cover": {
+      "mean": 0.0018907269402970725,
+      "median": 0.0016862610000316636,
+      "p95": 0.0029471107001427296
+    },
+    "OldFinal": {
+      "mean": 0.3057003297015317,
+      "median": 0.29010515899972233,
+      "p95": 0.44911896660028106
+    },
+    "Current": {
+      "mean": 1.7610343159402493,
+      "median": 1.7162257700001646,
+      "p95": 2.497059678599953
+    },
+    "Combined": {
+      "mean": 1.8211968939402603,
+      "median": 1.7795999109998775,
+      "p95": 2.5561674380998736
+    },
+    "wall": {
+      "mean": 4.527248306194051,
+      "median": 4.46227277800017,
+      "p95": 5.88677869950011
+    }
+  },
+  "ordinary_ppr_failures": 0,
+  "ordinary_available": 0.6775373134328359,
+  "fewer_than_200": 0
+}

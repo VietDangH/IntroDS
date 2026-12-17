@@ -1,0 +1,140 @@
+{
+  "HiReview": {
+    "topics": 72,
+    "distinct_papers": 40,
+    "most_frequent": [
+      {
+        "paperId": "2c03df8b48bf3fa39054345bafabfeff15bfd11d",
+        "title": "Deep Residual Learning for Image Recognition",
+        "lists": 72
+      },
+      {
+        "paperId": "204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+        "title": "Attention is All you Need",
+        "lists": 72
+      },
+      {
+        "paperId": "6f870f7f02a8c59c3e23f407f3ef00dd1dcf8fc4",
+        "title": "Learning Transferable Visual Models From Natural Language Supervision",
+        "lists": 72
+      },
+      {
+        "paperId": "268d347e8a55b5eb82fb5e7d2f800e33c75ab18a",
+        "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+        "lists": 72
+      },
+      {
+        "paperId": "90abbc2cf38462b954ae1b772fac9532e2ccd8b0",
+        "title": "Language Models are Few-Shot Learners",
+        "lists": 72
+      },
+      {
+        "paperId": "71b7178df5d2b112d07e45038cb5637208659ff7",
+        "title": "Microsoft COCO: Common Objects in Context",
+        "lists": 72
+      },
+      {
+        "paperId": "d07284a6811f1b2745d91bdb06b040b57f226882",
+        "title": "Decoupled Weight Decay Regularization",
+        "lists": 72
+      },
+      {
+        "paperId": "a6cb366736791bcccc5c8639de5a8f9636bf87e8",
+        "title": "Adam: A Method for Stochastic Optimization",
+        "lists": 71
+      }
+    ]
+  },
+  "RRF": {
+    "topics": 72,
+    "distinct_papers": 947,
+    "most_frequent": [
+      {
+        "paperId": "9e57dda195973c4b6c81386b1cc44595ecfd4697",
+        "title": "AutoSurvey: Large Language Models Can Automatically Write Surveys",
+        "lists": 7
+      },
+      {
+        "paperId": "99988640d3926f85c589a0bf96fa5487c218af3b",
+        "title": "Bootstrapping Cognitive Agents with a Large Language Model",
+        "lists": 5
+      },
+      {
+        "paperId": "a753215bc403e2b76fc2217c0e1f266fac72f66c",
+        "title": "SHIFT: Smoothing Hallucinations by Information Flow Tuning for Multimodal Large Language Models",
+        "lists": 4
+      },
+      {
+        "paperId": "10b5b2449735ef8c5272e0649126f01bc230d5f0",
+        "title": "CMedBench: A Comprehensive Benchmark for Efficient Medical Large Language Models",
+        "lists": 4
+      },
+      {
+        "paperId": "c546e5447f412bf4f274e490996718641b211aa6",
+        "title": "A Survey on Model Compression and Acceleration for Pretrained Language Models",
+        "lists": 4
+      },
+      {
+        "paperId": "f88e659bad587ae4c802e9e7083d9da8f25f521b",
+        "title": "Verb Mirage: Unveiling and Assessing Verb Concept Hallucinations in Multimodal Large Language Models",
+        "lists": 3
+      },
+      {
+        "paperId": "fd79dcbc9e1d269f9b416704bcf32ed6dd3f0724",
+        "title": "MIRAGE: Assessing Hallucination in Multimodal Reasoning Chains of MLLM",
+        "lists": 3
+      },
+      {
+        "paperId": "5ff490d9432da0bf36018e9b246f4c6f9e15ea58",
+        "title": "Discovering Compositional Hallucinations in LVLMs",
+        "lists": 3
+      }
+    ]
+  },
+  "Final E6": {
+    "topics": 72,
+    "distinct_papers": 787,
+    "most_frequent": [
+      {
+        "paperId": "5dbf93a68b7fda600521f046dea35ea8ba9e884f",
+        "title": "AgentBench: Evaluating LLMs as Agents",
+        "lists": 12
+      },
+      {
+        "paperId": "bb0656031cb17adf6bac5fd0fe8d53dd9c291508",
+        "title": "An empirical analysis of compute-optimal large language model training",
+        "lists": 11
+      },
+      {
+        "paperId": "9e57dda195973c4b6c81386b1cc44595ecfd4697",
+        "title": "AutoSurvey: Large Language Models Can Automatically Write Surveys",
+        "lists": 8
+      },
+      {
+        "paperId": "58f8925a8b87054ad0635a6398a7fe24935b1604",
+        "title": "Mind2Web: Towards a Generalist Agent for the Web",
+        "lists": 7
+      },
+      {
+        "paperId": "afe0998d191f3ea8490c7df100a3ffc5dcc62c5e",
+        "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+        "lists": 6
+      },
+      {
+        "paperId": "efbd381493bb9636f489b965a2034d529cd56bcd",
+        "title": "Pointer Sentinel Mixture Models",
+        "lists": 5
+      },
+      {
+        "paperId": "6a33e58ef961a3a0a5657518b2be86395eb7c8d0",
+        "title": "Intern VL: Scaling up Vision Foundation Models and Aligning for Generic Visual-Linguistic Tasks",
+        "lists": 5
+      },
+      {
+        "paperId": "81b10e64133e775dab53153cc82277d276efe1f7",
+        "title": "Retroformer: Retrospective Large Language Agents with Policy Gradient Optimization",
+        "lists": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+ "manifest": {
+  "count": 130855,
+  "digests": {
+   "index.sqlite": "c6850a32a5e1f6a31e46dae33a1b9d5fdec57796a46b2d14451c05a846e48014",
+   "papers.npy": "0b57663fcdecc43d093b2d0f2091b870ea9ec70509d1060afb85749664b5cdfb"
+  },
+  "encoder": {
+   "family": "allenai/SPECTER2",
+   "max_length": 512,
+   "revisions": {
+    "specter2": "2081559630a80fc5851d8f798a05ba81e9468089",
+    "specter2_adhoc_query": "3f4448817028388648a74349ece07af4518ec5bd",
+    "specter2_base": "3447645e1def9117997203454fa4495937bfbd83"
+   }
+  },
+  "exclusions": [],
+  "files": {
+   "papers_final.jsonl": "2ea09967d7d9d004e2cfabc8c1421580947d97c9e808783df6add62e8523be2a",
+   "references_final.jsonl": "5beada716673b854b44a5a4ff149bcaf664638bbc888a00532a2d588da8a6852"
+  },
+  "format": 1,
+  "preprocessing": {
+   "normalization": "NFKC + casefold",
+   "precision": "fp16 inference fp32 normalization",
+   "title_ngrams": [
+    2,
+    3
+   ]
+  },
+  "truncated": 109,
+  "width": 768
+ },
+ "seconds": 17.030259412000078
+}

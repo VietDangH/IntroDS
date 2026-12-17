@@ -1,0 +1,23 @@
+{
+ "cross_split_unique": 257,
+ "dev": {
+  "distinct": 1122,
+  "eligible_paths": 905,
+  "instances": 1721,
+  "linked": 88,
+  "multi": 239,
+  "original_paths": 1493,
+  "source": 6378,
+  "surveys": 89
+ },
+ "test": {
+  "distinct": 740,
+  "eligible_paths": 602,
+  "instances": 976,
+  "linked": 65,
+  "multi": 174,
+  "original_paths": 1160,
+  "source": 4544,
+  "surveys": 67
+ }
+}

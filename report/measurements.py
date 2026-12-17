@@ -179,7 +179,7 @@ def selection():
     ax.plot(x, study["pool_recall"], lw=1.95, color=SEA)
     mark(ax, x, study["pool_recall"], CLAY, BROWN, size=5.9)
     pointer(ax, "46.6%", (x[2], 46.6), (2.43, 50.2))
-    d.text(46, 4.35, "Zhu development", 10.4)
+    d.text(46, 4.35, "TaxoBench-CS (development)", 10.4)
     d.panel(81.4,3,"b")
     a = d.axes(99.1,10.5,62,52)
     a.set(xlim=(x.min()-.08,x.max()+.09),ylim=(1.40,1.80),yticks=[1.4,1.5,1.6,1.7,1.8],
@@ -200,31 +200,32 @@ def topic_results():
     study = data("studies")["topic"]
     d = Drawing(76.3)
     d.panel(.4, 3, "a")
-    a = d.axes(20.6,10.5,56.8,52)
+    a = d.axes(25,10.5,52.4,52)
     a.set(xlim=(.10,2.28),ylim=(2.52,-.52),xticks=[.5,1,1.5,2],xlabel="Matches per list")
-    a.set_yticks([0,1,2],["Zhu\ntest","Zhang\nfull","Zhang\nreduced"])
+    labels = ["TaxoBench-CS\n(test)", "TaxoBench\n(full)", "TaxoBench\n(reduced)"]
+    a.set_yticks([0, 1, 2], labels, fontsize=9.1)
     for i, row in enumerate(study["matches"]):
         a.plot([min(row[-3:]), max(row[-3:])], [i,i], color=GREY,lw=.87)
         for v,(fc,ec,shape) in zip(row[-3:],[(SEA,GREEN,"o"),(CLAY,BROWN,"s"),(BLUE,NAVY,"^")]):
             mark(a,v,i,fc,ec,shape,size=4.35)
-    for xx,lab,fc,ec,shape in [(6,"Text fusion",SEA,GREEN,"o"), (29,"Citations",CLAY,BROWN,"s"),
-                                (54,"Combined",BLUE,NAVY,"^")]:
+    for xx,lab,fc,ec,shape in [(6,"Hybrid RRF",SEA,GREEN,"o"), (30,"Citations only",CLAY,BROWN,"s"),
+                                (58,"Our method",BLUE,NAVY,"^")]:
         d.base.plot(xx,4.3,shape,ms=5.25,mec=ec,mfc=fc,mew=.7)
-        d.text(xx+2.5,4.3,lab,9.65,ha="left")
+        d.text(xx+2.5,4.3,lab,9.1,ha="left")
     d.panel(81.4, 3, "b")
-    ax = d.axes(104.8, 10.5, 57, 52)
+    ax = d.axes(108, 10.5, 53.8, 52)
     ax.set(xlim=(-.1, 1.31), ylim=(2.52, -.52), xticks=[0, .4, .8, 1.2],
            xlabel="Difference in matches per list")
-    ax.set_yticks([0, 1, 2], ["Zhu\ntest", "Zhang\nfull", "Zhang\nreduced"])
+    ax.set_yticks([0, 1, 2], labels, fontsize=9.1)
     guides(ax, 0)
     for i, (key, label, fc, ec, shape) in enumerate([
-        ("delta_fusion", "Text fusion", SEA, GREEN, "o"), ("delta_citations", "Citations", CLAY, BROWN, "s")
+        ("delta_fusion", "Hybrid RRF", SEA, GREEN, "o"), ("delta_citations", "Citations only", CLAY, BROWN, "s")
     ]):
         for j, (m, lo, hi) in enumerate(study[key]):
             y = j + (i-.5)*.37
             ax.errorbar(m, y, xerr=[[m-lo], [hi-m]], color=ec, lw=1.05, capsize=3.1, capthick=.75)
             mark(ax, m, y, fc, ec, shape, 5.6)
-        xx = [111, 135][i]
+        xx = [104, 133][i]
         d.base.plot(xx, 4.3, shape, ms=5.25, mec=ec, mfc=fc, mew=.7)
         d.text(xx+2.5, 4.3, label, 9.9, ha="left")
     return d

@@ -1,0 +1,13 @@
+{"paperId":"a","title":"Positional Embeddings — Rotary Scaling","abstract":"phase angle stretch extrapolation"}
+{"paperId":"b","title":"Rotary Scaling — Positional Embeddings","abstract":"phase angle stretch frequency"}
+{"paperId":"c","title":"Positional Embeddings — Relative Bias","abstract":"distance bucket offset locality"}
+{"paperId":"d","title":"Relative Bias — Positional Embeddings","abstract":"distance bucket offset attention"}
+{"paperId":"e","title":"Phase Stretch","abstract":"angle wavelength"}
+{"paperId":"f","title":"Angle Bucket","abstract":"phase stretch distance offset"}
+{"paperId":"g","title":"Index Windows","abstract":"positional embeddings window length tests baseline"}
+{"paperId":"h","title":"Geometric Artifacts","abstract":"positional embeddings rotary scaling image rotation"}
+{"paperId":"i","title":"Angle Period","abstract":"phase angle stretch"}
+{"paperId":"j","title":"Token Order","abstract":"positional embeddings indexing permutation task ablation"}
+{"paperId":"k","title":"Memory Layout","abstract":"positional embeddings cache stride tensor layout"}
+{"paperId":"l","title":"Sequence Length","abstract":"positional embeddings sample length corpus measurement"}
+{"paperId":"m","title":"Position Codes","abstract":"positional embeddings symbolic coding benchmark results"}

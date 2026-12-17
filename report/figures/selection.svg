@@ -9,7 +9,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.9.3, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -63,7 +63,7 @@ z
     <text style="font: 12.6px 'Source Sans 3'; text-anchor: start" x="1.133858" y="11.698234" transform="rotate(-0 1.133858 11.698234)">a)</text>
    </g>
    <g id="text_2">
-    <text style="font: 10.4px 'Source Sans 3'; text-anchor: middle" x="130.393701" y="14.967271" transform="rotate(-0 130.393701 14.967271)">Zhu development</text>
+    <text style="font: 10.4px 'Source Sans 3'; text-anchor: middle" x="130.393701" y="15.071271" transform="rotate(-0 130.393701 15.071271)">TaxoBench-CS (development)</text>
    </g>
    <g id="text_3">
     <text style="font: 12.6px 'Source Sans 3'; text-anchor: start" x="230.740157" y="11.698234" transform="rotate(-0 230.740157 11.698234)">b)</text>

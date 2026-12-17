@@ -1,0 +1,50 @@
+{
+ "files": {
+  "0.npz": {
+   "n": 16384,
+   "seconds": 19.507166905999952,
+   "sha": "6c9345e6eefe180ede38c6d3d53cddbba94416c9dd3fdfd4ce65ea17e8f0cc6c"
+  },
+  "114688.npz": {
+   "n": 16167,
+   "seconds": 35.901663729999996,
+   "sha": "e795a9d0bceb055ce2e31cbc0613e4f69d24b2b3df6ba8fb2b1fa9cdf18f1934"
+  },
+  "16384.npz": {
+   "n": 16384,
+   "seconds": 30.04037215300002,
+   "sha": "86275b6585efeec6216ca1a3f8b352bd95dc8c72290af1f8076e9cd265b2575b"
+  },
+  "32768.npz": {
+   "n": 16384,
+   "seconds": 24.418759945000033,
+   "sha": "a4b7b035b97e00d4137e21659d7f9024a8caedf782a5b0ecaf83e896073eb1ac"
+  },
+  "49152.npz": {
+   "n": 16384,
+   "seconds": 30.652411654000048,
+   "sha": "426d682010f80f5fe25e221a37599a6f457672d600fb574ea2628295c368e52e"
+  },
+  "65536.npz": {
+   "n": 16384,
+   "seconds": 28.620829965000098,
+   "sha": "4ffb150a10951c511350dc9bfa5a25f91a11c6c9191a986543e098fd8194ddd2"
+  },
+  "81920.npz": {
+   "n": 16384,
+   "seconds": 32.50262516000009,
+   "sha": "ed6bbffda4f77655092bc77b922ddc842dc7b7e359be90908b4ec8fca99a3e67"
+  },
+  "98304.npz": {
+   "n": 16384,
+   "seconds": 31.138438813999983,
+   "sha": "22a20ec22e7108e3b0df46d67bd9ae33c5907fccaad42d7541fefd1a66dd093c"
+  }
+ },
+ "spec": {
+  "max_length": 256,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "rev": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "source": "2ea09967d7d9d004e2cfabc8c1421580947d97c9e808783df6add62e8523be2a"
+ }
+}

@@ -1,22 +1,22 @@
-\section{Data preparation}
-\subsection{Building a collection of papers and their references}
-We began with the publication lists of seven conferences (NeurIPS, ICML, ICLR, AAAI, CVPR, ICCV and ECCV) and one journal (JMLR). We obtained these lists from Paper Copilot, DBLP, JMLR and the Computer Vision Foundation. They contain 130,855 papers published from 2010 through part of 2026. We call these papers our \emph{core collection}.
+\chapter{Data preparation}
+\section{Building a collection of papers and their references}
+We began with the publication lists of seven conferences (NeurIPS, ICML, ICLR, AAAI, CVPR, ICCV and ECCV) and one journal (JMLR). We obtained these lists from Paper Copilot, DBLP, JMLR and the Computer Vision Foundation. They contain 130,855 papers published from 2010 through part of 2026. We call these papers our \emph{core collection}. Each task starts from this collection and applies its own rules for including papers.
 
 We used paper identifiers to attach the titles, abstracts, years and bibliographies, mainly from Semantic Scholar and OpenAlex. Each entry in a bibliography tells us which earlier paper the authors cited. We counted an earlier paper once per bibliography and excluded links from a paper to itself. We lack abstracts for 1,856 papers and have empty bibliographies for 14,454. We can still tell when another paper cites one of them.
 
-\plate{corpus}{Citations between papers in the core collection. Rows describe the papers that made the citations. Columns describe the papers they cited. \textbf{a)} Papers grouped by year. \textbf{b)} Papers grouped by venue. A darker cell means a larger share of the row's citations. A black square marks the largest share. \textbf{c,d)} The percentages in the two outlined rows.}{fig:corpus}
+\plate[.89]{corpus}{Citations between papers in the core collection. Rows describe the papers that made the citations. Columns describe the papers they cited. \textbf{a)} Papers grouped by year. \textbf{b)} Papers grouped by venue. A darker cell means a larger share of the row's citations. A black square marks the largest share. \textbf{c,d)} The percentages in the two outlined rows.}{fig:corpus}
 
 \sublead{How the year affects a citation count.} The bibliographies contain 5,519,091 citations. Both papers belong to the core collection for 2,474,686 of these citations. Figure~\ref{fig:corpus} shows where those citations go. To compare years with different publication volumes, we divide each entry by its row total. For example, papers published in 2025 made 444,154 citations to core papers. Of these, 95,662 went to papers from 2024. This gives the peak of $95{,}662/444{,}154=21.5\%$ in panel c.
 
 \sublead{How the choice of venues affects a citation count.} Among citations to core papers, 41.5\% of those from CVPR, 42.4\% of those from ICCV and 41.6\% of those from ECCV went to CVPR papers. All three are computer vision conferences. Leaving out one of them would remove a substantial source of citations to work in that field. Our counts describe influence within the collection.
 
-\clearpage
-\subsection{Expanding the search for draft references}
-The citations that leave the core collection matter particularly when we suggest references for a draft. Consider the 39 references in \emph{Attention Is All You Need}. Of those, 17 appeared in the eight venues, including \emph{Sequence to Sequence Learning with Neural Networks}. The other 22 appeared elsewhere. Even if a search of the core collection found all 17, it would recover only $17/39=43.6\%$ of this bibliography.
+\FloatBarrier
+\section{Expanding the search for draft references}
+For draft recommendations (Task~2), we expand the collection to include sources published outside the eight venues. Consider the 39 references in \emph{Attention Is All You Need}. Of those, 17 appeared in the eight venues, including \emph{Sequence to Sequence Learning with Neural Networks}. The other 22 appeared elsewhere. Even if a search of the core collection found all 17, it would recover only $17/39=43.6\%$ of this bibliography.
 
-We therefore added papers from outside the eight venues. The remaining $5{,}519{,}091-2{,}474{,}686=3{,}044{,}405$ citations point to 635,182 different papers. We had records for all 277,741 papers cited at least twice. Of these, 260,217 had a usable year, an identifier and enough text to search. We can suggest these papers as references. Only core papers have bibliographies in our data, so we cannot follow an outside paper's own references.
+The $5{,}519{,}091-2{,}474{,}686=3{,}044{,}405$ citations outside the core collection point to 635,182 different papers. We had records for all 277,741 papers cited at least twice. Of these, 260,217 had a usable year, an identifier and enough text to search. We can suggest these papers as references. Only core papers have bibliographies in our data, so we cannot follow an outside paper's own references.
 
-\plate{editions}{Two versions of the same paper. \textbf{a)} The 2019 and 2020 versions have the same title and abstract. Only the 2020 version cites C. \textbf{b)} We keep the earlier identifier. D's two citations now point to the same paper, so we count them once. \textbf{c)} The year on each link tells us when a search can first use it.}{fig:editions}
+\plate[.91]{editions}{Two versions of the same paper. \textbf{a)} The 2019 and 2020 versions have the same title and abstract. Only the 2020 version cites C. \textbf{b)} We keep the earlier identifier. D's two citations now point to the same paper, so we count them once. \textbf{c)} The year on each link tells us when a search can first use it.}{fig:editions}
 
 \sublead{Preparing the text for search.} We removed formatting commands, web addresses and citation commands. We standardized mathematical symbols and removed extra spaces. Some abstracts contained little more than a placeholder. For abstracts under 15 words, we used only the title. For longer abstracts, we kept up to 500 words.
 
@@ -28,11 +28,10 @@ For example, C was already available in 2018 (\fig{editions}). In 2019 we could 
 
 We redirected citations to the identifiers we kept. We removed duplicate links, links from a paper to itself and links to papers we could not identify. We also excluded citations to papers dated later than the citation itself. There are 7,949 citations to later years in the original core collection. A preprint might explain such a link, but we lack consistent dates for preprints. We allow links between papers from the same year. The draft search can follow 5,014,467 links before we apply the date limit for a particular draft.
 
-\clearpage
-\subsection{Why the three tasks use different sets of papers}
-For \emph{topic search}, we want a reading list drawn from the eight venues. We use the whole core collection, including the part of 2026 we have, and count only citations between core papers. For \emph{draft recommendations}, we use the larger collection from the previous section because the sources an author needs may have appeared elsewhere.
+\section{Why the three tasks use different sets of papers}
+Table~\ref{tab:population} summarizes the three collections. For a topic reading list (Task~3), all 130,855 core papers are eligible, including those from the part of 2026 we observe. We count only citations between core papers. The larger collection of 390,181 papers serves the draft search (Task~2) alone.
 
-For \emph{influence}, we need a common date at which to compare papers. We chose the end of 2025, the last full year in the collection. Each paper should receive credit for citations to all its versions. Otherwise an author who revised the title or abstract could end up with the citations split between two records. We therefore look for near duplicates as well as identical records.
+For influence ranking (Task~1), we need a common date at which to compare papers. We chose the end of 2025, the last full year in the collection. Each paper should receive credit for citations to all its versions. Otherwise an author who revised the title or abstract could end up with the citations split between two records. We therefore look for near duplicates as well as identical records.
 
 We first look for titles that share many words. We use MinHash to represent each title's set of words by a short sequence of numbers. Similar sets tend to share many entries in these sequences. This gives us a list of likely duplicates without comparing every title with every other title.
 
@@ -49,8 +48,8 @@ Topic search, core papers only & 130,855 & 2,474,686 & 2026\\
 \bottomrule
 \end{tabularx}}{The three collections before a search. We count a citation only if both papers are present. The draft search applies two further restrictions for each draft. It hides the draft's own links and excludes later papers and citations.}
 
-\subsection{Which papers contribute evidence and which receive a rank}
-A paper published in 2025 can cite a paper from 2018. That citation tells us something about the 2018 paper's influence, even though we have had little time to observe the influence of the 2025 paper itself. We therefore keep both papers in the network but apply two conditions before we give either a place in the ranking.
+\section{Which papers contribute evidence and which receive a rank}
+The age and citation thresholds apply only to influence ranking (Task~1). A paper published in 2025 can cite a paper from 2018. That citation tells us something about the 2018 paper's influence, even though we have had little time to observe the influence of the 2025 paper itself. We therefore keep both papers in the network but apply two conditions before we give either a place in the ranking.
 
 We require at least two years since publication and at least five citations. These conditions reduce the chance that a paper's rank depends on one or two early citations. They also exclude recent work and can exclude important papers in small fields.
 
@@ -67,16 +66,15 @@ At least five incoming citations & 28,609 & 43,408\\
 
 We use the connections among all 111,844 papers to calculate the scores. We then sort the same 43,408 qualifying papers by each score. This is the group in which we compare citation count with PageRank. To forecast influence at an earlier date we would also have to fit the text and citation models using only information available by that date.
 
-\clearpage
-\section{Problem formulation}
-\subsection{The information available for a search}
+\chapter{Problem formulation}
+\section{The information available for a search}
 We use the same rule to record a citation for all three tasks. Draw an arrow $i\to j$ if paper $i$ cites paper $j$. In the corresponding table, or \emph{adjacency matrix} $A$, put a one in row $i$, column $j$ for this arrow and zero if the link is absent. Reading a row gives the paper's references. Adding down a column gives its citation count, also called its \emph{indegree}.
 
 \plate{views}{Eight papers and their citation matrix. \textbf{a,d)} The orange row shows that Q cites C and D. \textbf{b,e)} H appeared after year $T$. We shade its row and column to show which links we removed. \textbf{c,f)} When Q is the draft, we also hide its row and column. C and D remain available to the search.}{fig:views}
 
-\sublead{Applying a date limit.} In \fig{views}a, Q and G both cite D. For a search at the end of year $T$, we remove H because it appeared later. Removing H takes away a citation to G, but D keeps both of its citations. The arrows that disappear in panel b are exactly the entries shaded gray in panel e.
+\sublead{Applying a date limit.} Task~1 uses the end of 2025. Task~2 uses the draft year. Task~3 uses the full core network. In \fig{views}a, Q and G both cite D. For a search at the end of year $T$, we remove H because it appeared later. Removing H takes away a citation to G, but D keeps both of its citations. The arrows that disappear in panel b are exactly the entries shaded gray in panel e.
 
-\sublead{Hiding the answer.} Now treat Q as a draft. Its row would give us the answer immediately, since Q cites C and D. Its column would also tell us that G cites Q, a clue an author preparing the draft would not have. We remove both the row and the column. In panel f the only citation left in column D comes from G.
+\sublead{Hiding the bibliography in Task~2.} Treat Q as a draft. Its row would give us the answer immediately, since Q cites C and D. Its column would also tell us that G cites Q, a clue an author preparing the draft would not have. We remove both the row and the column. In panel f the only citation left in column D comes from G.
 
 We can still find D. If the text of G resembles the draft, the search can follow G's references to D and E. When we compare those suggestions with Q's hidden row, D counts as correct. E may also be useful, but we only know which papers the authors actually cited.
 
@@ -91,27 +89,33 @@ To Q & 2 & 1 & excluded\\
 \bottomrule
 \end{tabular*}}{Adding the columns in \fig{views}d--f gives these counts. G remains available even when its count falls to zero. We exclude Q because a draft cannot serve as its own reference.}
 
-\clearpage
-\subsection{Defining the three tasks}
+\section{Defining the three tasks}
 For each paper $i$, let $x_i$ be the text we can search, usually its title and abstract, and let $y_i$ be its publication year. We use an uppercase $Q$ for a draft and a lowercase $q$ for a topic phrase.
 
-\sublead{Ranking papers by influence.} We use the graph through year $T$ to score each paper. Write $d^-_T(i)$ for the number of citations paper $i$ has received by then. The minus sign marks incoming arrows. We list papers in order of decreasing score, keeping those that meet both conditions in \tab{eligible}. This set is
+\sublead{Task 1. Ranking papers by influence.} We use the graph through year $T$ to score each paper. Write $d^-_T(i)$ for the number of citations paper $i$ has received by then. The minus sign marks incoming arrows. We list papers in order of decreasing score, keeping those that meet both conditions in \tab{eligible}. This set is
 \begin{equation}
  E_T=\{i:y_i\leq T-2,\quad d^-_T(i)\geq5\},\qquad T=2025 .
 \end{equation}
+
 A paper from 2023 with five citations just qualifies. We check how many award winners appear near the top of the list and where each winner ranks among papers of the same age.
 
-\sublead{Suggesting references for a draft.} Let $t_Q$ be the year of draft $Q$. We can suggest any other paper published by then, so the set of possible references is $V_Q=\{i:i\ne Q,\ y_i\leq t_Q\}$. Let $\tau_{ij}$ be the first year we observed the citation $i\to j$. We use this date to define the hidden bibliography $Y_Q$ and the visible graph $G_Q$.
+\sublead{Task 2. Recommending references for a draft.} Let $t_Q$ be the year of draft $Q$. We can suggest any other paper published by then, so the set of possible references is $V_Q=\{i:i\ne Q,\ y_i\leq t_Q\}$. Let $\tau_{ij}$ be the first year we observed the citation $i\to j$. We use this date to define the hidden bibliography $Y_Q$ and the visible graph $G_Q$.
 \begin{align}
  Y_Q &= \{j\in V_Q: Q\to j,\ \tau_{Qj}\leq t_Q\},\\
  G_Q &= (V_Q,\{i\to j:i,j\in V_Q,\ \tau_{ij}\leq t_Q\}).
 \end{align}
+
 The first line gives the draft's hidden references that we could have found. We call them \emph{eligible references}. The second gives the graph of other papers and their citations by the draft year. We use the draft text $x_Q$ and this graph $G_Q$ to find possible references, called \emph{candidates}. We keep a set $C_Q$ of up to 200 candidates and recommend up to ten of them. In \fig{views}, $Y_Q=\{\mathrm{C},\mathrm{D}\}$. If we found D and E by reading G's bibliography, we would have found one of the two eligible references.
 
-\sublead{Choosing papers for a topic.} For a phrase $q$, we find 750 candidates and choose 15. A survey on that topic may cite paper $i$ in several sections. We call this set of sections $P_q(i)$. We use the sections only after choosing the 15 papers, to check how much of the topic the list covers.
+\sublead{Task 3. Choosing a reading list for a topic.} Given a topic query $q$, a core collection of scientific papers $\mathcal{D}$ and a recommendation budget $K$, the objective is to produce an ordered list of $K$ distinct papers
+\[
+ L_K(q)=(p_1,\ldots,p_K),\qquad p_i\in\mathcal{D},\qquad p_i\ne p_j\ \text{for } i\ne j.
+\]
 
-\subsection{Training and testing on different years}
-We train the draft model with pairs of papers. Each pair consists of a draft and a possible reference. A pair is positive if the draft cites the other paper. We keep all pairs for a draft together so the model cannot learn from one part of a bibliography and then take a test on the rest.
+The recommended papers should be relevant to the query, reflect important scientific contributions and collectively represent different research directions within the topic. In this study, we set $K=15$.
+
+\section{Training and testing on different years}
+This split by publication year applies to the draft recommendation model (Task~2). We train it on pairs of papers. Each pair consists of a draft and a possible reference. A pair is positive if the draft cites the other paper. We keep all pairs for a draft together so the model cannot learn from one part of a bibliography and then take a test on the rest.
 
 \tableblock{tab:splits}{
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
@@ -127,5 +131,3 @@ Test & 2024--26 & 48,329 & 45 & 9,627,784 & 838,035\\
 We fit the ranking model on papers through 2021, choose its settings on papers from 2022 and 2023, and measure performance on papers from 2024 onward. One eligible reference is enough for training. In validation and testing we require five so that finding one more reference changes a draft's recall by at most 20 percentage points.
 
 The three periods contain 115,793 drafts and 27,188,676 pairs. The 838,035 positive pairs in the test set are references the search found. For a fair measure of the search itself, we retain each full bibliography $Y_Q$, including the references the search missed.
-
-\clearpage

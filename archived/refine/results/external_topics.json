@@ -1,0 +1,717 @@
+{
+ "z0": {
+  "cross": [],
+  "family": "z0",
+  "linked_family": false,
+  "query": "Large Models for Time Series and Spatio-Temporal Data- A Survey and Outlook",
+  "total": 57
+ },
+ "z1": {
+  "cross": [],
+  "family": "z1",
+  "linked_family": false,
+  "query": "Personalized Alignment -- The Missing Piece for Large Language Models in Real-World Applications",
+  "total": 38
+ },
+ "z10": {
+  "cross": [
+   "2309.06794"
+  ],
+  "family": "z10",
+  "linked_family": true,
+  "query": "Cognitive Mirage A Review of Hallucinations in Large Language Models",
+  "total": 73
+ },
+ "z11": {
+  "cross": [
+   "2312.03863",
+   "2404.01077",
+   "2404.14294"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Efficient Prompting Methods for Large Language Models",
+  "total": 80
+ },
+ "z12": {
+  "cross": [
+   "2311.08298"
+  ],
+  "family": "z12",
+  "linked_family": true,
+  "query": "Language Model Confidence Estimation and Calibration",
+  "total": 39
+ },
+ "z13": {
+  "cross": [],
+  "family": "z13",
+  "linked_family": false,
+  "query": "Vision-Language Instruction Tuning- A Review and Analysis",
+  "total": 60
+ },
+ "z14": {
+  "cross": [],
+  "family": "z14",
+  "linked_family": false,
+  "query": "Towards Scientific Intelligence A Survey of LLM-based Scientific Agents",
+  "total": 87
+ },
+ "z15": {
+  "cross": [
+   "2301.00234"
+  ],
+  "family": "z15",
+  "linked_family": true,
+  "query": "In-context Learning",
+  "total": 64
+ },
+ "z16": {
+  "cross": [
+   "2312.17044"
+  ],
+  "family": "z16",
+  "linked_family": true,
+  "query": "Length Extrapolation of Transformers- A Survey from the Perspective of Positional Encoding",
+  "total": 20
+ },
+ "z17": {
+  "cross": [
+   "2309.05922",
+   "2402.00253"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Hallucination in “Large” Foundation Models",
+  "total": 25
+ },
+ "z18": {
+  "cross": [
+   "2406.06391",
+   "2409.02795"
+  ],
+  "family": "z18",
+  "linked_family": true,
+  "query": "Towards a Unified View of Preference Learning for Large Language Models",
+  "total": 94
+ },
+ "z19": {
+  "cross": [],
+  "family": "z19",
+  "linked_family": false,
+  "query": "The Road to Artificial SuperIntelligence A Comprehensive Survey of Superalignment",
+  "total": 21
+ },
+ "z2": {
+  "cross": [],
+  "family": "z2",
+  "linked_family": false,
+  "query": "Multi-level Value Alignment in Agentic AI Systems Survey and Perspectives",
+  "total": 38
+ },
+ "z20": {
+  "cross": [
+   "2401.07851",
+   "2405.13019"
+  ],
+  "family": "z20",
+  "linked_family": true,
+  "query": "Unlocking Efficiency in Large Language Model Inference- A Comprehensive Survey of Speculative Decoding",
+  "total": 21
+ },
+ "z21": {
+  "cross": [],
+  "family": "z21",
+  "linked_family": false,
+  "query": "Reward Models Taxonomy, Applications, Challenges, and Future",
+  "total": 23
+ },
+ "z22": {
+  "cross": [],
+  "family": "z22",
+  "linked_family": false,
+  "query": "LLM-Based Human-Agent Collaboration and Interaction Systems",
+  "total": 44
+ },
+ "z23": {
+  "cross": [
+   "2309.07864",
+   "2412.03920"
+  ],
+  "family": "z23",
+  "linked_family": true,
+  "query": "the Optimization of Large Language Model-based Agents",
+  "total": 42
+ },
+ "z24": {
+  "cross": [
+   "2307.03109",
+   "2307.12966",
+   "2310.19736",
+   "2311.03731",
+   "2312.03863",
+   "2407.11046",
+   "2409.18786",
+   "2411.11072"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Aligning Large Language Models with Human",
+  "total": 73
+ },
+ "z25": {
+  "cross": [
+   "2406.01171"
+  ],
+  "family": "z25",
+  "linked_family": true,
+  "query": "Two Tales of Persona in LLMs- A Survey of Role-Playing and Personalization",
+  "total": 52
+ },
+ "z26": {
+  "cross": [
+   "2406.01252"
+  ],
+  "family": "z26",
+  "linked_family": true,
+  "query": "Towards Scalable Automated Alignment of LLMs",
+  "total": 64
+ },
+ "z27": {
+  "cross": [
+   "2402.05123"
+  ],
+  "family": "z27",
+  "linked_family": true,
+  "query": "Data Selection for LLM Instruction Tuning",
+  "total": 23
+ },
+ "z28": {
+  "cross": [],
+  "family": "z28",
+  "linked_family": false,
+  "query": "Uncertainty Quantification of Large Language",
+  "total": 43
+ },
+ "z29": {
+  "cross": [
+   "2406.03712"
+  ],
+  "family": "z29",
+  "linked_family": true,
+  "query": "Medical Large Language Models_ Technology, Application, Trustworthiness, and Future Directions",
+  "total": 52
+ },
+ "z3": {
+  "cross": [
+   "2107.13586"
+  ],
+  "family": "z3",
+  "linked_family": true,
+  "query": "Pre-train, Prompt, and Predict A Systematic Survey of Prompting Methods in Natural Language Processing",
+  "total": 25
+ },
+ "z30": {
+  "cross": [
+   "2311.12399"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Graph Meets Large Language Model Progress and Future Directions",
+  "total": 43
+ },
+ "z31": {
+  "cross": [
+   "2406.08426",
+   "2407.15186"
+  ],
+  "family": "z31",
+  "linked_family": true,
+  "query": "Next-Generation Database Interfaces_ A Survey of LLM-based Text-to-SQL",
+  "total": 68
+ },
+ "z32": {
+  "cross": [
+   "2406.11289"
+  ],
+  "family": "z32",
+  "linked_family": true,
+  "query": "A  Systematic Survey of Text Summarization_ From Statistical Methods to Large Language Models&Summarization with LLMs",
+  "total": 55
+ },
+ "z33": {
+  "cross": [
+   "2307.03109",
+   "2307.12966",
+   "2308.07633",
+   "2310.16218",
+   "2310.19736",
+   "2311.03731",
+   "2312.03863",
+   "2402.00253",
+   "2402.01364",
+   "2402.08259",
+   "2402.13116",
+   "2403.18105",
+   "2404.01869",
+   "2404.14294",
+   "2405.12819",
+   "2405.17935",
+   "2406.00515",
+   "2407.11046",
+   "2408.08632",
+   "2409.03752",
+   "2409.18786",
+   "2411.11072"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Evaluating_Large_Language_Models_A_Comprehensive_Survey",
+  "total": 72
+ },
+ "z34": {
+  "cross": [
+   "2310.14724",
+   "2310.15654"
+  ],
+  "family": "z34",
+  "linked_family": true,
+  "query": "Detection of LLMs-Generated Content",
+  "total": 50
+ },
+ "z35": {
+  "cross": [],
+  "family": "z35",
+  "linked_family": false,
+  "query": "The What, Why, and How of Context Length Extension Techniques in Large Language Models #U2013 A Detailed",
+  "total": 18
+ },
+ "z36": {
+  "cross": [
+   "2407.04295"
+  ],
+  "family": "z36",
+  "linked_family": true,
+  "query": "Jailbreak Attacks and Defenses Against Large",
+  "total": 82
+ },
+ "z37": {
+  "cross": [
+   "2403.04786",
+   "2406.06852",
+   "2407.04295"
+  ],
+  "family": "z37",
+  "linked_family": true,
+  "query": "Breaking_Down_the_Defenses_A_Comparative_Survey_of_Attacks_on_Large_Language_Models",
+  "total": 29
+ },
+ "z38": {
+  "cross": [
+   "2406.11289"
+  ],
+  "family": "z32",
+  "linked_family": true,
+  "query": "A  Systematic Survey of Text Summarization_ From Statistical Methods to Large Language Models&Prior Summarization Methods",
+  "total": 60
+ },
+ "z39": {
+  "cross": [
+   "2307.03109",
+   "2310.19736",
+   "2311.03731",
+   "2312.03863",
+   "2404.01077",
+   "2404.14294",
+   "2407.11046",
+   "2408.08632",
+   "2409.18786",
+   "2411.11072",
+   "2412.02104"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Efficient_Multimodal_Large_Language_Models_A_Survey",
+  "total": 57
+ },
+ "z4": {
+  "cross": [
+   "2311.05876"
+  ],
+  "family": "z4",
+  "linked_family": true,
+  "query": "Trends in Integration of Knowledge and Large Language Models- A Survey and Taxonomy of Methods, Benchmarks, and Applications",
+  "total": 84
+ },
+ "z40": {
+  "cross": [
+   "2307.03109",
+   "2307.12966",
+   "2308.07633",
+   "2310.16218",
+   "2310.19736",
+   "2311.03731",
+   "2311.12399",
+   "2312.03863",
+   "2402.00253",
+   "2402.01364",
+   "2402.08259",
+   "2402.13116",
+   "2403.18105",
+   "2404.14294",
+   "2405.12819",
+   "2405.17935",
+   "2406.00515",
+   "2407.11046",
+   "2408.08632",
+   "2409.03752",
+   "2409.18786",
+   "2411.11072"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Large Language Models on Graphs_",
+  "total": 72
+ },
+ "z41": {
+  "cross": [],
+  "family": "z41",
+  "linked_family": false,
+  "query": "A_Survey_on_Video_Temporal_Grounding_with_Multimodal_Large_Language_Model",
+  "total": 47
+ },
+ "z42": {
+  "cross": [
+   "2402.09283"
+  ],
+  "family": "z42",
+  "linked_family": true,
+  "query": "Attacks, Defenses and Evaluations for LLM Conversation Safety",
+  "total": 80
+ },
+ "z43": {
+  "cross": [
+   "2307.03109"
+  ],
+  "family": "z43",
+  "linked_family": true,
+  "query": "Towards Holistic Evaluation of Large Audio-Language Models_A",
+  "total": 28
+ },
+ "z44": {
+  "cross": [
+   "2307.03109",
+   "2308.07633",
+   "2309.15025",
+   "2310.19736",
+   "2311.03731",
+   "2312.03863",
+   "2407.11046",
+   "2409.18786",
+   "2411.11072"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Model Compression for Large Language Models",
+  "total": 52
+ },
+ "z45": {
+  "cross": [],
+  "family": "z45",
+  "linked_family": false,
+  "query": "Merge, Ensemble, and Cooperate! A Survey on Collaborative Strategies in the Era of Large Language Models",
+  "total": 65
+ },
+ "z46": {
+  "cross": [],
+  "family": "z46",
+  "linked_family": false,
+  "query": "Recent Advances in Discrete Speech Tokens A",
+  "total": 27
+ },
+ "z47": {
+  "cross": [],
+  "family": "z47",
+  "linked_family": false,
+  "query": "Aligning_Multimodal_LLM_with_Human_Preference_A_Survey",
+  "total": 93
+ },
+ "z48": {
+  "cross": [
+   "2307.03109",
+   "2308.07633",
+   "2310.19736",
+   "2311.03731",
+   "2312.03863",
+   "2407.11046",
+   "2409.18786",
+   "2411.11072"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Prompt Compression for Large Language Models_",
+  "total": 29
+ },
+ "z49": {
+  "cross": [],
+  "family": "z49",
+  "linked_family": false,
+  "query": "Text-to-SQL in the Era of LLMs_ Where are we, and where are we going",
+  "total": 37
+ },
+ "z5": {
+  "cross": [
+   "2310.07521"
+  ],
+  "family": "z5",
+  "linked_family": true,
+  "query": "Factuality in Large Language Models Knowledge, Retrieval and Domain-Specificity",
+  "total": 58
+ },
+ "z50": {
+  "cross": [
+   "2307.03109",
+   "2309.05922",
+   "2310.19736",
+   "2311.03731",
+   "2312.03863",
+   "2401.01313",
+   "2402.00253",
+   "2407.11046",
+   "2408.08632",
+   "2409.18786",
+   "2411.11072",
+   "2412.02104"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Hallucination_of_Multimodal_Large_Language_Models_A_Survey",
+  "total": 53
+ },
+ "z51": {
+  "cross": [
+   "2312.07913"
+  ],
+  "family": "z51",
+  "linked_family": true,
+  "query": "Text Watermarking in the Era of Large Language Models",
+  "total": 45
+ },
+ "z52": {
+  "cross": [],
+  "family": "z52",
+  "linked_family": false,
+  "query": "From_Specific-MLLMs_to_Omni-MLLMs_A_Survey_on_MLLMs_Aligned_with_Multi-modalities",
+  "total": 65
+ },
+ "z53": {
+  "cross": [],
+  "family": "z53",
+  "linked_family": true,
+  "query": "Parameter-Efficient Fine-Tuning Methods for Pretrained Language Models: A Critical Review and Assessment-PEFT Methods for PLMs",
+  "total": 55
+ },
+ "z54": {
+  "cross": [],
+  "family": "z54",
+  "linked_family": false,
+  "query": "How Does LLM Reasoning Work for Code A Survey and a Call to Action-Code Reasoning",
+  "total": 67
+ },
+ "z55": {
+  "cross": [
+   "2404.10981",
+   "2409.13385"
+  ],
+  "family": "z55",
+  "linked_family": true,
+  "query": "Graph Retrieval-Augmented Generation for Customized Large Language Models-GraphRAG for Customized LLMs",
+  "total": 78
+ },
+ "z56": {
+  "cross": [
+   "2310.19736",
+   "2406.00515"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Evaluating Large Language Models in Code Generation Tasks",
+  "total": 23
+ },
+ "z57": {
+  "cross": [],
+  "family": "z57",
+  "linked_family": false,
+  "query": "Code to Think, Think to Code A Survey on Code-Enhanced Reasoning and Reasoning-Driven Code Intelligence in LLMs-Code & Reasoning",
+  "total": 28
+ },
+ "z58": {
+  "cross": [],
+  "family": "z58",
+  "linked_family": false,
+  "query": "Frontiers in LLM Reasoning Inference Scaling, Learning to Reason, and Agentic Systems",
+  "total": 68
+ },
+ "z59": {
+  "cross": [
+   "2309.07864"
+  ],
+  "family": "z23",
+  "linked_family": true,
+  "query": "The Rise and Potential of Large Language Model Based Agents",
+  "total": 84
+ },
+ "z6": {
+  "cross": [
+   "2307.03109",
+   "2307.12966",
+   "2308.07633",
+   "2310.16218",
+   "2310.19736",
+   "2311.03731",
+   "2312.03863",
+   "2402.00253",
+   "2402.01364",
+   "2402.08259",
+   "2402.13116",
+   "2403.18105",
+   "2404.14294",
+   "2405.12819",
+   "2405.17935",
+   "2406.00515",
+   "2407.11046",
+   "2408.08632",
+   "2409.03752",
+   "2409.18786",
+   "2411.11072"
+  ],
+  "family": "z11",
+  "linked_family": true,
+  "query": "Large Language Models Attribution",
+  "total": 45
+ },
+ "z60": {
+  "cross": [],
+  "family": "z60",
+  "linked_family": false,
+  "query": "Personal LLM Agents: Insights and Survey about Capability, Efficiency and Security",
+  "total": 61
+ },
+ "z61": {
+  "cross": [],
+  "family": "z61",
+  "linked_family": false,
+  "query": "Text Data Augmentation for Large Language Models: A Comprehensive Survey of Methods, Challenges, and Opportunities-Text Data Augmentation Techniques in LLMs",
+  "total": 61
+ },
+ "z62": {
+  "cross": [],
+  "family": "z62",
+  "linked_family": false,
+  "query": "Recent Advances in Conversational Data Generation",
+  "total": 46
+ },
+ "z63": {
+  "cross": [],
+  "family": "z63",
+  "linked_family": false,
+  "query": "Large Language Model Agent A Survey on Methodology, Applications and Challenges-Large Language Model Agent",
+  "total": 76
+ },
+ "z64": {
+  "cross": [],
+  "family": "z64",
+  "linked_family": false,
+  "query": "Exploring Large Language Model based Intelligent Agents: Definitions, Methods, and Prospects",
+  "total": 57
+ },
+ "z65": {
+  "cross": [
+   "2311.07989",
+   "2406.00515"
+  ],
+  "family": "z65",
+  "linked_family": true,
+  "query": "Language Models for Code-Code LMs",
+  "total": 40
+ },
+ "z66": {
+  "cross": [],
+  "family": "z66",
+  "linked_family": false,
+  "query": "Code Generation with LLM-based Agents-Applications of LLM-based Code Generation Agents",
+  "total": 66
+ },
+ "z67": {
+  "cross": [],
+  "family": "z67",
+  "linked_family": false,
+  "query": "Language Models for Code Optimization Survey, Challenges and Future Directions-LM-based code optimization",
+  "total": 29
+ },
+ "z68": {
+  "cross": [
+   "2408.06361"
+  ],
+  "family": "z68",
+  "linked_family": true,
+  "query": "Large Language Model Agent in Financial Trading: A Survey-Finance Trading Agent",
+  "total": 14
+ },
+ "z69": {
+  "cross": [
+   "2401.01313",
+   "2401.07851",
+   "2405.13019",
+   "2406.00515"
+  ],
+  "family": "z20",
+  "linked_family": true,
+  "query": "Accelerated Generation Techniques in Large Language Models-Accelerated Techniques",
+  "total": 51
+ },
+ "z7": {
+  "cross": [
+   "2309.07864"
+  ],
+  "family": "z23",
+  "linked_family": true,
+  "query": "the Memory Mechanism of Large Language Model based Agents",
+  "total": 61
+ },
+ "z70": {
+  "cross": [
+   "2410.19878"
+  ],
+  "family": "z53",
+  "linked_family": true,
+  "query": "Parameter-Efficient Fine-Tuning for Large Models",
+  "total": 94
+ },
+ "z71": {
+  "cross": [
+   "2311.05232"
+  ],
+  "family": "z71",
+  "linked_family": true,
+  "query": "Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions-Hallucinations in Large Language Models",
+  "total": 55
+ },
+ "z8": {
+  "cross": [
+   "2401.00812"
+  ],
+  "family": "z8",
+  "linked_family": true,
+  "query": "If LLM Is the Wizard, Then Code Is the Wand- A Survey on How Code Empowers Large Language Models to Serve as Intelligent Agents",
+  "total": 69
+ },
+ "z9": {
+  "cross": [
+   "2312.11562"
+  ],
+  "family": "z9",
+  "linked_family": true,
+  "query": "Reasoning with Foundation Models",
+  "total": 60
+ }
+}

@@ -1,0 +1,1 @@
+{"config": {"depth": 75, "facet": "none", "graph": "log", "retrieval": "mini_rrf", "scale": "minmax", "weight": 2}, "sha": {"search.sqlite": "b2386577a01261c03b101230efff84c2529ddc65d0b96da7ce26c56d1aadd6ce", "vectors.npy": "ceb0b7bd83e1a0cb1c49db130d6904543978160b0a12f0ba3b5de778c439d643", "incoming.npy": "d46621d384b3773561b3434c83d0a16d387fc3d423b7939076aa9212ddd3203b"}}

@@ -1,0 +1,12 @@
+{
+  "config": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "max_length": 256
+  },
+  "sha": {
+    "search.sqlite": "0309a66718606a8b0036556524b8b297cabbc7dacb23a439505e403b09394f09",
+    "vectors.npy": "50df5ab65df6c1f598d201ff6df36c158a5418ed7af9de4ad4dd819c0465e110",
+    "incoming.npy": "14c6f26505e314670e80661c19e6691aa4b6c622e0ca636bd4ab108e7dfcb922"
+  }
+}

@@ -1,0 +1,2938 @@
+{
+ "attention": {
+  "75-local-2": [
+   {
+    "title": "FLatten Transformer: Vision Transformer using Focused Linear Attention",
+    "year": 2023,
+    "id": "131ba9932572c92155874db93626cf299659254e",
+    "rank": 3,
+    "cosine": 0.6739724278450012,
+    "degree": 68
+   },
+   {
+    "title": "Transformer Interpretability Beyond Attention Visualization",
+    "year": 2021,
+    "id": "0acd7ff5817d29839b40197f7a4b600b7fba24e4",
+    "rank": 10,
+    "cosine": 0.6288427710533142,
+    "degree": 171
+   },
+   {
+    "title": "Transformer in Transformer",
+    "year": 2021,
+    "id": "0ae67202f0584afccefa770865d14a46655d2975",
+    "rank": 16,
+    "cosine": 0.6799060106277466,
+    "degree": 207
+   },
+   {
+    "title": "Vision Transformer with Deformable Attention",
+    "year": 2022,
+    "id": "e5cb26148791b57bfd36aa26ce2401e231d01b57",
+    "rank": 12,
+    "cosine": 0.6385434865951538,
+    "degree": 102
+   },
+   {
+    "title": "Gated Linear Attention Transformers with Hardware-Efficient Training",
+    "year": 2024,
+    "id": "62b18cc55dcc7ffe52c28e1086aee893b7bc4334",
+    "rank": 36,
+    "cosine": 0.5777488946914673,
+    "degree": 156
+   },
+   {
+    "title": "Neighborhood Attention Transformer",
+    "year": 2023,
+    "id": "ad7bcec33f5206d4f28687a6a5a950de67010651",
+    "rank": 23,
+    "cosine": 0.6000474691390991,
+    "degree": 100
+   },
+   {
+    "title": "Activating More Pixels in Image Super-Resolution Transformer",
+    "year": 2023,
+    "id": "2bbffec6395d3a8f81f5fe9137f7e078bd0f0336",
+    "rank": 41,
+    "cosine": 0.6187293529510498,
+    "degree": 145
+   },
+   {
+    "title": "Pale Transformer: A General Vision Transformer Backbone with Pale-Shaped Attention",
+    "year": 2022,
+    "id": "2a4024163826151303aa0bbb18320b8a67167794",
+    "rank": 2,
+    "cosine": 0.6714562177658081,
+    "degree": 12
+   },
+   {
+    "title": "Demystify Mamba in Vision: A Linear Attention Perspective",
+    "year": 2024,
+    "id": "7cd11b9f4502669b27794b222a03bbd741912015",
+    "rank": 9,
+    "cosine": 0.6645160913467407,
+    "degree": 42
+   },
+   {
+    "title": "Improving Transformers with Probabilistic Attention Keys",
+    "year": 2022,
+    "id": "48af9b314181b04edcc0b7224ffe4689036b755f",
+    "rank": 4,
+    "cosine": 0.6597435474395752,
+    "degree": 16
+   },
+   {
+    "title": "Long-Short Transformer: Efficient Transformers for Language and Vision",
+    "year": 2021,
+    "id": "1a883522f3c0051d70be1f8cbdb8989a77395006",
+    "rank": 8,
+    "cosine": 0.6521333456039429,
+    "degree": 38
+   },
+   {
+    "title": "Point Transformer V2: Grouped Vector Attention and Partition-based Pooling",
+    "year": 2022,
+    "id": "71a1503732902d925993e09d8af9f209932ba978",
+    "rank": 72,
+    "cosine": 0.4469257593154907,
+    "degree": 146
+   },
+   {
+    "title": "Voxel Transformer for 3D Object Detection",
+    "year": 2021,
+    "id": "813b03e123d448d53d93a087a2d34a04dfe70c5c",
+    "rank": 64,
+    "cosine": 0.5251322984695435,
+    "degree": 120
+   },
+   {
+    "title": "Improving Transformer Optimization Through Better Initialization",
+    "year": 2020,
+    "id": "e00484961fb2f30d2d48a5f9853fa3ebab140cac",
+    "rank": 21,
+    "cosine": 0.618360698223114,
+    "degree": 50
+   },
+   {
+    "title": "Stable, Fast and Accurate: Kernelized Attention with Relative Positional Encoding",
+    "year": 2021,
+    "id": "0d508600d77d8a7e6a655cdb6d139779732f649f",
+    "rank": 13,
+    "cosine": 0.6423651576042175,
+    "degree": 26
+   }
+  ],
+  "750-max-1": [
+   {
+    "title": "FLatten Transformer: Vision Transformer using Focused Linear Attention",
+    "year": 2023,
+    "id": "131ba9932572c92155874db93626cf299659254e",
+    "rank": 3,
+    "cosine": 0.6739724278450012,
+    "degree": 68
+   },
+   {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "year": 2021,
+    "id": "268d347e8a55b5eb82fb5e7d2f800e33c75ab18a",
+    "rank": 107,
+    "cosine": 0.6179438829421997,
+    "degree": 8691
+   },
+   {
+    "title": "Pale Transformer: A General Vision Transformer Backbone with Pale-Shaped Attention",
+    "year": 2022,
+    "id": "2a4024163826151303aa0bbb18320b8a67167794",
+    "rank": 2,
+    "cosine": 0.6714562177658081,
+    "degree": 12
+   },
+   {
+    "title": "Transformer Interpretability Beyond Attention Visualization",
+    "year": 2021,
+    "id": "0acd7ff5817d29839b40197f7a4b600b7fba24e4",
+    "rank": 10,
+    "cosine": 0.6288427710533142,
+    "degree": 171
+   },
+   {
+    "title": "Improving Transformers with Probabilistic Attention Keys",
+    "year": 2022,
+    "id": "48af9b314181b04edcc0b7224ffe4689036b755f",
+    "rank": 4,
+    "cosine": 0.6597435474395752,
+    "degree": 16
+   },
+   {
+    "title": "Transformer in Transformer",
+    "year": 2021,
+    "id": "0ae67202f0584afccefa770865d14a46655d2975",
+    "rank": 16,
+    "cosine": 0.6799060106277466,
+    "degree": 207
+   },
+   {
+    "title": "Vision Transformer with Deformable Attention",
+    "year": 2022,
+    "id": "e5cb26148791b57bfd36aa26ce2401e231d01b57",
+    "rank": 12,
+    "cosine": 0.6385434865951538,
+    "degree": 102
+   },
+   {
+    "title": "Spectral Conditioning of Attention Improves Transformer Performance",
+    "year": 2025,
+    "id": "97ed18b9f4197d71ad7a6bc4dade4f69b15cd139",
+    "rank": 1,
+    "cosine": 0.7195088267326355,
+    "degree": 3
+   },
+   {
+    "title": "Long-Short Transformer: Efficient Transformers for Language and Vision",
+    "year": 2021,
+    "id": "1a883522f3c0051d70be1f8cbdb8989a77395006",
+    "rank": 8,
+    "cosine": 0.6521333456039429,
+    "degree": 38
+   },
+   {
+    "title": "Demystify Mamba in Vision: A Linear Attention Perspective",
+    "year": 2024,
+    "id": "7cd11b9f4502669b27794b222a03bbd741912015",
+    "rank": 9,
+    "cosine": 0.6645160913467407,
+    "degree": 42
+   },
+   {
+    "title": "Attention is All you Need",
+    "year": 2017,
+    "id": "204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+    "rank": 699,
+    "cosine": 0.5013980269432068,
+    "degree": 13849
+   },
+   {
+    "title": "What Can Transformer Learn with Varying Depth? Case Studies on Sequence Learning Tasks",
+    "year": 2024,
+    "id": "ebbd118d7f6383f8a08eb6ea6fbfd24a19639505",
+    "rank": 5,
+    "cosine": 0.6348974704742432,
+    "degree": 10
+   },
+   {
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "year": 2021,
+    "id": "c8b25fab5608c3e033d34b4483ec47e68ba109b7",
+    "rank": 231,
+    "cosine": 0.5842908620834351,
+    "degree": 3771
+   },
+   {
+    "title": "Neighborhood Attention Transformer",
+    "year": 2023,
+    "id": "ad7bcec33f5206d4f28687a6a5a950de67010651",
+    "rank": 23,
+    "cosine": 0.6000474691390991,
+    "degree": 100
+   },
+   {
+    "title": "Gated Linear Attention Transformers with Hardware-Efficient Training",
+    "year": 2024,
+    "id": "62b18cc55dcc7ffe52c28e1086aee893b7bc4334",
+    "rank": 36,
+    "cosine": 0.5777488946914673,
+    "degree": 156
+   }
+  ],
+  "1500-local-2": [
+   {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "year": 2021,
+    "id": "268d347e8a55b5eb82fb5e7d2f800e33c75ab18a",
+    "rank": 107,
+    "cosine": 0.6179438829421997,
+    "degree": 8691
+   },
+   {
+    "title": "Attention is All you Need",
+    "year": 2017,
+    "id": "204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+    "rank": 699,
+    "cosine": 0.5013980269432068,
+    "degree": 13849
+   },
+   {
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "year": 2021,
+    "id": "c8b25fab5608c3e033d34b4483ec47e68ba109b7",
+    "rank": 231,
+    "cosine": 0.5842908620834351,
+    "degree": 3771
+   },
+   {
+    "title": "FLatten Transformer: Vision Transformer using Focused Linear Attention",
+    "year": 2023,
+    "id": "131ba9932572c92155874db93626cf299659254e",
+    "rank": 3,
+    "cosine": 0.6739724278450012,
+    "degree": 68
+   },
+   {
+    "title": "Transformer Interpretability Beyond Attention Visualization",
+    "year": 2021,
+    "id": "0acd7ff5817d29839b40197f7a4b600b7fba24e4",
+    "rank": 10,
+    "cosine": 0.6288427710533142,
+    "degree": 171
+   },
+   {
+    "title": "Transformer in Transformer",
+    "year": 2021,
+    "id": "0ae67202f0584afccefa770865d14a46655d2975",
+    "rank": 16,
+    "cosine": 0.6799060106277466,
+    "degree": 207
+   },
+   {
+    "title": "Training data-efficient image transformers & distillation through attention",
+    "year": 2021,
+    "id": "ad7ddcc14984caae308c397f1a589aae75d4ab71",
+    "rank": 291,
+    "cosine": 0.5683144330978394,
+    "degree": 1622
+   },
+   {
+    "title": "Vision Transformer with Deformable Attention",
+    "year": 2022,
+    "id": "e5cb26148791b57bfd36aa26ce2401e231d01b57",
+    "rank": 12,
+    "cosine": 0.6385434865951538,
+    "degree": 102
+   },
+   {
+    "title": "Deformable DETR: Deformable Transformers for End-to-End Object Detection",
+    "year": 2021,
+    "id": "39ca8f8ff28cc640e3b41a6bd7814ab85c586504",
+    "rank": 416,
+    "cosine": 0.5543983578681946,
+    "degree": 1290
+   },
+   {
+    "title": "Scaling Vision Transformers",
+    "year": 2022,
+    "id": "2a805d0e1b067444a554c5169d189fa1f649f411",
+    "rank": 147,
+    "cosine": 0.6115978956222534,
+    "degree": 439
+   },
+   {
+    "title": "Gated Linear Attention Transformers with Hardware-Efficient Training",
+    "year": 2024,
+    "id": "62b18cc55dcc7ffe52c28e1086aee893b7bc4334",
+    "rank": 36,
+    "cosine": 0.5777488946914673,
+    "degree": 156
+   },
+   {
+    "title": "Neighborhood Attention Transformer",
+    "year": 2023,
+    "id": "ad7bcec33f5206d4f28687a6a5a950de67010651",
+    "rank": 23,
+    "cosine": 0.6000474691390991,
+    "degree": 100
+   },
+   {
+    "title": "Pale Transformer: A General Vision Transformer Backbone with Pale-Shaped Attention",
+    "year": 2022,
+    "id": "2a4024163826151303aa0bbb18320b8a67167794",
+    "rank": 2,
+    "cosine": 0.6714562177658081,
+    "degree": 12
+   },
+   {
+    "title": "Masked-attention Mask Transformer for Universal Image Segmentation",
+    "year": 2022,
+    "id": "658a017302d29e4acf4ca789cb5d9f27983717ff",
+    "rank": 459,
+    "cosine": 0.48132580518722534,
+    "degree": 933
+   },
+   {
+    "title": "Activating More Pixels in Image Super-Resolution Transformer",
+    "year": 2023,
+    "id": "2bbffec6395d3a8f81f5fe9137f7e078bd0f0336",
+    "rank": 41,
+    "cosine": 0.6187293529510498,
+    "degree": 145
+   }
+  ],
+  "branch5": [
+   {
+    "title": "FLatten Transformer: Vision Transformer using Focused Linear Attention",
+    "year": 2023,
+    "id": "131ba9932572c92155874db93626cf299659254e",
+    "rank": 3,
+    "cosine": 0.6739724278450012,
+    "degree": 68
+   },
+   {
+    "title": "Improving Transformers with Probabilistic Attention Keys",
+    "year": 2022,
+    "id": "48af9b314181b04edcc0b7224ffe4689036b755f",
+    "rank": 4,
+    "cosine": 0.6597435474395752,
+    "degree": 16
+   },
+   {
+    "title": "Spectral Conditioning of Attention Improves Transformer Performance",
+    "year": 2025,
+    "id": "97ed18b9f4197d71ad7a6bc4dade4f69b15cd139",
+    "rank": 1,
+    "cosine": 0.7195088267326355,
+    "degree": 3
+   },
+   {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "year": 2021,
+    "id": "268d347e8a55b5eb82fb5e7d2f800e33c75ab18a",
+    "rank": 107,
+    "cosine": 0.6179438829421997,
+    "degree": 8691
+   },
+   {
+    "title": "Pale Transformer: A General Vision Transformer Backbone with Pale-Shaped Attention",
+    "year": 2022,
+    "id": "2a4024163826151303aa0bbb18320b8a67167794",
+    "rank": 2,
+    "cosine": 0.6714562177658081,
+    "degree": 12
+   },
+   {
+    "title": "Transformer Interpretability Beyond Attention Visualization",
+    "year": 2021,
+    "id": "0acd7ff5817d29839b40197f7a4b600b7fba24e4",
+    "rank": 10,
+    "cosine": 0.6288427710533142,
+    "degree": 171
+   },
+   {
+    "title": "Activating More Pixels in Image Super-Resolution Transformer",
+    "year": 2023,
+    "id": "2bbffec6395d3a8f81f5fe9137f7e078bd0f0336",
+    "rank": 41,
+    "cosine": 0.6187293529510498,
+    "degree": 145
+   },
+   {
+    "title": "Transformer in Transformer",
+    "year": 2021,
+    "id": "0ae67202f0584afccefa770865d14a46655d2975",
+    "rank": 16,
+    "cosine": 0.6799060106277466,
+    "degree": 207
+   },
+   {
+    "title": "Transformer Tracking with Cyclic Shifting Window Attention",
+    "year": 2022,
+    "id": "24de23963bec39fe0e39612e2cacb76c83d66f93",
+    "rank": 19,
+    "cosine": 0.6066492199897766,
+    "degree": 33
+   },
+   {
+    "title": "Vision Transformer with Deformable Attention",
+    "year": 2022,
+    "id": "e5cb26148791b57bfd36aa26ce2401e231d01b57",
+    "rank": 12,
+    "cosine": 0.6385434865951538,
+    "degree": 102
+   },
+   {
+    "title": "Long-Short Transformer: Efficient Transformers for Language and Vision",
+    "year": 2021,
+    "id": "1a883522f3c0051d70be1f8cbdb8989a77395006",
+    "rank": 8,
+    "cosine": 0.6521333456039429,
+    "degree": 38
+   },
+   {
+    "title": "Demystify Mamba in Vision: A Linear Attention Perspective",
+    "year": 2024,
+    "id": "7cd11b9f4502669b27794b222a03bbd741912015",
+    "rank": 9,
+    "cosine": 0.6645160913467407,
+    "degree": 42
+   },
+   {
+    "title": "Attention is All you Need",
+    "year": 2017,
+    "id": "204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+    "rank": 699,
+    "cosine": 0.5013980269432068,
+    "degree": 13849
+   },
+   {
+    "title": "What Can Transformer Learn with Varying Depth? Case Studies on Sequence Learning Tasks",
+    "year": 2024,
+    "id": "ebbd118d7f6383f8a08eb6ea6fbfd24a19639505",
+    "rank": 5,
+    "cosine": 0.6348974704742432,
+    "degree": 10
+   },
+   {
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "year": 2021,
+    "id": "c8b25fab5608c3e033d34b4483ec47e68ba109b7",
+    "rank": 231,
+    "cosine": 0.5842908620834351,
+    "degree": 3771
+   }
+  ],
+  "branch3": [
+   {
+    "title": "FLatten Transformer: Vision Transformer using Focused Linear Attention",
+    "year": 2023,
+    "id": "131ba9932572c92155874db93626cf299659254e",
+    "rank": 3,
+    "cosine": 0.6739724278450012,
+    "degree": 68
+   },
+   {
+    "title": "Transformer Interpretability Beyond Attention Visualization",
+    "year": 2021,
+    "id": "0acd7ff5817d29839b40197f7a4b600b7fba24e4",
+    "rank": 10,
+    "cosine": 0.6288427710533142,
+    "degree": 171
+   },
+   {
+    "title": "Activating More Pixels in Image Super-Resolution Transformer",
+    "year": 2023,
+    "id": "2bbffec6395d3a8f81f5fe9137f7e078bd0f0336",
+    "rank": 41,
+    "cosine": 0.6187293529510498,
+    "degree": 145
+   },
+   {
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "year": 2021,
+    "id": "268d347e8a55b5eb82fb5e7d2f800e33c75ab18a",
+    "rank": 107,
+    "cosine": 0.6179438829421997,
+    "degree": 8691
+   },
+   {
+    "title": "Pale Transformer: A General Vision Transformer Backbone with Pale-Shaped Attention",
+    "year": 2022,
+    "id": "2a4024163826151303aa0bbb18320b8a67167794",
+    "rank": 2,
+    "cosine": 0.6714562177658081,
+    "degree": 12
+   },
+   {
+    "title": "Improving Transformers with Probabilistic Attention Keys",
+    "year": 2022,
+    "id": "48af9b314181b04edcc0b7224ffe4689036b755f",
+    "rank": 4,
+    "cosine": 0.6597435474395752,
+    "degree": 16
+   },
+   {
+    "title": "Transformer in Transformer",
+    "year": 2021,
+    "id": "0ae67202f0584afccefa770865d14a46655d2975",
+    "rank": 16,
+    "cosine": 0.6799060106277466,
+    "degree": 207
+   },
+   {
+    "title": "Vision Transformer with Deformable Attention",
+    "year": 2022,
+    "id": "e5cb26148791b57bfd36aa26ce2401e231d01b57",
+    "rank": 12,
+    "cosine": 0.6385434865951538,
+    "degree": 102
+   },
+   {
+    "title": "Spectral Conditioning of Attention Improves Transformer Performance",
+    "year": 2025,
+    "id": "97ed18b9f4197d71ad7a6bc4dade4f69b15cd139",
+    "rank": 1,
+    "cosine": 0.7195088267326355,
+    "degree": 3
+   },
+   {
+    "title": "Long-Short Transformer: Efficient Transformers for Language and Vision",
+    "year": 2021,
+    "id": "1a883522f3c0051d70be1f8cbdb8989a77395006",
+    "rank": 8,
+    "cosine": 0.6521333456039429,
+    "degree": 38
+   },
+   {
+    "title": "Demystify Mamba in Vision: A Linear Attention Perspective",
+    "year": 2024,
+    "id": "7cd11b9f4502669b27794b222a03bbd741912015",
+    "rank": 9,
+    "cosine": 0.6645160913467407,
+    "degree": 42
+   },
+   {
+    "title": "Attention is All you Need",
+    "year": 2017,
+    "id": "204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+    "rank": 699,
+    "cosine": 0.5013980269432068,
+    "degree": 13849
+   },
+   {
+    "title": "What Can Transformer Learn with Varying Depth? Case Studies on Sequence Learning Tasks",
+    "year": 2024,
+    "id": "ebbd118d7f6383f8a08eb6ea6fbfd24a19639505",
+    "rank": 5,
+    "cosine": 0.6348974704742432,
+    "degree": 10
+   },
+   {
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "year": 2021,
+    "id": "c8b25fab5608c3e033d34b4483ec47e68ba109b7",
+    "rank": 231,
+    "cosine": 0.5842908620834351,
+    "degree": 3771
+   },
+   {
+    "title": "Neighborhood Attention Transformer",
+    "year": 2023,
+    "id": "ad7bcec33f5206d4f28687a6a5a950de67010651",
+    "rank": 23,
+    "cosine": 0.6000474691390991,
+    "degree": 100
+   }
+  ],
+  "same-pool-text": [
+   {
+    "title": "Spectral Conditioning of Attention Improves Transformer Performance",
+    "year": 2025,
+    "id": "97ed18b9f4197d71ad7a6bc4dade4f69b15cd139",
+    "rank": 1,
+    "cosine": 0.7195088267326355,
+    "degree": 3
+   },
+   {
+    "title": "Pale Transformer: A General Vision Transformer Backbone with Pale-Shaped Attention",
+    "year": 2022,
+    "id": "2a4024163826151303aa0bbb18320b8a67167794",
+    "rank": 2,
+    "cosine": 0.6714562177658081,
+    "degree": 12
+   },
+   {
+    "title": "FLatten Transformer: Vision Transformer using Focused Linear Attention",
+    "year": 2023,
+    "id": "131ba9932572c92155874db93626cf299659254e",
+    "rank": 3,
+    "cosine": 0.6739724278450012,
+    "degree": 68
+   },
+   {
+    "title": "Improving Transformers with Probabilistic Attention Keys",
+    "year": 2022,
+    "id": "48af9b314181b04edcc0b7224ffe4689036b755f",
+    "rank": 4,
+    "cosine": 0.6597435474395752,
+    "degree": 16
+   },
+   {
+    "title": "What Can Transformer Learn with Varying Depth? Case Studies on Sequence Learning Tasks",
+    "year": 2024,
+    "id": "ebbd118d7f6383f8a08eb6ea6fbfd24a19639505",
+    "rank": 5,
+    "cosine": 0.6348974704742432,
+    "degree": 10
+   },
+   {
+    "title": "S2WAT: Image Style Transfer via Hierarchical Vision Transformer using Strips Window Attention",
+    "year": 2024,
+    "id": "8dffef96cd2cea28d7c1312d966992991e93d9b8",
+    "rank": 6,
+    "cosine": 0.6422193646430969,
+    "degree": 5
+   },
+   {
+    "title": "Differential Transformer",
+    "year": 2025,
+    "id": "483d7ee601ee95bfe80e6924560473bf76072173",
+    "rank": 7,
+    "cosine": 0.6071815490722656,
+    "degree": 0
+   },
+   {
+    "title": "Long-Short Transformer: Efficient Transformers for Language and Vision",
+    "year": 2021,
+    "id": "1a883522f3c0051d70be1f8cbdb8989a77395006",
+    "rank": 8,
+    "cosine": 0.6521333456039429,
+    "degree": 38
+   },
+   {
+    "title": "Demystify Mamba in Vision: A Linear Attention Perspective",
+    "year": 2024,
+    "id": "7cd11b9f4502669b27794b222a03bbd741912015",
+    "rank": 9,
+    "cosine": 0.6645160913467407,
+    "degree": 42
+   },
+   {
+    "title": "Transformer Interpretability Beyond Attention Visualization",
+    "year": 2021,
+    "id": "0acd7ff5817d29839b40197f7a4b600b7fba24e4",
+    "rank": 10,
+    "cosine": 0.6288427710533142,
+    "degree": 171
+   },
+   {
+    "title": "Linear Log-Normal Attention with Unbiased Concentration",
+    "year": 2024,
+    "id": "e10ee483325f590b1e139dfafdb03edeb2e1766a",
+    "rank": 11,
+    "cosine": 0.6730128526687622,
+    "degree": 3
+   },
+   {
+    "title": "Vision Transformer with Deformable Attention",
+    "year": 2022,
+    "id": "e5cb26148791b57bfd36aa26ce2401e231d01b57",
+    "rank": 12,
+    "cosine": 0.6385434865951538,
+    "degree": 102
+   },
+   {
+    "title": "Stable, Fast and Accurate: Kernelized Attention with Relative Positional Encoding",
+    "year": 2021,
+    "id": "0d508600d77d8a7e6a655cdb6d139779732f649f",
+    "rank": 13,
+    "cosine": 0.6423651576042175,
+    "degree": 26
+   },
+   {
+    "title": "Forgetting Transformer: Softmax Attention with a Forget Gate",
+    "year": 2025,
+    "id": "b33c14de27361872b6974fb4eb4f50092e9a3698",
+    "rank": 14,
+    "cosine": 0.6001116037368774,
+    "degree": 15
+   },
+   {
+    "title": "Understanding Differential Transformer Unchains Pretrained Self-Attentions",
+    "year": 2025,
+    "id": "b24cf10e60ed3d57b57d7958bb3e9e5c7e348121",
+    "rank": 15,
+    "cosine": 0.5898482799530029,
+    "degree": 0
+   }
+  ]
+ },
+ "positions": {
+  "75-local-2": [
+   {
+    "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+    "year": 2023,
+    "id": "6f6e2e0311589a9af045f6acd00b7dee6d19fce4",
+    "rank": 1,
+    "cosine": 0.6263387203216553,
+    "degree": 104
+   },
+   {
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "year": 2022,
+    "id": "9ca329408813d209b1dcb36936f7f9cba82506bd",
+    "rank": 9,
+    "cosine": 0.5179886817932129,
+    "degree": 275
+   },
+   {
+    "title": "Are Transformers universal approximators of sequence-to-sequence functions?",
+    "year": 2020,
+    "id": "509b4661ed74a24c2ffdbf131f9e1c6a1783752d",
+    "rank": 37,
+    "cosine": 0.5512542128562927,
+    "degree": 148
+   },
+   {
+    "title": "RIFLEx: A Free Lunch for Length Extrapolation in Video Diffusion Transformers",
+    "year": 2025,
+    "id": "558a8f3ca2f8c79b283b128f45e49e8923a45c84",
+    "rank": 3,
+    "cosine": 0.5498120784759521,
+    "degree": 24
+   },
+   {
+    "title": "Rotary Position Embedding for Vision Transformer",
+    "year": 2024,
+    "id": "6b597704044b71cbf5c224a441eb5d803445ac1c",
+    "rank": 24,
+    "cosine": 0.5025457739830017,
+    "degree": 80
+   },
+   {
+    "title": "Scaling Laws of RoPE-based Extrapolation",
+    "year": 2024,
+    "id": "539fadfb615ef84c240f4741061c44eeda540091",
+    "rank": 15,
+    "cosine": 0.523176908493042,
+    "degree": 49
+   },
+   {
+    "title": "A Formal Framework for Understanding Length Generalization in Transformers",
+    "year": 2025,
+    "id": "ef8d19af9ad288537869562cb26bf2b72dec044c",
+    "rank": 8,
+    "cosine": 0.5528856515884399,
+    "degree": 17
+   },
+   {
+    "title": "DAPE: Data-Adaptive Positional Encoding for Length Extrapolation",
+    "year": 2024,
+    "id": "77f6f70da3aaa9da0e6da8288a206539e30a07be",
+    "rank": 5,
+    "cosine": 0.5627465844154358,
+    "degree": 11
+   },
+   {
+    "title": "CLEX: Continuous Length Extrapolation for Large Language Models",
+    "year": 2024,
+    "id": "a54761081c2b001c057fb6e1ea9a48058d5aa5e0",
+    "rank": 11,
+    "cosine": 0.5682217478752136,
+    "degree": 18
+   },
+   {
+    "title": "Chain of Thought Empowers Transformers to Solve Inherently Serial Problems",
+    "year": 2024,
+    "id": "5a20aa49b81b4e14fdb36814e557b3da60259ce9",
+    "rank": 64,
+    "cosine": 0.5207700729370117,
+    "degree": 80
+   },
+   {
+    "title": "CAPE: Encoding Relative Positions with Continuous Augmented Positional Embeddings",
+    "year": 2021,
+    "id": "7509c66a666e2e3f14bc8676b969b945ee6e136f",
+    "rank": 10,
+    "cosine": 0.5321522951126099,
+    "degree": 15
+   },
+   {
+    "title": "What Algorithms can Transformers Learn? A Study in Length Generalization",
+    "year": 2024,
+    "id": "1ec3a3ff77cb4b424499b3805ecc90182ecd8f8b",
+    "rank": 66,
+    "cosine": 0.4912198781967163,
+    "degree": 69
+   },
+   {
+    "title": "KERPLE: Kernelized Relative Positional Embedding for Length Extrapolation",
+    "year": 2022,
+    "id": "d6c5aab433d9871cabc01ffb1e5e1ea89141155b",
+    "rank": 25,
+    "cosine": 0.40561652183532715,
+    "degree": 34
+   },
+   {
+    "title": "Looped Transformers for Length Generalization",
+    "year": 2025,
+    "id": "348a2796a09c0fe3c11472b707a47eb3341dc5d9",
+    "rank": 18,
+    "cosine": 0.5558478832244873,
+    "degree": 24
+   },
+   {
+    "title": "Your Transformer May Not be as Powerful as You Expect",
+    "year": 2022,
+    "id": "746a9b434d05b47beb1bd6a96f4d5c89d9d8bd0a",
+    "rank": 20,
+    "cosine": 0.5689257383346558,
+    "degree": 22
+   }
+  ],
+  "750-max-1": [
+   {
+    "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+    "year": 2023,
+    "id": "6f6e2e0311589a9af045f6acd00b7dee6d19fce4",
+    "rank": 1,
+    "cosine": 0.6263387203216553,
+    "degree": 104
+   },
+   {
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "year": 2022,
+    "id": "9ca329408813d209b1dcb36936f7f9cba82506bd",
+    "rank": 9,
+    "cosine": 0.5179886817932129,
+    "degree": 275
+   },
+   {
+    "title": "RIFLEx: A Free Lunch for Length Extrapolation in Video Diffusion Transformers",
+    "year": 2025,
+    "id": "558a8f3ca2f8c79b283b128f45e49e8923a45c84",
+    "rank": 3,
+    "cosine": 0.5498120784759521,
+    "degree": 24
+   },
+   {
+    "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+    "year": 2020,
+    "id": "6f68e1bb253925d8431588555d3010419f322e04",
+    "rank": 94,
+    "cosine": 0.4700716733932495,
+    "degree": 631
+   },
+   {
+    "title": "DAPE: Data-Adaptive Positional Encoding for Length Extrapolation",
+    "year": 2024,
+    "id": "77f6f70da3aaa9da0e6da8288a206539e30a07be",
+    "rank": 5,
+    "cosine": 0.5627465844154358,
+    "degree": 11
+   },
+   {
+    "title": "Scaling Laws of RoPE-based Extrapolation",
+    "year": 2024,
+    "id": "539fadfb615ef84c240f4741061c44eeda540091",
+    "rank": 15,
+    "cosine": 0.523176908493042,
+    "degree": 49
+   },
+   {
+    "title": "Are Transformers universal approximators of sequence-to-sequence functions?",
+    "year": 2020,
+    "id": "509b4661ed74a24c2ffdbf131f9e1c6a1783752d",
+    "rank": 37,
+    "cosine": 0.5512542128562927,
+    "degree": 148
+   },
+   {
+    "title": "A Formal Framework for Understanding Length Generalization in Transformers",
+    "year": 2025,
+    "id": "ef8d19af9ad288537869562cb26bf2b72dec044c",
+    "rank": 8,
+    "cosine": 0.5528856515884399,
+    "degree": 17
+   },
+   {
+    "title": "Rotary Position Embedding for Vision Transformer",
+    "year": 2024,
+    "id": "6b597704044b71cbf5c224a441eb5d803445ac1c",
+    "rank": 24,
+    "cosine": 0.5025457739830017,
+    "degree": 80
+   },
+   {
+    "title": "CLEX: Continuous Length Extrapolation for Large Language Models",
+    "year": 2024,
+    "id": "a54761081c2b001c057fb6e1ea9a48058d5aa5e0",
+    "rank": 11,
+    "cosine": 0.5682217478752136,
+    "degree": 18
+   },
+   {
+    "title": "CAPE: Encoding Relative Positions with Continuous Augmented Positional Embeddings",
+    "year": 2021,
+    "id": "7509c66a666e2e3f14bc8676b969b945ee6e136f",
+    "rank": 10,
+    "cosine": 0.5321522951126099,
+    "degree": 15
+   },
+   {
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "year": 2022,
+    "id": "87c5b281fa43e6f27191b20a8dd694eda1126336",
+    "rank": 343,
+    "cosine": 0.1427495777606964,
+    "degree": 888
+   },
+   {
+    "title": "Exploring Transformer Extrapolation",
+    "year": 2024,
+    "id": "2f0203386f3dcbffb47c9f7fe2d19d373d9dda2f",
+    "rank": 2,
+    "cosine": 0.5951890349388123,
+    "degree": 4
+   },
+   {
+    "title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+    "year": 2021,
+    "id": "e3d7778a47c6cab4ea1ef3ee9d19ec1510c15c60",
+    "rank": 326,
+    "cosine": 0.3335532546043396,
+    "degree": 790
+   },
+   {
+    "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+    "year": 2024,
+    "id": "819bbdc2dac9e13d9ca3e2508a6e063186ce5e40",
+    "rank": 79,
+    "cosine": 0.4670153856277466,
+    "degree": 173
+   }
+  ],
+  "1500-local-2": [
+   {
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "year": 2022,
+    "id": "9ca329408813d209b1dcb36936f7f9cba82506bd",
+    "rank": 9,
+    "cosine": 0.5179886817932129,
+    "degree": 275
+   },
+   {
+    "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+    "year": 2023,
+    "id": "6f6e2e0311589a9af045f6acd00b7dee6d19fce4",
+    "rank": 1,
+    "cosine": 0.6263387203216553,
+    "degree": 104
+   },
+   {
+    "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+    "year": 2020,
+    "id": "6f68e1bb253925d8431588555d3010419f322e04",
+    "rank": 94,
+    "cosine": 0.4700716733932495,
+    "degree": 631
+   },
+   {
+    "title": "Taming Transformers for High-Resolution Image Synthesis",
+    "year": 2021,
+    "id": "47f7ec3d0a5e6e83b6768ece35206a94dc81919c",
+    "rank": 880,
+    "cosine": 0.39415526390075684,
+    "degree": 1403
+   },
+   {
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "year": 2022,
+    "id": "87c5b281fa43e6f27191b20a8dd694eda1126336",
+    "rank": 343,
+    "cosine": 0.1427495777606964,
+    "degree": 888
+   },
+   {
+    "title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+    "year": 2021,
+    "id": "e3d7778a47c6cab4ea1ef3ee9d19ec1510c15c60",
+    "rank": 326,
+    "cosine": 0.3335532546043396,
+    "degree": 790
+   },
+   {
+    "title": "Spatial Transformer Networks",
+    "year": 2015,
+    "id": "dbb6ded623159c867fbeca0772db7b2eb9489523",
+    "rank": 727,
+    "cosine": 0.42199113965034485,
+    "degree": 965
+   },
+   {
+    "title": "Reformer: The Efficient Transformer",
+    "year": 2020,
+    "id": "055fd6a9f7293269f1b22c1470e63bd02d8d9500",
+    "rank": 229,
+    "cosine": 0.4554353952407837,
+    "degree": 495
+   },
+   {
+    "title": "Are Transformers universal approximators of sequence-to-sequence functions?",
+    "year": 2020,
+    "id": "509b4661ed74a24c2ffdbf131f9e1c6a1783752d",
+    "rank": 37,
+    "cosine": 0.5512542128562927,
+    "degree": 148
+   },
+   {
+    "title": "Efficiently Modeling Long Sequences with Structured State Spaces",
+    "year": 2022,
+    "id": "ac2618b2ce5cdcf86f9371bcca98bc5e37e46f51",
+    "rank": 549,
+    "cosine": 0.41623520851135254,
+    "degree": 605
+   },
+   {
+    "title": "MaskGIT: Masked Generative Image Transformer",
+    "year": 2022,
+    "id": "7c597874535c1537d7ddff3b3723015b4dc79d30",
+    "rank": 782,
+    "cosine": 0.34389591217041016,
+    "degree": 553
+   },
+   {
+    "title": "RIFLEx: A Free Lunch for Length Extrapolation in Video Diffusion Transformers",
+    "year": 2025,
+    "id": "558a8f3ca2f8c79b283b128f45e49e8923a45c84",
+    "rank": 3,
+    "cosine": 0.5498120784759521,
+    "degree": 24
+   },
+   {
+    "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+    "year": 2024,
+    "id": "819bbdc2dac9e13d9ca3e2508a6e063186ce5e40",
+    "rank": 79,
+    "cosine": 0.4670153856277466,
+    "degree": 173
+   },
+   {
+    "title": "Long Range Arena: A Benchmark for Efficient Transformers",
+    "year": 2021,
+    "id": "7e9ff94476f41041c75e253e84f487db00e9c861",
+    "rank": 130,
+    "cosine": 0.5009418725967407,
+    "degree": 226
+   },
+   {
+    "title": "Rotary Position Embedding for Vision Transformer",
+    "year": 2024,
+    "id": "6b597704044b71cbf5c224a441eb5d803445ac1c",
+    "rank": 24,
+    "cosine": 0.5025457739830017,
+    "degree": 80
+   }
+  ],
+  "branch5": [
+   {
+    "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+    "year": 2023,
+    "id": "6f6e2e0311589a9af045f6acd00b7dee6d19fce4",
+    "rank": 1,
+    "cosine": 0.6263387203216553,
+    "degree": 104
+   },
+   {
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "year": 2022,
+    "id": "9ca329408813d209b1dcb36936f7f9cba82506bd",
+    "rank": 9,
+    "cosine": 0.5179886817932129,
+    "degree": 275
+   },
+   {
+    "title": "RIFLEx: A Free Lunch for Length Extrapolation in Video Diffusion Transformers",
+    "year": 2025,
+    "id": "558a8f3ca2f8c79b283b128f45e49e8923a45c84",
+    "rank": 3,
+    "cosine": 0.5498120784759521,
+    "degree": 24
+   },
+   {
+    "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+    "year": 2020,
+    "id": "6f68e1bb253925d8431588555d3010419f322e04",
+    "rank": 94,
+    "cosine": 0.4700716733932495,
+    "degree": 631
+   },
+   {
+    "title": "DAPE: Data-Adaptive Positional Encoding for Length Extrapolation",
+    "year": 2024,
+    "id": "77f6f70da3aaa9da0e6da8288a206539e30a07be",
+    "rank": 5,
+    "cosine": 0.5627465844154358,
+    "degree": 11
+   },
+   {
+    "title": "Scaling Laws of RoPE-based Extrapolation",
+    "year": 2024,
+    "id": "539fadfb615ef84c240f4741061c44eeda540091",
+    "rank": 15,
+    "cosine": 0.523176908493042,
+    "degree": 49
+   },
+   {
+    "title": "Are Transformers universal approximators of sequence-to-sequence functions?",
+    "year": 2020,
+    "id": "509b4661ed74a24c2ffdbf131f9e1c6a1783752d",
+    "rank": 37,
+    "cosine": 0.5512542128562927,
+    "degree": 148
+   },
+   {
+    "title": "A Formal Framework for Understanding Length Generalization in Transformers",
+    "year": 2025,
+    "id": "ef8d19af9ad288537869562cb26bf2b72dec044c",
+    "rank": 8,
+    "cosine": 0.5528856515884399,
+    "degree": 17
+   },
+   {
+    "title": "Rotary Position Embedding for Vision Transformer",
+    "year": 2024,
+    "id": "6b597704044b71cbf5c224a441eb5d803445ac1c",
+    "rank": 24,
+    "cosine": 0.5025457739830017,
+    "degree": 80
+   },
+   {
+    "title": "Spline-Based Transformers",
+    "year": 2024,
+    "id": "e4b931a4b4eeeef89a41cbab937eef203c308f5b",
+    "rank": 4,
+    "cosine": 0.5635366439819336,
+    "degree": 1
+   },
+   {
+    "title": "CLEX: Continuous Length Extrapolation for Large Language Models",
+    "year": 2024,
+    "id": "a54761081c2b001c057fb6e1ea9a48058d5aa5e0",
+    "rank": 11,
+    "cosine": 0.5682217478752136,
+    "degree": 18
+   },
+   {
+    "title": "CAPE: Encoding Relative Positions with Continuous Augmented Positional Embeddings",
+    "year": 2021,
+    "id": "7509c66a666e2e3f14bc8676b969b945ee6e136f",
+    "rank": 10,
+    "cosine": 0.5321522951126099,
+    "degree": 15
+   },
+   {
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "year": 2022,
+    "id": "87c5b281fa43e6f27191b20a8dd694eda1126336",
+    "rank": 343,
+    "cosine": 0.1427495777606964,
+    "degree": 888
+   },
+   {
+    "title": "Exploring Transformer Extrapolation",
+    "year": 2024,
+    "id": "2f0203386f3dcbffb47c9f7fe2d19d373d9dda2f",
+    "rank": 2,
+    "cosine": 0.5951890349388123,
+    "degree": 4
+   },
+   {
+    "title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+    "year": 2021,
+    "id": "e3d7778a47c6cab4ea1ef3ee9d19ec1510c15c60",
+    "rank": 326,
+    "cosine": 0.3335532546043396,
+    "degree": 790
+   }
+  ],
+  "branch3": [
+   {
+    "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+    "year": 2023,
+    "id": "6f6e2e0311589a9af045f6acd00b7dee6d19fce4",
+    "rank": 1,
+    "cosine": 0.6263387203216553,
+    "degree": 104
+   },
+   {
+    "title": "RIFLEx: A Free Lunch for Length Extrapolation in Video Diffusion Transformers",
+    "year": 2025,
+    "id": "558a8f3ca2f8c79b283b128f45e49e8923a45c84",
+    "rank": 3,
+    "cosine": 0.5498120784759521,
+    "degree": 24
+   },
+   {
+    "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention",
+    "year": 2020,
+    "id": "6f68e1bb253925d8431588555d3010419f322e04",
+    "rank": 94,
+    "cosine": 0.4700716733932495,
+    "degree": 631
+   },
+   {
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "year": 2022,
+    "id": "9ca329408813d209b1dcb36936f7f9cba82506bd",
+    "rank": 9,
+    "cosine": 0.5179886817932129,
+    "degree": 275
+   },
+   {
+    "title": "DAPE: Data-Adaptive Positional Encoding for Length Extrapolation",
+    "year": 2024,
+    "id": "77f6f70da3aaa9da0e6da8288a206539e30a07be",
+    "rank": 5,
+    "cosine": 0.5627465844154358,
+    "degree": 11
+   },
+   {
+    "title": "Scaling Laws of RoPE-based Extrapolation",
+    "year": 2024,
+    "id": "539fadfb615ef84c240f4741061c44eeda540091",
+    "rank": 15,
+    "cosine": 0.523176908493042,
+    "degree": 49
+   },
+   {
+    "title": "Are Transformers universal approximators of sequence-to-sequence functions?",
+    "year": 2020,
+    "id": "509b4661ed74a24c2ffdbf131f9e1c6a1783752d",
+    "rank": 37,
+    "cosine": 0.5512542128562927,
+    "degree": 148
+   },
+   {
+    "title": "A Formal Framework for Understanding Length Generalization in Transformers",
+    "year": 2025,
+    "id": "ef8d19af9ad288537869562cb26bf2b72dec044c",
+    "rank": 8,
+    "cosine": 0.5528856515884399,
+    "degree": 17
+   },
+   {
+    "title": "Rotary Position Embedding for Vision Transformer",
+    "year": 2024,
+    "id": "6b597704044b71cbf5c224a441eb5d803445ac1c",
+    "rank": 24,
+    "cosine": 0.5025457739830017,
+    "degree": 80
+   },
+   {
+    "title": "CLEX: Continuous Length Extrapolation for Large Language Models",
+    "year": 2024,
+    "id": "a54761081c2b001c057fb6e1ea9a48058d5aa5e0",
+    "rank": 11,
+    "cosine": 0.5682217478752136,
+    "degree": 18
+   },
+   {
+    "title": "CAPE: Encoding Relative Positions with Continuous Augmented Positional Embeddings",
+    "year": 2021,
+    "id": "7509c66a666e2e3f14bc8676b969b945ee6e136f",
+    "rank": 10,
+    "cosine": 0.5321522951126099,
+    "degree": 15
+   },
+   {
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "year": 2022,
+    "id": "87c5b281fa43e6f27191b20a8dd694eda1126336",
+    "rank": 343,
+    "cosine": 0.1427495777606964,
+    "degree": 888
+   },
+   {
+    "title": "Exploring Transformer Extrapolation",
+    "year": 2024,
+    "id": "2f0203386f3dcbffb47c9f7fe2d19d373d9dda2f",
+    "rank": 2,
+    "cosine": 0.5951890349388123,
+    "degree": 4
+   },
+   {
+    "title": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+    "year": 2021,
+    "id": "e3d7778a47c6cab4ea1ef3ee9d19ec1510c15c60",
+    "rank": 326,
+    "cosine": 0.3335532546043396,
+    "degree": 790
+   },
+   {
+    "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+    "year": 2024,
+    "id": "819bbdc2dac9e13d9ca3e2508a6e063186ce5e40",
+    "rank": 79,
+    "cosine": 0.4670153856277466,
+    "degree": 173
+   }
+  ],
+  "same-pool-text": [
+   {
+    "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+    "year": 2023,
+    "id": "6f6e2e0311589a9af045f6acd00b7dee6d19fce4",
+    "rank": 1,
+    "cosine": 0.6263387203216553,
+    "degree": 104
+   },
+   {
+    "title": "Exploring Transformer Extrapolation",
+    "year": 2024,
+    "id": "2f0203386f3dcbffb47c9f7fe2d19d373d9dda2f",
+    "rank": 2,
+    "cosine": 0.5951890349388123,
+    "degree": 4
+   },
+   {
+    "title": "RIFLEx: A Free Lunch for Length Extrapolation in Video Diffusion Transformers",
+    "year": 2025,
+    "id": "558a8f3ca2f8c79b283b128f45e49e8923a45c84",
+    "rank": 3,
+    "cosine": 0.5498120784759521,
+    "degree": 24
+   },
+   {
+    "title": "Spline-Based Transformers",
+    "year": 2024,
+    "id": "e4b931a4b4eeeef89a41cbab937eef203c308f5b",
+    "rank": 4,
+    "cosine": 0.5635366439819336,
+    "degree": 1
+   },
+   {
+    "title": "DAPE: Data-Adaptive Positional Encoding for Length Extrapolation",
+    "year": 2024,
+    "id": "77f6f70da3aaa9da0e6da8288a206539e30a07be",
+    "rank": 5,
+    "cosine": 0.5627465844154358,
+    "degree": 11
+   },
+   {
+    "title": "Quantitative Bounds for Length Generalization in Transformers",
+    "year": 2026,
+    "id": "b97b0bacde5406ac125b284a9395fe4a059f439b",
+    "rank": 6,
+    "cosine": 0.5895856618881226,
+    "degree": 4
+   },
+   {
+    "title": "On Expressive Power of Floating-Point Transformers",
+    "year": 2026,
+    "id": "ee1e9cbe64b85e38aef6c822feb21e11471a1b93",
+    "rank": 7,
+    "cosine": 0.568871796131134,
+    "degree": 1
+   },
+   {
+    "title": "A Formal Framework for Understanding Length Generalization in Transformers",
+    "year": 2025,
+    "id": "ef8d19af9ad288537869562cb26bf2b72dec044c",
+    "rank": 8,
+    "cosine": 0.5528856515884399,
+    "degree": 17
+   },
+   {
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "year": 2022,
+    "id": "9ca329408813d209b1dcb36936f7f9cba82506bd",
+    "rank": 9,
+    "cosine": 0.5179886817932129,
+    "degree": 275
+   },
+   {
+    "title": "CAPE: Encoding Relative Positions with Continuous Augmented Positional Embeddings",
+    "year": 2021,
+    "id": "7509c66a666e2e3f14bc8676b969b945ee6e136f",
+    "rank": 10,
+    "cosine": 0.5321522951126099,
+    "degree": 15
+   },
+   {
+    "title": "CLEX: Continuous Length Extrapolation for Large Language Models",
+    "year": 2024,
+    "id": "a54761081c2b001c057fb6e1ea9a48058d5aa5e0",
+    "rank": 11,
+    "cosine": 0.5682217478752136,
+    "degree": 18
+   },
+   {
+    "title": "Position Coupling: Improving Length Generalization of Arithmetic Transformers Using Task Structure",
+    "year": 2024,
+    "id": "2403122c4ad323e4ef34b2c4370693ecf1011e8b",
+    "rank": 12,
+    "cosine": 0.5656244158744812,
+    "degree": 8
+   },
+   {
+    "title": "Arithmetic Transformers Can Length-Generalize in Both Operand Length and Count",
+    "year": 2025,
+    "id": "52930b240e5f057f2e6377cd839c7796c39bec0e",
+    "rank": 13,
+    "cosine": 0.6162661910057068,
+    "degree": 5
+   },
+   {
+    "title": "Relative Positional Encoding for Transformers with Linear Complexity",
+    "year": 2021,
+    "id": "08ffdec40291a2ccb5f8a6cc048b01247fb34b96",
+    "rank": 14,
+    "cosine": 0.603951096534729,
+    "degree": 15
+   },
+   {
+    "title": "Scaling Laws of RoPE-based Extrapolation",
+    "year": 2024,
+    "id": "539fadfb615ef84c240f4741061c44eeda540091",
+    "rank": 15,
+    "cosine": 0.523176908493042,
+    "degree": 49
+   }
+  ]
+ },
+ "graph": {
+  "75-local-2": [
+   {
+    "title": "Neural Message Passing for Quantum Chemistry",
+    "year": 2017,
+    "id": "e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+    "rank": 10,
+    "cosine": 0.7069370746612549,
+    "degree": 1219
+   },
+   {
+    "title": "E(n) Equivariant Graph Neural Networks",
+    "year": 2021,
+    "id": "8ea9cb53779a8c1bb0e53764f88669bd7edf38f0",
+    "rank": 27,
+    "cosine": 0.71836256980896,
+    "degree": 390
+   },
+   {
+    "title": "Convolutional Networks on Graphs for Learning Molecular Fingerprints",
+    "year": 2015,
+    "id": "5d1bfeed240709725c78bc72ea40e55410b373dc",
+    "rank": 31,
+    "cosine": 0.7084637880325317,
+    "degree": 364
+   },
+   {
+    "title": "Motif-based Graph Self-Supervised Learning for Molecular Property Prediction",
+    "year": 2021,
+    "id": "2ced2ac19a88439b52e519d2e6ce44cccf08e191",
+    "rank": 7,
+    "cosine": 0.7129004001617432,
+    "degree": 49
+   },
+   {
+    "title": "Self-Supervised Graph Transformer on Large-Scale Molecular Data",
+    "year": 2020,
+    "id": "a9a4e8e631890a14257539948e1813b5214c60dd",
+    "rank": 23,
+    "cosine": 0.6412508487701416,
+    "degree": 136
+   },
+   {
+    "title": "3D Infomax improves GNNs for Molecular Property Prediction",
+    "year": 2022,
+    "id": "5182f13b28d35fa3b3e2f78c0b37ed89058f6809",
+    "rank": 11,
+    "cosine": 0.6936749219894409,
+    "degree": 56
+   },
+   {
+    "title": "GeomGCL: Geometric Graph Contrastive Learning for Molecular Property Prediction",
+    "year": 2022,
+    "id": "0a3764d605a317c5618a8cc4e83589d87bfff3b9",
+    "rank": 4,
+    "cosine": 0.7271219491958618,
+    "degree": 16
+   },
+   {
+    "title": "Molecular Property Prediction: A Multilevel Quantum Interactions Modeling Perspective",
+    "year": 2019,
+    "id": "5d8b271c412f4be0c689bdfde93916efa0951deb",
+    "rank": 5,
+    "cosine": 0.7495747804641724,
+    "degree": 14
+   },
+   {
+    "title": "GemNet: Universal Directional Graph Neural Networks for Molecules",
+    "year": 2021,
+    "id": "5542d0ff99767f75f8c8a329fc3d88d73ff470c3",
+    "rank": 35,
+    "cosine": 0.70440673828125,
+    "degree": 140
+   },
+   {
+    "title": "Graph Convolutional Policy Network for Goal-Directed Molecular Graph Generation",
+    "year": 2018,
+    "id": "d9f836a2062864e4808e12224e2286a353498202",
+    "rank": 36,
+    "cosine": 0.6838588714599609,
+    "degree": 138
+   },
+   {
+    "title": "Directional Message Passing on Molecular Graphs via Synthetic Coordinates",
+    "year": 2021,
+    "id": "558d4968bda04022729f18d746fd666e44b3371f",
+    "rank": 2,
+    "cosine": 0.7463102340698242,
+    "degree": 7
+   },
+   {
+    "title": "GraphAF: a Flow-based Autoregressive Model for Molecular Graph Generation",
+    "year": 2020,
+    "id": "036d743c7ca1e513adf0a91594fc8111e03dc30c",
+    "rank": 46,
+    "cosine": 0.6555196046829224,
+    "degree": 109
+   },
+   {
+    "title": "Equivariant message passing for the prediction of tensorial properties and molecular spectra",
+    "year": 2021,
+    "id": "00f39c314542902cd1b03842069e5d3ed441a5c3",
+    "rank": 72,
+    "cosine": 0.637215793132782,
+    "degree": 144
+   },
+   {
+    "title": "Property-Aware Relation Networks for Few-Shot Molecular Property Prediction",
+    "year": 2021,
+    "id": "fe3187ef8ad0576caf8982f049e5906f92f67230",
+    "rank": 9,
+    "cosine": 0.64205402135849,
+    "degree": 12
+   },
+   {
+    "title": "Pre-training via Denoising for Molecular Property Prediction",
+    "year": 2023,
+    "id": "082aa5c92202719a5740c8e2edee65cc4bf3ccfa",
+    "rank": 47,
+    "cosine": 0.5822371244430542,
+    "degree": 50
+   }
+  ],
+  "750-max-1": [
+   {
+    "title": "Neural Message Passing for Quantum Chemistry",
+    "year": 2017,
+    "id": "e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+    "rank": 10,
+    "cosine": 0.7069370746612549,
+    "degree": 1219
+   },
+   {
+    "title": "E(n) Equivariant Graph Neural Networks",
+    "year": 2021,
+    "id": "8ea9cb53779a8c1bb0e53764f88669bd7edf38f0",
+    "rank": 27,
+    "cosine": 0.71836256980896,
+    "degree": 390
+   },
+   {
+    "title": "Motif-based Graph Self-Supervised Learning for Molecular Property Prediction",
+    "year": 2021,
+    "id": "2ced2ac19a88439b52e519d2e6ce44cccf08e191",
+    "rank": 7,
+    "cosine": 0.7129004001617432,
+    "degree": 49
+   },
+   {
+    "title": "GeomGCL: Geometric Graph Contrastive Learning for Molecular Property Prediction",
+    "year": 2022,
+    "id": "0a3764d605a317c5618a8cc4e83589d87bfff3b9",
+    "rank": 4,
+    "cosine": 0.7271219491958618,
+    "degree": 16
+   },
+   {
+    "title": "Convolutional Networks on Graphs for Learning Molecular Fingerprints",
+    "year": 2015,
+    "id": "5d1bfeed240709725c78bc72ea40e55410b373dc",
+    "rank": 31,
+    "cosine": 0.7084637880325317,
+    "degree": 364
+   },
+   {
+    "title": "Molecular Property Prediction: A Multilevel Quantum Interactions Modeling Perspective",
+    "year": 2019,
+    "id": "5d8b271c412f4be0c689bdfde93916efa0951deb",
+    "rank": 5,
+    "cosine": 0.7495747804641724,
+    "degree": 14
+   },
+   {
+    "title": "3D Infomax improves GNNs for Molecular Property Prediction",
+    "year": 2022,
+    "id": "5182f13b28d35fa3b3e2f78c0b37ed89058f6809",
+    "rank": 11,
+    "cosine": 0.6936749219894409,
+    "degree": 56
+   },
+   {
+    "title": "Self-Supervised Graph Transformer on Large-Scale Molecular Data",
+    "year": 2020,
+    "id": "a9a4e8e631890a14257539948e1813b5214c60dd",
+    "rank": 23,
+    "cosine": 0.6412508487701416,
+    "degree": 136
+   },
+   {
+    "title": "Directional Message Passing on Molecular Graphs via Synthetic Coordinates",
+    "year": 2021,
+    "id": "558d4968bda04022729f18d746fd666e44b3371f",
+    "rank": 2,
+    "cosine": 0.7463102340698242,
+    "degree": 7
+   },
+   {
+    "title": "GemNet: Universal Directional Graph Neural Networks for Molecules",
+    "year": 2021,
+    "id": "5542d0ff99767f75f8c8a329fc3d88d73ff470c3",
+    "rank": 35,
+    "cosine": 0.70440673828125,
+    "degree": 140
+   },
+   {
+    "title": "Graph Convolutional Policy Network for Goal-Directed Molecular Graph Generation",
+    "year": 2018,
+    "id": "d9f836a2062864e4808e12224e2286a353498202",
+    "rank": 36,
+    "cosine": 0.6838588714599609,
+    "degree": 138
+   },
+   {
+    "title": "GraphAF: a Flow-based Autoregressive Model for Molecular Graph Generation",
+    "year": 2020,
+    "id": "036d743c7ca1e513adf0a91594fc8111e03dc30c",
+    "rank": 46,
+    "cosine": 0.6555196046829224,
+    "degree": 109
+   },
+   {
+    "title": "Property-Aware Relation Networks for Few-Shot Molecular Property Prediction",
+    "year": 2021,
+    "id": "fe3187ef8ad0576caf8982f049e5906f92f67230",
+    "rank": 9,
+    "cosine": 0.64205402135849,
+    "degree": 12
+   },
+   {
+    "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+    "year": 2017,
+    "id": "36eff562f65125511b5dfab68ce7f7a943c27478",
+    "rank": 465,
+    "cosine": 0.5519953966140747,
+    "degree": 3130
+   },
+   {
+    "title": "Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks",
+    "year": 2019,
+    "id": "6ea57a2aea08ce0628c93f77bdc24c2f3e9cc6da",
+    "rank": 99,
+    "cosine": 0.6601108908653259,
+    "degree": 347
+   }
+  ],
+  "1500-local-2": [
+   {
+    "title": "Neural Message Passing for Quantum Chemistry",
+    "year": 2017,
+    "id": "e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+    "rank": 10,
+    "cosine": 0.7069370746612549,
+    "degree": 1219
+   },
+   {
+    "title": "E(n) Equivariant Graph Neural Networks",
+    "year": 2021,
+    "id": "8ea9cb53779a8c1bb0e53764f88669bd7edf38f0",
+    "rank": 27,
+    "cosine": 0.71836256980896,
+    "degree": 390
+   },
+   {
+    "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+    "year": 2017,
+    "id": "36eff562f65125511b5dfab68ce7f7a943c27478",
+    "rank": 465,
+    "cosine": 0.5519953966140747,
+    "degree": 3130
+   },
+   {
+    "title": "Convolutional Networks on Graphs for Learning Molecular Fingerprints",
+    "year": 2015,
+    "id": "5d1bfeed240709725c78bc72ea40e55410b373dc",
+    "rank": 31,
+    "cosine": 0.7084637880325317,
+    "degree": 364
+   },
+   {
+    "title": "Graph Attention Networks",
+    "year": 2018,
+    "id": "33998aff64ce51df8dee45989cdca4b6b1329ec4",
+    "rank": 433,
+    "cosine": 0.5565991401672363,
+    "degree": 2129
+   },
+   {
+    "title": "How Powerful are Graph Neural Networks?",
+    "year": 2019,
+    "id": "62ed9bf1d83c8db1f9cbf92ea2f57ea90ef683d9",
+    "rank": 414,
+    "cosine": 0.55954909324646,
+    "degree": 1352
+   },
+   {
+    "title": "Self-Supervised Graph Transformer on Large-Scale Molecular Data",
+    "year": 2020,
+    "id": "a9a4e8e631890a14257539948e1813b5214c60dd",
+    "rank": 23,
+    "cosine": 0.6412508487701416,
+    "degree": 136
+   },
+   {
+    "title": "Motif-based Graph Self-Supervised Learning for Molecular Property Prediction",
+    "year": 2021,
+    "id": "2ced2ac19a88439b52e519d2e6ce44cccf08e191",
+    "rank": 7,
+    "cosine": 0.7129004001617432,
+    "degree": 49
+   },
+   {
+    "title": "Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks",
+    "year": 2019,
+    "id": "6ea57a2aea08ce0628c93f77bdc24c2f3e9cc6da",
+    "rank": 99,
+    "cosine": 0.6601108908653259,
+    "degree": 347
+   },
+   {
+    "title": "3D Infomax improves GNNs for Molecular Property Prediction",
+    "year": 2022,
+    "id": "5182f13b28d35fa3b3e2f78c0b37ed89058f6809",
+    "rank": 11,
+    "cosine": 0.6936749219894409,
+    "degree": 56
+   },
+   {
+    "title": "GemNet: Universal Directional Graph Neural Networks for Molecules",
+    "year": 2021,
+    "id": "5542d0ff99767f75f8c8a329fc3d88d73ff470c3",
+    "rank": 35,
+    "cosine": 0.70440673828125,
+    "degree": 140
+   },
+   {
+    "title": "Graph Convolutional Policy Network for Goal-Directed Molecular Graph Generation",
+    "year": 2018,
+    "id": "d9f836a2062864e4808e12224e2286a353498202",
+    "rank": 36,
+    "cosine": 0.6838588714599609,
+    "degree": 138
+   },
+   {
+    "title": "Categorical Reparameterization with Gumbel-Softmax",
+    "year": 2017,
+    "id": "29e944711a354c396fad71936f536e83025b6ce0",
+    "rank": 1394,
+    "cosine": 0.21026480197906494,
+    "degree": 1270
+   },
+   {
+    "title": "Open Graph Benchmark: Datasets for Machine Learning on Graphs",
+    "year": 2020,
+    "id": "597bd2e45427563cdf025e53a3239006aa364cfc",
+    "rank": 266,
+    "cosine": 0.5784842371940613,
+    "degree": 692
+   },
+   {
+    "title": "Junction Tree Variational Autoencoder for Molecular Graph Generation",
+    "year": 2018,
+    "id": "fd17bd9a5dc24a081ad9743570f50dd6750f54b2",
+    "rank": 95,
+    "cosine": 0.6476298570632935,
+    "degree": 262
+   }
+  ],
+  "branch5": [
+   {
+    "title": "Neural Message Passing for Quantum Chemistry",
+    "year": 2017,
+    "id": "e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+    "rank": 10,
+    "cosine": 0.7069370746612549,
+    "degree": 1219
+   },
+   {
+    "title": "E(n) Equivariant Graph Neural Networks",
+    "year": 2021,
+    "id": "8ea9cb53779a8c1bb0e53764f88669bd7edf38f0",
+    "rank": 27,
+    "cosine": 0.71836256980896,
+    "degree": 390
+   },
+   {
+    "title": "Motif-based Graph Self-Supervised Learning for Molecular Property Prediction",
+    "year": 2021,
+    "id": "2ced2ac19a88439b52e519d2e6ce44cccf08e191",
+    "rank": 7,
+    "cosine": 0.7129004001617432,
+    "degree": 49
+   },
+   {
+    "title": "Graph Convolutional Policy Network for Goal-Directed Molecular Graph Generation",
+    "year": 2018,
+    "id": "d9f836a2062864e4808e12224e2286a353498202",
+    "rank": 36,
+    "cosine": 0.6838588714599609,
+    "degree": 138
+   },
+   {
+    "title": "GeomGCL: Geometric Graph Contrastive Learning for Molecular Property Prediction",
+    "year": 2022,
+    "id": "0a3764d605a317c5618a8cc4e83589d87bfff3b9",
+    "rank": 4,
+    "cosine": 0.7271219491958618,
+    "degree": 16
+   },
+   {
+    "title": "Convolutional Networks on Graphs for Learning Molecular Fingerprints",
+    "year": 2015,
+    "id": "5d1bfeed240709725c78bc72ea40e55410b373dc",
+    "rank": 31,
+    "cosine": 0.7084637880325317,
+    "degree": 364
+   },
+   {
+    "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+    "year": 2017,
+    "id": "36eff562f65125511b5dfab68ce7f7a943c27478",
+    "rank": 465,
+    "cosine": 0.5519953966140747,
+    "degree": 3130
+   },
+   {
+    "title": "Molecular Property Prediction: A Multilevel Quantum Interactions Modeling Perspective",
+    "year": 2019,
+    "id": "5d8b271c412f4be0c689bdfde93916efa0951deb",
+    "rank": 5,
+    "cosine": 0.7495747804641724,
+    "degree": 14
+   },
+   {
+    "title": "3D Infomax improves GNNs for Molecular Property Prediction",
+    "year": 2022,
+    "id": "5182f13b28d35fa3b3e2f78c0b37ed89058f6809",
+    "rank": 11,
+    "cosine": 0.6936749219894409,
+    "degree": 56
+   },
+   {
+    "title": "Self-Supervised Graph Transformer on Large-Scale Molecular Data",
+    "year": 2020,
+    "id": "a9a4e8e631890a14257539948e1813b5214c60dd",
+    "rank": 23,
+    "cosine": 0.6412508487701416,
+    "degree": 136
+   },
+   {
+    "title": "Directional Message Passing on Molecular Graphs via Synthetic Coordinates",
+    "year": 2021,
+    "id": "558d4968bda04022729f18d746fd666e44b3371f",
+    "rank": 2,
+    "cosine": 0.7463102340698242,
+    "degree": 7
+   },
+   {
+    "title": "GemNet: Universal Directional Graph Neural Networks for Molecules",
+    "year": 2021,
+    "id": "5542d0ff99767f75f8c8a329fc3d88d73ff470c3",
+    "rank": 35,
+    "cosine": 0.70440673828125,
+    "degree": 140
+   },
+   {
+    "title": "GraphAF: a Flow-based Autoregressive Model for Molecular Graph Generation",
+    "year": 2020,
+    "id": "036d743c7ca1e513adf0a91594fc8111e03dc30c",
+    "rank": 46,
+    "cosine": 0.6555196046829224,
+    "degree": 109
+   },
+   {
+    "title": "Property-Aware Relation Networks for Few-Shot Molecular Property Prediction",
+    "year": 2021,
+    "id": "fe3187ef8ad0576caf8982f049e5906f92f67230",
+    "rank": 9,
+    "cosine": 0.64205402135849,
+    "degree": 12
+   },
+   {
+    "title": "Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks",
+    "year": 2019,
+    "id": "6ea57a2aea08ce0628c93f77bdc24c2f3e9cc6da",
+    "rank": 99,
+    "cosine": 0.6601108908653259,
+    "degree": 347
+   }
+  ],
+  "branch3": [
+   {
+    "title": "Neural Message Passing for Quantum Chemistry",
+    "year": 2017,
+    "id": "e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+    "rank": 10,
+    "cosine": 0.7069370746612549,
+    "degree": 1219
+   },
+   {
+    "title": "Motif-based Graph Self-Supervised Learning for Molecular Property Prediction",
+    "year": 2021,
+    "id": "2ced2ac19a88439b52e519d2e6ce44cccf08e191",
+    "rank": 7,
+    "cosine": 0.7129004001617432,
+    "degree": 49
+   },
+   {
+    "title": "Semi-Supervised Classification with Graph Convolutional Networks",
+    "year": 2017,
+    "id": "36eff562f65125511b5dfab68ce7f7a943c27478",
+    "rank": 465,
+    "cosine": 0.5519953966140747,
+    "degree": 3130
+   },
+   {
+    "title": "E(n) Equivariant Graph Neural Networks",
+    "year": 2021,
+    "id": "8ea9cb53779a8c1bb0e53764f88669bd7edf38f0",
+    "rank": 27,
+    "cosine": 0.71836256980896,
+    "degree": 390
+   },
+   {
+    "title": "GeomGCL: Geometric Graph Contrastive Learning for Molecular Property Prediction",
+    "year": 2022,
+    "id": "0a3764d605a317c5618a8cc4e83589d87bfff3b9",
+    "rank": 4,
+    "cosine": 0.7271219491958618,
+    "degree": 16
+   },
+   {
+    "title": "Convolutional Networks on Graphs for Learning Molecular Fingerprints",
+    "year": 2015,
+    "id": "5d1bfeed240709725c78bc72ea40e55410b373dc",
+    "rank": 31,
+    "cosine": 0.7084637880325317,
+    "degree": 364
+   },
+   {
+    "title": "Molecular Property Prediction: A Multilevel Quantum Interactions Modeling Perspective",
+    "year": 2019,
+    "id": "5d8b271c412f4be0c689bdfde93916efa0951deb",
+    "rank": 5,
+    "cosine": 0.7495747804641724,
+    "degree": 14
+   },
+   {
+    "title": "3D Infomax improves GNNs for Molecular Property Prediction",
+    "year": 2022,
+    "id": "5182f13b28d35fa3b3e2f78c0b37ed89058f6809",
+    "rank": 11,
+    "cosine": 0.6936749219894409,
+    "degree": 56
+   },
+   {
+    "title": "Self-Supervised Graph Transformer on Large-Scale Molecular Data",
+    "year": 2020,
+    "id": "a9a4e8e631890a14257539948e1813b5214c60dd",
+    "rank": 23,
+    "cosine": 0.6412508487701416,
+    "degree": 136
+   },
+   {
+    "title": "Directional Message Passing on Molecular Graphs via Synthetic Coordinates",
+    "year": 2021,
+    "id": "558d4968bda04022729f18d746fd666e44b3371f",
+    "rank": 2,
+    "cosine": 0.7463102340698242,
+    "degree": 7
+   },
+   {
+    "title": "GemNet: Universal Directional Graph Neural Networks for Molecules",
+    "year": 2021,
+    "id": "5542d0ff99767f75f8c8a329fc3d88d73ff470c3",
+    "rank": 35,
+    "cosine": 0.70440673828125,
+    "degree": 140
+   },
+   {
+    "title": "Graph Convolutional Policy Network for Goal-Directed Molecular Graph Generation",
+    "year": 2018,
+    "id": "d9f836a2062864e4808e12224e2286a353498202",
+    "rank": 36,
+    "cosine": 0.6838588714599609,
+    "degree": 138
+   },
+   {
+    "title": "GraphAF: a Flow-based Autoregressive Model for Molecular Graph Generation",
+    "year": 2020,
+    "id": "036d743c7ca1e513adf0a91594fc8111e03dc30c",
+    "rank": 46,
+    "cosine": 0.6555196046829224,
+    "degree": 109
+   },
+   {
+    "title": "Property-Aware Relation Networks for Few-Shot Molecular Property Prediction",
+    "year": 2021,
+    "id": "fe3187ef8ad0576caf8982f049e5906f92f67230",
+    "rank": 9,
+    "cosine": 0.64205402135849,
+    "degree": 12
+   },
+   {
+    "title": "Weisfeiler and Leman Go Neural: Higher-order Graph Neural Networks",
+    "year": 2019,
+    "id": "6ea57a2aea08ce0628c93f77bdc24c2f3e9cc6da",
+    "rank": 99,
+    "cosine": 0.6601108908653259,
+    "degree": 347
+   }
+  ],
+  "same-pool-text": [
+   {
+    "title": "Hierarchical Grammar-Induced Geometry for Data-Efficient Molecular Property Prediction",
+    "year": 2023,
+    "id": "859eba554f5ce14157424babfa6daee16de630b7",
+    "rank": 1,
+    "cosine": 0.7433778047561646,
+    "degree": 0
+   },
+   {
+    "title": "Directional Message Passing on Molecular Graphs via Synthetic Coordinates",
+    "year": 2021,
+    "id": "558d4968bda04022729f18d746fd666e44b3371f",
+    "rank": 2,
+    "cosine": 0.7463102340698242,
+    "degree": 7
+   },
+   {
+    "title": "Bi-level Contrastive Learning for Knowledge-Enhanced Molecule Representations",
+    "year": 2025,
+    "id": "89d33d534fd94dc7bf0b4ecee11c8068c24ed6c5",
+    "rank": 3,
+    "cosine": 0.731869101524353,
+    "degree": 1
+   },
+   {
+    "title": "GeomGCL: Geometric Graph Contrastive Learning for Molecular Property Prediction",
+    "year": 2022,
+    "id": "0a3764d605a317c5618a8cc4e83589d87bfff3b9",
+    "rank": 4,
+    "cosine": 0.7271219491958618,
+    "degree": 16
+   },
+   {
+    "title": "Molecular Property Prediction: A Multilevel Quantum Interactions Modeling Perspective",
+    "year": 2019,
+    "id": "5d8b271c412f4be0c689bdfde93916efa0951deb",
+    "rank": 5,
+    "cosine": 0.7495747804641724,
+    "degree": 14
+   },
+   {
+    "title": "Robust Heterogeneous Graph Classification for Molecular Property Prediction with Information Bottleneck",
+    "year": 2025,
+    "id": "88434e696ee150f63749a0cff600a04489a2d1db",
+    "rank": 6,
+    "cosine": 0.7088728547096252,
+    "degree": 0
+   },
+   {
+    "title": "Motif-based Graph Self-Supervised Learning for Molecular Property Prediction",
+    "year": 2021,
+    "id": "2ced2ac19a88439b52e519d2e6ce44cccf08e191",
+    "rank": 7,
+    "cosine": 0.7129004001617432,
+    "degree": 49
+   },
+   {
+    "title": "Accelerating Molecular Graph Neural Networks via Knowledge Distillation",
+    "year": 2023,
+    "id": "0aa2cdc4c1f7c8d2aedc9b739272ba1d3bd4b9e7",
+    "rank": 8,
+    "cosine": 0.6956701278686523,
+    "degree": 1
+   },
+   {
+    "title": "Property-Aware Relation Networks for Few-Shot Molecular Property Prediction",
+    "year": 2021,
+    "id": "fe3187ef8ad0576caf8982f049e5906f92f67230",
+    "rank": 9,
+    "cosine": 0.64205402135849,
+    "degree": 12
+   },
+   {
+    "title": "Neural Message Passing for Quantum Chemistry",
+    "year": 2017,
+    "id": "e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+    "rank": 10,
+    "cosine": 0.7069370746612549,
+    "degree": 1219
+   },
+   {
+    "title": "3D Infomax improves GNNs for Molecular Property Prediction",
+    "year": 2022,
+    "id": "5182f13b28d35fa3b3e2f78c0b37ed89058f6809",
+    "rank": 11,
+    "cosine": 0.6936749219894409,
+    "degree": 56
+   },
+   {
+    "title": "Learning Topology-Specific Experts for Molecular Property Prediction",
+    "year": 2023,
+    "id": "1604c2854370b9c6c9558b360c566f058ef33e7f",
+    "rank": 12,
+    "cosine": 0.6564803123474121,
+    "degree": 5
+   },
+   {
+    "title": "HAGO-Net: Hierarchical Geometric Massage Passing for Molecular Representation Learning",
+    "year": 2024,
+    "id": "290d0b33a7d52a8c5c3e73fc6e626f3b08ecb3ad",
+    "rank": 13,
+    "cosine": 0.6673499345779419,
+    "degree": 1
+   },
+   {
+    "title": "Homomorphism Counts as Structural Encodings for Graph Learning",
+    "year": 2025,
+    "id": "e3428dec9fad516a06def3e11dd77d79f7c32894",
+    "rank": 14,
+    "cosine": 0.6629272699356079,
+    "degree": 4
+   },
+   {
+    "title": "Molecular Contrastive Learning with Chemical Element Knowledge Graph",
+    "year": 2022,
+    "id": "67d131c852c394bb748759a1b661671aff378aba",
+    "rank": 15,
+    "cosine": 0.655017614364624,
+    "degree": 12
+   }
+  ]
+ },
+ "retrieval": {
+  "75-local-2": [
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "year": 2020,
+    "id": "659bf9ce7175e1ec266ff54359e2bd76e0b7ff31",
+    "rank": 54,
+    "cosine": 0.6492290496826172,
+    "degree": 747
+   },
+   {
+    "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+    "year": 2020,
+    "id": "832fff14d2ed50eb7969c4c4b976c35776548f56",
+    "rank": 38,
+    "cosine": 0.5797367691993713,
+    "degree": 309
+   },
+   {
+    "title": "Few-shot Learning with Retrieval Augmented Language Models",
+    "year": 2023,
+    "id": "916be31cbf847faa65cad0549e153f0c25b9f424",
+    "rank": 35,
+    "cosine": 0.5888781547546387,
+    "degree": 114
+   },
+   {
+    "title": "Benchmarking Multimodal Retrieval Augmented Generation with Dynamic VQA Dataset and Self-adaptive Planning Agent",
+    "year": 2025,
+    "id": "ffeedd5d12e19556303742dab12a306626d2a0f1",
+    "rank": 4,
+    "cosine": 0.6337152123451233,
+    "degree": 14
+   },
+   {
+    "title": "End-to-End Training of Multi-Document Reader and Retriever for Open-Domain Question Answering",
+    "year": 2021,
+    "id": "6d4a9f1c41b078846901362ba0dce8295dd6a2a8",
+    "rank": 12,
+    "cosine": 0.6149066686630249,
+    "degree": 23
+   },
+   {
+    "title": "Recitation-Augmented Language Models",
+    "year": 2023,
+    "id": "ed99a2572fb5f4240aa6068e3bf274832e831306",
+    "rank": 9,
+    "cosine": 0.66927170753479,
+    "degree": 14
+   },
+   {
+    "title": "G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering",
+    "year": 2024,
+    "id": "a41d4a3b005c8ec4f821e6ee96672d930ca9596c",
+    "rank": 33,
+    "cosine": 0.5351226925849915,
+    "degree": 34
+   },
+   {
+    "title": "Chain-of-Retrieval Augmented Generation",
+    "year": 2025,
+    "id": "61a955799c7429efabc46a60812ec13cb1b3fc26",
+    "rank": 5,
+    "cosine": 0.6779202222824097,
+    "degree": 7
+   },
+   {
+    "title": "UniGen: A Unified Generative Framework for Retrieval and Question Answering with Large Language Models",
+    "year": 2024,
+    "id": "b51481f3d6082f3536991128ef9091a262eb6b5e",
+    "rank": 3,
+    "cosine": 0.6810324192047119,
+    "degree": 5
+   },
+   {
+    "title": "Improving Retrieval-Augmented Generation through Multi-Agent Reinforcement Learning",
+    "year": 2025,
+    "id": "5e5c2b08231678dcb33b1f00bc2dd5bb7045bcd5",
+    "rank": 10,
+    "cosine": 0.6613084673881531,
+    "degree": 11
+   },
+   {
+    "title": "Making Retrieval-Augmented Language Models Robust to Irrelevant Context",
+    "year": 2024,
+    "id": "3aee33831e0bdea1a1eaae21c7586e4f7c0396d6",
+    "rank": 50,
+    "cosine": 0.5853573679924011,
+    "degree": 37
+   },
+   {
+    "title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+    "year": 2024,
+    "id": "1d40f07569482d24e3335ffb31394d4bf1567e6f",
+    "rank": 64,
+    "cosine": 0.5532194375991821,
+    "degree": 51
+   },
+   {
+    "title": "Retrieval-Augmented Visual Question Answering via Built-in Autoregressive Search Engines",
+    "year": 2025,
+    "id": "f40a03ac7d216205a70d28cfcea14cd69b9d46fb",
+    "rank": 2,
+    "cosine": 0.6741340756416321,
+    "degree": 2
+   },
+   {
+    "title": "VDocRAG: Retrieval-Augmented Generation over Visually-Rich Documents",
+    "year": 2025,
+    "id": "92c437def1133aafbd7bd98fe9185cb84aa5b10d",
+    "rank": 16,
+    "cosine": 0.5643841028213501,
+    "degree": 9
+   },
+   {
+    "title": "ReAG: Reasoning-Augmented Generation for Knowledge-based Visual Question Answering",
+    "year": 2026,
+    "id": "dc59c42a203475849383bfacde9855614fb4cb2a",
+    "rank": 6,
+    "cosine": 0.5931335687637329,
+    "degree": 4
+   }
+  ],
+  "750-max-1": [
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "year": 2020,
+    "id": "659bf9ce7175e1ec266ff54359e2bd76e0b7ff31",
+    "rank": 54,
+    "cosine": 0.6492290496826172,
+    "degree": 747
+   },
+   {
+    "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+    "year": 2020,
+    "id": "832fff14d2ed50eb7969c4c4b976c35776548f56",
+    "rank": 38,
+    "cosine": 0.5797367691993713,
+    "degree": 309
+   },
+   {
+    "title": "Benchmarking Multimodal Retrieval Augmented Generation with Dynamic VQA Dataset and Self-adaptive Planning Agent",
+    "year": 2025,
+    "id": "ffeedd5d12e19556303742dab12a306626d2a0f1",
+    "rank": 4,
+    "cosine": 0.6337152123451233,
+    "degree": 14
+   },
+   {
+    "title": "Few-shot Learning with Retrieval Augmented Language Models",
+    "year": 2023,
+    "id": "916be31cbf847faa65cad0549e153f0c25b9f424",
+    "rank": 35,
+    "cosine": 0.5888781547546387,
+    "degree": 114
+   },
+   {
+    "title": "End-to-End Training of Multi-Document Reader and Retriever for Open-Domain Question Answering",
+    "year": 2021,
+    "id": "6d4a9f1c41b078846901362ba0dce8295dd6a2a8",
+    "rank": 12,
+    "cosine": 0.6149066686630249,
+    "degree": 23
+   },
+   {
+    "title": "Recitation-Augmented Language Models",
+    "year": 2023,
+    "id": "ed99a2572fb5f4240aa6068e3bf274832e831306",
+    "rank": 9,
+    "cosine": 0.66927170753479,
+    "degree": 14
+   },
+   {
+    "title": "Chain-of-Retrieval Augmented Generation",
+    "year": 2025,
+    "id": "61a955799c7429efabc46a60812ec13cb1b3fc26",
+    "rank": 5,
+    "cosine": 0.6779202222824097,
+    "degree": 7
+   },
+   {
+    "title": "Retrieval-Augmented Visual Question Answering via Built-in Autoregressive Search Engines",
+    "year": 2025,
+    "id": "f40a03ac7d216205a70d28cfcea14cd69b9d46fb",
+    "rank": 2,
+    "cosine": 0.6741340756416321,
+    "degree": 2
+   },
+   {
+    "title": "UniGen: A Unified Generative Framework for Retrieval and Question Answering with Large Language Models",
+    "year": 2024,
+    "id": "b51481f3d6082f3536991128ef9091a262eb6b5e",
+    "rank": 3,
+    "cosine": 0.6810324192047119,
+    "degree": 5
+   },
+   {
+    "title": "Improving Retrieval-Augmented Generation through Multi-Agent Reinforcement Learning",
+    "year": 2025,
+    "id": "5e5c2b08231678dcb33b1f00bc2dd5bb7045bcd5",
+    "rank": 10,
+    "cosine": 0.6613084673881531,
+    "degree": 11
+   },
+   {
+    "title": "GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering",
+    "year": 2019,
+    "id": "a7ac99d7cf3f568ab1a741392144b646b856ae0c",
+    "rank": 498,
+    "cosine": 0.45252007246017456,
+    "degree": 991
+   },
+   {
+    "title": "VQA: Visual Question Answering",
+    "year": 2015,
+    "id": "97ad70a9fa3f99adf18030e5e38ebe3d90daa2db",
+    "rank": 712,
+    "cosine": 0.4676457643508911,
+    "degree": 1186
+   },
+   {
+    "title": "G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering",
+    "year": 2024,
+    "id": "a41d4a3b005c8ec4f821e6ee96672d930ca9596c",
+    "rank": 33,
+    "cosine": 0.5351226925849915,
+    "degree": 34
+   },
+   {
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "year": 2024,
+    "id": "ddbd8fe782ac98e9c64dd98710687a962195dd9b",
+    "rank": 97,
+    "cosine": 0.558297336101532,
+    "degree": 156
+   },
+   {
+    "title": "Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering",
+    "year": 2022,
+    "id": "d3135733aa39dec20ce72aa138589dda27c8406d",
+    "rank": 395,
+    "cosine": 0.4966106414794922,
+    "degree": 646
+   }
+  ],
+  "1500-local-2": [
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "year": 2020,
+    "id": "659bf9ce7175e1ec266ff54359e2bd76e0b7ff31",
+    "rank": 54,
+    "cosine": 0.6492290496826172,
+    "degree": 747
+   },
+   {
+    "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+    "year": 2020,
+    "id": "832fff14d2ed50eb7969c4c4b976c35776548f56",
+    "rank": 38,
+    "cosine": 0.5797367691993713,
+    "degree": 309
+   },
+   {
+    "title": "VQA: Visual Question Answering",
+    "year": 2015,
+    "id": "97ad70a9fa3f99adf18030e5e38ebe3d90daa2db",
+    "rank": 712,
+    "cosine": 0.4676457643508911,
+    "degree": 1186
+   },
+   {
+    "title": "GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering",
+    "year": 2019,
+    "id": "a7ac99d7cf3f568ab1a741392144b646b856ae0c",
+    "rank": 498,
+    "cosine": 0.45252007246017456,
+    "degree": 991
+   },
+   {
+    "title": "Making the v in VQA Matter: Elevating the Role of Image Understanding in Visual Question Answering",
+    "year": 2017,
+    "id": "7e232313a59d735ef7c8a9f4cc7bc980a29deb5e",
+    "rank": 841,
+    "cosine": 0.4462222754955292,
+    "degree": 1092
+   },
+   {
+    "title": "Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering",
+    "year": 2022,
+    "id": "d3135733aa39dec20ce72aa138589dda27c8406d",
+    "rank": 395,
+    "cosine": 0.4966106414794922,
+    "degree": 646
+   },
+   {
+    "title": "PIQA: Reasoning about Physical Commonsense in Natural Language",
+    "year": 2020,
+    "id": "04f4e55e14150b7c48b0287ba77c7443df76ed45",
+    "rank": 930,
+    "cosine": 0.4475385546684265,
+    "degree": 744
+   },
+   {
+    "title": "Few-shot Learning with Retrieval Augmented Language Models",
+    "year": 2023,
+    "id": "916be31cbf847faa65cad0549e153f0c25b9f424",
+    "rank": 35,
+    "cosine": 0.5888781547546387,
+    "degree": 114
+   },
+   {
+    "title": "ViLBERT: Pretraining Task-Agnostic Visiolinguistic Representations for Vision-and-Language Tasks",
+    "year": 2019,
+    "id": "65a9c7b0800c86a196bc14e7621ff895cc6ab287",
+    "rank": 1360,
+    "cosine": 0.3705660402774811,
+    "degree": 743
+   },
+   {
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "year": 2024,
+    "id": "ddbd8fe782ac98e9c64dd98710687a962195dd9b",
+    "rank": 97,
+    "cosine": 0.558297336101532,
+    "degree": 156
+   },
+   {
+    "title": "A simple neural network module for relational reasoning",
+    "year": 2017,
+    "id": "007112213ece771be72cbecfd59f048209facabd",
+    "rank": 315,
+    "cosine": 0.38316431641578674,
+    "degree": 304
+   },
+   {
+    "title": "OK-VQA: A Visual Question Answering Benchmark Requiring External Knowledge",
+    "year": 2019,
+    "id": "28ad018c39d1578bea84e7cedf94459e3dbe1e70",
+    "rank": 1255,
+    "cosine": 0.3806028962135315,
+    "degree": 432
+   },
+   {
+    "title": "Show-o: One Single Transformer to Unify Multimodal Understanding and Generation",
+    "year": 2025,
+    "id": "9dc337bd18bc0201839942931b12aff8ec1c93f5",
+    "rank": 511,
+    "cosine": 0.47272688150405884,
+    "degree": 311
+   },
+   {
+    "title": "VizWiz Grand Challenge: Answering Visual Questions From Blind People",
+    "year": 2018,
+    "id": "a9e19e8ab24071a085d1273b9f9d49aa0e4ba48c",
+    "rank": 918,
+    "cosine": 0.4071754217147827,
+    "degree": 346
+   },
+   {
+    "title": "NExT-QA: Next Phase of Question-Answering to Explaining Temporal Actions",
+    "year": 2021,
+    "id": "1b937ff4b05e2b56c2c2fcdfa5baa3085cd5a08c",
+    "rank": 692,
+    "cosine": 0.4160204231739044,
+    "degree": 323
+   }
+  ],
+  "branch5": [
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "year": 2020,
+    "id": "659bf9ce7175e1ec266ff54359e2bd76e0b7ff31",
+    "rank": 54,
+    "cosine": 0.6492290496826172,
+    "degree": 747
+   },
+   {
+    "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+    "year": 2020,
+    "id": "832fff14d2ed50eb7969c4c4b976c35776548f56",
+    "rank": 38,
+    "cosine": 0.5797367691993713,
+    "degree": 309
+   },
+   {
+    "title": "Benchmarking Multimodal Retrieval Augmented Generation with Dynamic VQA Dataset and Self-adaptive Planning Agent",
+    "year": 2025,
+    "id": "ffeedd5d12e19556303742dab12a306626d2a0f1",
+    "rank": 4,
+    "cosine": 0.6337152123451233,
+    "degree": 14
+   },
+   {
+    "title": "Improving Retrieval-Augmented Generation through Multi-Agent Reinforcement Learning",
+    "year": 2025,
+    "id": "5e5c2b08231678dcb33b1f00bc2dd5bb7045bcd5",
+    "rank": 10,
+    "cosine": 0.6613084673881531,
+    "degree": 11
+   },
+   {
+    "title": "Few-shot Learning with Retrieval Augmented Language Models",
+    "year": 2023,
+    "id": "916be31cbf847faa65cad0549e153f0c25b9f424",
+    "rank": 35,
+    "cosine": 0.5888781547546387,
+    "degree": 114
+   },
+   {
+    "title": "End-to-End Training of Multi-Document Reader and Retriever for Open-Domain Question Answering",
+    "year": 2021,
+    "id": "6d4a9f1c41b078846901362ba0dce8295dd6a2a8",
+    "rank": 12,
+    "cosine": 0.6149066686630249,
+    "degree": 23
+   },
+   {
+    "title": "Recitation-Augmented Language Models",
+    "year": 2023,
+    "id": "ed99a2572fb5f4240aa6068e3bf274832e831306",
+    "rank": 9,
+    "cosine": 0.66927170753479,
+    "degree": 14
+   },
+   {
+    "title": "Chain-of-Retrieval Augmented Generation",
+    "year": 2025,
+    "id": "61a955799c7429efabc46a60812ec13cb1b3fc26",
+    "rank": 5,
+    "cosine": 0.6779202222824097,
+    "degree": 7
+   },
+   {
+    "title": "Retrieval-Augmented Visual Question Answering via Built-in Autoregressive Search Engines",
+    "year": 2025,
+    "id": "f40a03ac7d216205a70d28cfcea14cd69b9d46fb",
+    "rank": 2,
+    "cosine": 0.6741340756416321,
+    "degree": 2
+   },
+   {
+    "title": "UniGen: A Unified Generative Framework for Retrieval and Question Answering with Large Language Models",
+    "year": 2024,
+    "id": "b51481f3d6082f3536991128ef9091a262eb6b5e",
+    "rank": 3,
+    "cosine": 0.6810324192047119,
+    "degree": 5
+   },
+   {
+    "title": "Show-o: One Single Transformer to Unify Multimodal Understanding and Generation",
+    "year": 2025,
+    "id": "9dc337bd18bc0201839942931b12aff8ec1c93f5",
+    "rank": 511,
+    "cosine": 0.47272688150405884,
+    "degree": 311
+   },
+   {
+    "title": "GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering",
+    "year": 2019,
+    "id": "a7ac99d7cf3f568ab1a741392144b646b856ae0c",
+    "rank": 498,
+    "cosine": 0.45252007246017456,
+    "degree": 991
+   },
+   {
+    "title": "VQA: Visual Question Answering",
+    "year": 2015,
+    "id": "97ad70a9fa3f99adf18030e5e38ebe3d90daa2db",
+    "rank": 712,
+    "cosine": 0.4676457643508911,
+    "degree": 1186
+   },
+   {
+    "title": "G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering",
+    "year": 2024,
+    "id": "a41d4a3b005c8ec4f821e6ee96672d930ca9596c",
+    "rank": 33,
+    "cosine": 0.5351226925849915,
+    "degree": 34
+   },
+   {
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "year": 2024,
+    "id": "ddbd8fe782ac98e9c64dd98710687a962195dd9b",
+    "rank": 97,
+    "cosine": 0.558297336101532,
+    "degree": 156
+   }
+  ],
+  "branch3": [
+   {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "year": 2020,
+    "id": "659bf9ce7175e1ec266ff54359e2bd76e0b7ff31",
+    "rank": 54,
+    "cosine": 0.6492290496826172,
+    "degree": 747
+   },
+   {
+    "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+    "year": 2020,
+    "id": "832fff14d2ed50eb7969c4c4b976c35776548f56",
+    "rank": 38,
+    "cosine": 0.5797367691993713,
+    "degree": 309
+   },
+   {
+    "title": "Benchmarking Multimodal Retrieval Augmented Generation with Dynamic VQA Dataset and Self-adaptive Planning Agent",
+    "year": 2025,
+    "id": "ffeedd5d12e19556303742dab12a306626d2a0f1",
+    "rank": 4,
+    "cosine": 0.6337152123451233,
+    "degree": 14
+   },
+   {
+    "title": "Few-shot Learning with Retrieval Augmented Language Models",
+    "year": 2023,
+    "id": "916be31cbf847faa65cad0549e153f0c25b9f424",
+    "rank": 35,
+    "cosine": 0.5888781547546387,
+    "degree": 114
+   },
+   {
+    "title": "End-to-End Training of Multi-Document Reader and Retriever for Open-Domain Question Answering",
+    "year": 2021,
+    "id": "6d4a9f1c41b078846901362ba0dce8295dd6a2a8",
+    "rank": 12,
+    "cosine": 0.6149066686630249,
+    "degree": 23
+   },
+   {
+    "title": "Recitation-Augmented Language Models",
+    "year": 2023,
+    "id": "ed99a2572fb5f4240aa6068e3bf274832e831306",
+    "rank": 9,
+    "cosine": 0.66927170753479,
+    "degree": 14
+   },
+   {
+    "title": "Chain-of-Retrieval Augmented Generation",
+    "year": 2025,
+    "id": "61a955799c7429efabc46a60812ec13cb1b3fc26",
+    "rank": 5,
+    "cosine": 0.6779202222824097,
+    "degree": 7
+   },
+   {
+    "title": "Retrieval-Augmented Visual Question Answering via Built-in Autoregressive Search Engines",
+    "year": 2025,
+    "id": "f40a03ac7d216205a70d28cfcea14cd69b9d46fb",
+    "rank": 2,
+    "cosine": 0.6741340756416321,
+    "degree": 2
+   },
+   {
+    "title": "UniGen: A Unified Generative Framework for Retrieval and Question Answering with Large Language Models",
+    "year": 2024,
+    "id": "b51481f3d6082f3536991128ef9091a262eb6b5e",
+    "rank": 3,
+    "cosine": 0.6810324192047119,
+    "degree": 5
+   },
+   {
+    "title": "Improving Retrieval-Augmented Generation through Multi-Agent Reinforcement Learning",
+    "year": 2025,
+    "id": "5e5c2b08231678dcb33b1f00bc2dd5bb7045bcd5",
+    "rank": 10,
+    "cosine": 0.6613084673881531,
+    "degree": 11
+   },
+   {
+    "title": "GQA: A New Dataset for Real-World Visual Reasoning and Compositional Question Answering",
+    "year": 2019,
+    "id": "a7ac99d7cf3f568ab1a741392144b646b856ae0c",
+    "rank": 498,
+    "cosine": 0.45252007246017456,
+    "degree": 991
+   },
+   {
+    "title": "VQA: Visual Question Answering",
+    "year": 2015,
+    "id": "97ad70a9fa3f99adf18030e5e38ebe3d90daa2db",
+    "rank": 712,
+    "cosine": 0.4676457643508911,
+    "degree": 1186
+   },
+   {
+    "title": "G-Retriever: Retrieval-Augmented Generation for Textual Graph Understanding and Question Answering",
+    "year": 2024,
+    "id": "a41d4a3b005c8ec4f821e6ee96672d930ca9596c",
+    "rank": 33,
+    "cosine": 0.5351226925849915,
+    "degree": 34
+   },
+   {
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "year": 2024,
+    "id": "ddbd8fe782ac98e9c64dd98710687a962195dd9b",
+    "rank": 97,
+    "cosine": 0.558297336101532,
+    "degree": 156
+   },
+   {
+    "title": "Learn to Explain: Multimodal Reasoning via Thought Chains for Science Question Answering",
+    "year": 2022,
+    "id": "d3135733aa39dec20ce72aa138589dda27c8406d",
+    "rank": 395,
+    "cosine": 0.4966106414794922,
+    "degree": 646
+   }
+  ],
+  "same-pool-text": [
+   {
+    "title": "Cooperative Retrieval-Augmented Generation for Question Answering: Mutual Information Exchange and Ranking by Contrasting Layers",
+    "year": 2025,
+    "id": "00ecac921b69bdee05778ca35c1006cc3b41ee78",
+    "rank": 1,
+    "cosine": 0.6980389952659607,
+    "degree": 0
+   },
+   {
+    "title": "Retrieval-Augmented Visual Question Answering via Built-in Autoregressive Search Engines",
+    "year": 2025,
+    "id": "f40a03ac7d216205a70d28cfcea14cd69b9d46fb",
+    "rank": 2,
+    "cosine": 0.6741340756416321,
+    "degree": 2
+   },
+   {
+    "title": "UniGen: A Unified Generative Framework for Retrieval and Question Answering with Large Language Models",
+    "year": 2024,
+    "id": "b51481f3d6082f3536991128ef9091a262eb6b5e",
+    "rank": 3,
+    "cosine": 0.6810324192047119,
+    "degree": 5
+   },
+   {
+    "title": "Benchmarking Multimodal Retrieval Augmented Generation with Dynamic VQA Dataset and Self-adaptive Planning Agent",
+    "year": 2025,
+    "id": "ffeedd5d12e19556303742dab12a306626d2a0f1",
+    "rank": 4,
+    "cosine": 0.6337152123451233,
+    "degree": 14
+   },
+   {
+    "title": "Chain-of-Retrieval Augmented Generation",
+    "year": 2025,
+    "id": "61a955799c7429efabc46a60812ec13cb1b3fc26",
+    "rank": 5,
+    "cosine": 0.6779202222824097,
+    "degree": 7
+   },
+   {
+    "title": "ReAG: Reasoning-Augmented Generation for Knowledge-based Visual Question Answering",
+    "year": 2026,
+    "id": "dc59c42a203475849383bfacde9855614fb4cb2a",
+    "rank": 6,
+    "cosine": 0.5931335687637329,
+    "degree": 4
+   },
+   {
+    "title": "Rethinking the Reranker: Boundary-Aware Evidence Selection for Robust Retrieval-Augmented Generation",
+    "year": 2026,
+    "id": "734427369aff71d410c1125875f1363c672ba214",
+    "rank": 7,
+    "cosine": 0.6216162443161011,
+    "degree": 0
+   },
+   {
+    "title": "Thinking Forward and Backward: Multi-Objective Reinforcement Learning for Retrieval-Augmented Reasoning",
+    "year": 2026,
+    "id": "83b005230e57d632aabc2d8ea22ee8e283bf2261",
+    "rank": 8,
+    "cosine": 0.6133102178573608,
+    "degree": 0
+   },
+   {
+    "title": "Recitation-Augmented Language Models",
+    "year": 2023,
+    "id": "ed99a2572fb5f4240aa6068e3bf274832e831306",
+    "rank": 9,
+    "cosine": 0.66927170753479,
+    "degree": 14
+   },
+   {
+    "title": "Improving Retrieval-Augmented Generation through Multi-Agent Reinforcement Learning",
+    "year": 2025,
+    "id": "5e5c2b08231678dcb33b1f00bc2dd5bb7045bcd5",
+    "rank": 10,
+    "cosine": 0.6613084673881531,
+    "degree": 11
+   },
+   {
+    "title": "Variational Open-Domain Question Answering",
+    "year": 2023,
+    "id": "25b6c9a11d9078d2cc45e02e284195320ce61f0f",
+    "rank": 11,
+    "cosine": 0.619269847869873,
+    "degree": 3
+   },
+   {
+    "title": "End-to-End Training of Multi-Document Reader and Retriever for Open-Domain Question Answering",
+    "year": 2021,
+    "id": "6d4a9f1c41b078846901362ba0dce8295dd6a2a8",
+    "rank": 12,
+    "cosine": 0.6149066686630249,
+    "degree": 23
+   },
+   {
+    "title": "One Token Can Help! Learning Scalable and Pluggable Virtual Tokens for Retrieval-Augmented Large Language Models",
+    "year": 2025,
+    "id": "503c5cb6bfb451e38c12e5c1ba41ccf844e79fa8",
+    "rank": 13,
+    "cosine": 0.6279981136322021,
+    "degree": 0
+   },
+   {
+    "title": "One Question Answering Model for Many Languages with Cross-lingual Dense Passage Retrieval",
+    "year": 2021,
+    "id": "152d380c07a0206e74f1474d98579266cf7e9b47",
+    "rank": 14,
+    "cosine": 0.6302719712257385,
+    "degree": 1
+   },
+   {
+    "title": "Provence: efficient and robust context pruning for retrieval-augmented generation",
+    "year": 2025,
+    "id": "18b4527c4da581e3ad1f7ad719e373aa297da60a",
+    "rank": 15,
+    "cosine": 0.6510326266288757,
+    "degree": 1
+   }
+  ]
+ }
+}

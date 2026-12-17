@@ -1,24 +1,15 @@
-\begin{thebibliography}{14}
+\begin{thebibliography}{18}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
-  Kaiser, and Polosukhin]{attention}
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
-  Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin]{attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan~N. Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
 \newblock Attention is all you need.
-\newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~30, 2017.
-\newblock URL
-  \url{https://papers.nips.cc/paper/7181-attention-is-all-you-need}.
-
-\bibitem[Page et~al.(1999)Page, Brin, Motwani, and Winograd]{pagerank}
-Lawrence Page, Sergey Brin, Rajeev Motwani, and Terry Winograd.
-\newblock The {PageRank} citation ranking: Bringing order to the web.
-\newblock Technical Report 1999-66, Stanford University, 1999.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~30, 2017.
+\newblock URL \url{https://papers.nips.cc/paper/7181-attention-is-all-you-need}.
 
 \bibitem[Chen et~al.(2007)Chen, Xie, Maslov, and Redner]{chen}
 P.~Chen, H.~Xie, S.~Maslov, and S.~Redner.
@@ -26,45 +17,68 @@ P.~Chen, H.~Xie, S.~Maslov, and S.~Redner.
 \newblock \emph{Journal of Informetrics}, 1\penalty0 (1):\penalty0 8--15, 2007.
 \newblock URL \url{https://doi.org/10.1016/j.joi.2006.06.001}.
 
+\bibitem[Page et~al.(1999)Page, Brin, Motwani, and Winograd]{pagerank}
+Lawrence Page, Sergey Brin, Rajeev Motwani, and Terry Winograd.
+\newblock The {PageRank} citation ranking: Bringing order to the web.
+\newblock Technical Report 1999-66, Stanford University, 1999.
+
 \bibitem[Xu et~al.(2020)Xu, Mariani, L{\"u}, and Medo]{xu}
 Shuqi Xu, Manuel~Sebastian Mariani, Linyuan L{\"u}, and Mat{\'u}{\v s} Medo.
-\newblock Unbiased evaluation of ranking metrics reveals consistent performance
-  in science and technology citation data.
+\newblock Unbiased evaluation of ranking metrics reveals consistent performance in science and technology citation data.
 \newblock \emph{arXiv preprint arXiv:2001.05414}, 2020.
 \newblock URL \url{https://arxiv.org/abs/2001.05414}.
 
-\bibitem[Cohan et~al.(2020)Cohan, Feldman, Beltagy, Downey, and Weld]{specter}
-Arman Cohan, Sergey Feldman, Iz~Beltagy, Doug Downey, and Daniel Weld.
-\newblock {SPECTER}: Document-level representation learning using
-  citation-informed transformers.
-\newblock In \emph{Proceedings of ACL}, pages 2270--2282, 2020.
-\newblock URL \url{https://aclanthology.org/2020.acl-main.207/}.
+\bibitem[Strohman et~al.(2007)Strohman, Croft, and Jensen]{strohman}
+Trevor Strohman, W.~Bruce Croft, and David Jensen.
+\newblock Recommending citations for academic papers.
+\newblock In \emph{Proceedings of SIGIR}, pages 705--706, 2007.
+\newblock URL \url{https://doi.org/10.1145/1277741.1277868}.
 
-\bibitem[Bhagavatula et~al.(2018)Bhagavatula, Feldman, Power, and
-  Ammar]{bhagavatula}
+\bibitem[Bhagavatula et~al.(2018)Bhagavatula, Feldman, Power, and Ammar]{bhagavatula}
 Chandra Bhagavatula, Sergey Feldman, Russell Power, and Waleed Ammar.
 \newblock Content-based citation recommendation.
 \newblock In \emph{Proceedings of NAACL-HLT}, pages 238--251, 2018.
 \newblock URL \url{https://aclanthology.org/N18-1022/}.
 
+\bibitem[Cohan et~al.(2020)Cohan, Feldman, Beltagy, Downey, and Weld]{specter}
+Arman Cohan, Sergey Feldman, Iz~Beltagy, Doug Downey, and Daniel Weld.
+\newblock {SPECTER}: Document-level representation learning using citation-informed transformers.
+\newblock In \emph{Proceedings of ACL}, pages 2270--2282, 2020.
+\newblock URL \url{https://aclanthology.org/2020.acl-main.207/}.
+
+\bibitem[Gordon et~al.(2017)Gordon, Aguilar, Sheng, and Burns]{gordon}
+Jonathan Gordon, Stephen Aguilar, Emily Sheng, and Gully Burns.
+\newblock Structured generation of technical reading lists.
+\newblock In \emph{Proceedings of the 12th Workshop on Innovative Use of NLP for Building Educational Applications}, pages 261--270, 2017.
+\newblock URL \url{https://aclanthology.org/W17-5029/}.
+
+\bibitem[Aubert-B{\'e}duchaud et~al.(2025)Aubert-B{\'e}duchaud, Boudin, Daille, and Dufour]{aclrlg}
+Julien Aubert-B{\'e}duchaud, Florian Boudin, B{\'e}atrice Daille, and Richard Dufour.
+\newblock {ACL-rlg}: A dataset for reading list generation.
+\newblock In \emph{Proceedings of COLING}, pages 4910--4919, 2025.
+\newblock URL \url{https://aclanthology.org/2025.coling-main.327/}.
+
+\bibitem[Jani et~al.(2025)Jani, Heidari, Anvari, and Rahimi]{isle}
+Sina Jani, Arman Heidari, Amirmohammad Anvari, and Zahra Rahimi.
+\newblock Intelligent scientific literature explorer using machine learning ({ISLE}).
+\newblock \emph{arXiv preprint arXiv:2512.12760}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2512.12760}.
+
 \bibitem[Cormack et~al.(2009)Cormack, Clarke, and Buettcher]{rrf}
 Gordon~V. Cormack, Charles L.~A. Clarke, and Stefan Buettcher.
-\newblock Reciprocal rank fusion outperforms {Condorcet} and individual rank
-  learning methods.
+\newblock Reciprocal rank fusion outperforms {Condorcet} and individual rank learning methods.
 \newblock In \emph{Proceedings of SIGIR}, pages 758--759, 2009.
 \newblock URL \url{https://doi.org/10.1145/1571941.1572114}.
 
 \bibitem[Zhu et~al.(2025)Zhu, Liao, Gu, Huang, Feng, and Qin]{zhu}
 Kun Zhu, Lizi Liao, Yuxuan Gu, Lei Huang, Xiaocheng Feng, and Bing Qin.
-\newblock Context-aware hierarchical taxonomy generation for scientific papers
-  via {LLM}-guided multi-aspect clustering.
+\newblock Context-aware hierarchical taxonomy generation for scientific papers via {LLM}-guided multi-aspect clustering.
 \newblock In \emph{Proceedings of EMNLP}, 2025.
 \newblock URL \url{https://aclanthology.org/2025.emnlp-main.788/}.
 
 \bibitem[Zhang et~al.(2026)Zhang, Zhuang, Jing, Tan, Kong, et~al.]{zhang}
 Ming Zhang, Jiabao Zhuang, Wenqing Jing, Kexin Tan, Ziyu Kong, et~al.
-\newblock {TaxoBench}: Can deep research agents retrieve and organize?
-  {Evaluating} the synthesis gap with expert taxonomies.
+\newblock {TaxoBench}: Can deep research agents retrieve and organize? {Evaluating} the synthesis gap with expert taxonomies.
 \newblock \emph{arXiv preprint arXiv:2601.12369}, 2026.
 \newblock URL \url{https://arxiv.org/abs/2601.12369}.
 
@@ -90,14 +104,12 @@ Stephen Robertson and Hugo Zaragoza.
 Christopher J.~C. Burges.
 \newblock From {RankNet} to {LambdaRank} to {LambdaMART}: An overview.
 \newblock Technical Report MSR-TR-2010-82, Microsoft Research, 2010.
-\newblock URL
-  \url{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf}.
+\newblock URL \url{https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf}.
 
 \bibitem[{Sentence Transformers}(n.d.)]{minilm}
 {Sentence Transformers}.
 \newblock {all-MiniLM-L6-v2} model card.
 \newblock Hugging Face, accessed 14 December 2026, n.d.
-\newblock URL
-  \url{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}.
+\newblock URL \url{https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2}.
 
 \end{thebibliography}

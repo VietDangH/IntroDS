@@ -1,68 +1,84 @@
-% Load after the document class and metadata. Compile with XeLaTeX.
-\usepackage{fontspec,microtype,titlesec}
-\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf,Ligatures=TeX]
-\setsansfont{SourceSans3-Regular.ttf}[Path=fonts/,BoldFont=SourceSans3-Semibold.ttf,Ligatures=TeX]
-\newfontfamily\displayface{SourceSans3-Bold.ttf}[Path=fonts/]
-
-\usepackage[left=22mm,right=22mm,top=21mm,bottom=20mm,headheight=13pt,headsep=5mm]{geometry}
-\usepackage{amsmath,amssymb,graphicx,booktabs,array,caption,xcolor,tabularx}
+% Keep the project's continuous figure, table and equation numbers.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{lmroman12-regular.otf}[
+    BoldFont=lmroman12-bold.otf,ItalicFont=lmroman12-italic.otf,
+    BoldItalicFont=lmroman10-bolditalic.otf,Ligatures=TeX]
+\fi
+\usepackage{microtype,titlesec,indentfirst}
+\titleformat*{\section}{\normalfont\Large\bfseries\raggedright}
+\titleformat*{\subsection}{\normalfont\large\bfseries\raggedright}
+\usepackage[margin=25mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,caption,tabularx}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage{fancyhdr,url}
-\definecolor{ink}{HTML}{1C2430}
-\definecolor{accent}{HTML}{2D6F94}
-\definecolor{titleink}{HTML}{1B2330}
-\newcommand{\sample}[1]{\textcolor{accent}{\textit{#1}}}
-\titleformat{\section}{\raggedright\sffamily\bfseries\fontsize{15.5}{19}\selectfont\color{titleink}}{\thesection}{.7em}{}
-\titleformat{\subsection}{\raggedright\sffamily\bfseries\fontsize{12}{14}\selectfont\color{titleink}}{\thesubsection}{.7em}{}
-\titlespacing*{\section}{0pt}{7pt}{5pt}
-\titlespacing*{\subsection}{0pt}{7pt}{4pt}
-
-\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\usepackage{fancyhdr,url,needspace,placeins}
+\usepackage[hidelinks,bookmarksnumbered,pdfpagelabels]{hyperref}
 \hypersetup{pdftitle={\ReportTitle},pdfsubject={Introduction to Data Science, semester 20261},pdfauthor={\GroupName}}
 \graphicspath{{figures/}}
-\setlength{\parindent}{1em}
-\setlength{\parskip}{0pt}
-\setlength{\emergencystretch}{1.1em}
-\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
-\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{10pt plus 2pt minus 2pt}
-\renewcommand{\topfraction}{.92}\renewcommand{\dbltopfraction}{.88}
-\renewcommand{\textfraction}{.10}\renewcommand{\dblfloatpagefraction}{.72}
-\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\counterwithout{equation}{chapter}
+\renewcommand{\bibname}{References}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{1.8pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.15}
+\linespread{1.09}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.78}
 \raggedbottom
-\clubpenalty=8000 \widowpenalty=8000
-\renewcommand{\arraystretch}{1.18}
-\captionsetup{font=small,labelfont={sf,bf},labelsep=space,justification=raggedright,singlelinecheck=false,skip=5pt,hypcap=false}
-\setlength{\bibsep}{8pt plus .5pt minus .4pt}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\captionsetup{font=small,labelfont=bf,margin=5pt}
+\captionsetup[table]{position=top,skip=7pt}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\itshape \ShortTitle}
-\newcommand{\taskheader}[1]{\fancyhead[L]{\small\itshape #1}}
-\newcommand{\stepheading}[1]{\subsection*{#1}}
-\fancyhead[R]{\small \RunningLabel}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.25pt}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter.\ #1}{}}
+\fancyhead[L]{\small\nouppercase{\leftmark}}\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\bibfont}{\normalfont\interlinepenalty=10000\relax}
+\setlength{\bibsep}{7pt plus 1pt minus 1pt}
+\newcommand{\sample}[1]{\emph{#1}}
+\newcommand{\stepheading}[1]{\Needspace{5\baselineskip}\subsection*{#1}}
+\newcommand{\sublead}[1]{\par\smallskip\indent\textbf{#1}\enspace\ignorespaces}
 
-\newcommand{\plate}[3]{%
-\par\vspace{8pt}\noindent\begin{minipage}{\textwidth}\centering
-\includegraphics[width=\linewidth]{#1.pdf}\par\vspace{3pt}
-\begin{minipage}{.975\textwidth}\captionof{figure}{#2}\label{#3}\end{minipage}
-\end{minipage}\par\vspace{5pt}\ignorespaces}
-\newcommand{\sublead}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{titleink}#1}\enspace\ignorespaces}
+\newcommand{\abstracttask}[2]{%
+\par\medskip\noindent\textbf{Task #1. #2}\par\nobreak\indent\ignorespaces}
 \newcommand{\opening}[1]{%
-\color{ink}
-\begin{center}
-{\fontsize{28}{32}\selectfont\displayface\color{titleink}\ReportTitle}\par\vspace{8pt}
-{\large\sffamily\bfseries\GroupName}\par\vspace{3pt}
-{\small Introduction to Data Science\qquad Semester 20261}
-\end{center}
-\vspace{3pt}\begin{center}\begin{minipage}{.96\textwidth}\small
-\setlength{\parskip}{2.5pt}
-{\sffamily\bfseries Abstract}\enspace #1
-\end{minipage}\end{center}\vspace{4pt}
-\thispagestyle{plain}}
-\newcommand{\tableblock}[3]{\par\smallskip\begin{center}\begin{minipage}{.98\linewidth}
-\small\centering\setlength{\tabcolsep}{5pt}
-#2\par\captionof{table}{#3}\label{#1}\end{minipage}\end{center}\par\ignorespaces}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{9mm}
+{\large\bfseries Introduction to Data Science\par}
+{\large Semester 20261\par}
+\vspace{30mm}
+\includegraphics[height=60mm]{university-logo.png}\par
+\vspace{13mm}
+\hrule\vspace{6mm}
+{\Large\bfseries\ReportTitle\par}
+\vspace{6mm}\hrule
+\vspace{16mm}
+{\large\bfseries\GroupName\par}
+\end{titlepage}
+\pagenumbering{roman}\hypersetup{pageanchor=true}
+\chapter*{Abstract}\markboth{Abstract}{}
+\pdfbookmark[0]{Abstract}{abstract}
+#1\par
+\clearpage\pagenumbering{arabic}}
+
+\newcommand{\plate}[4][1]{%
+\begin{figure}[htbp]\centering
+\includegraphics[width=#1\linewidth]{#2.pdf}
+\caption{#3}\label{#4}
+\end{figure}\ignorespaces}
+\newcommand{\tableblock}[3]{%
+\begin{table}[htbp]\small\centering\setlength{\tabcolsep}{4pt}
+\caption{#3}\label{#1}
+#2
+\end{table}\ignorespaces}
 \newcommand{\fig}[1]{Figure~\ref{fig:#1}}
 \newcommand{\tab}[1]{Table~\ref{tab:#1}}
 \newcommand{\rank}{\operatorname{rank}}
@@ -71,11 +87,3 @@
 \newcommand{\Top}{\operatorname{Top}}
 \newcommand{\rrf}{\operatorname{RRF}}
 \newcommand{\pct}{\operatorname{pct}}
-\newcommand{\light}[1]{\textcolor{accent}{#1}}
-\setlength{\parskip}{2pt}
-\setlength{\parindent}{1em}
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\titlespacing*{\section}{0pt}{8pt}{6pt}
-\titlespacing*{\subsection}{0pt}{9pt}{4pt}
-\renewcommand{\arraystretch}{1.17}

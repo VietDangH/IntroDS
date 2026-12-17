@@ -1,0 +1,29 @@
+[
+ {
+  "bonus_max_abs": 0.0,
+  "device": "cpu",
+  "graph_seconds": 1.5451462900000479,
+  "iterations": 25,
+  "max_abs": 0.0,
+  "same": true,
+  "seconds": 2.365747748999979
+ },
+ {
+  "bonus_max_abs": 5.290906601729262e-15,
+  "device": "cuda",
+  "graph_seconds": 0.12590654899997844,
+  "iterations": 25,
+  "max_abs": 2.47198095326695e-17,
+  "same": true,
+  "seconds": 0.21796348600003057
+ },
+ {
+  "bonus_max_abs": 5.290906601729262e-15,
+  "device": "cuda",
+  "graph_seconds": 0.11088824199998726,
+  "iterations": 25,
+  "max_abs": 2.5153490401663703e-17,
+  "same": true,
+  "seconds": 0.10042608699995981
+ }
+]
