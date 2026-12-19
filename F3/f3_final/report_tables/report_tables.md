@@ -18,18 +18,16 @@ breadth_nclusters 43484   5.4598   5.0000   10.0000   18.0000    20.0000   -0.12
         desc_core 43484  57.2780   8.0000  137.0000  820.1700  4306.0000   -0.0918
   credit_evidence 43484   1.3069   0.5256    2.6425   12.6814   249.3818   -0.3176
       credit_frac 43484   1.2099   0.3907    2.1194   12.9161   621.4810   -0.3648
-          indeg_W 43484  33.8777  13.0000   64.0000  324.0000  8729.0000   -0.0163
-   strong_indeg_W 43484   5.0793   2.0000   12.0000   42.0000   374.0000    0.0514
-      longevity_W 43484   0.7280   0.8000    1.0000    1.0000     1.0000   -0.6078
-        breadth_W 43484   0.5813   0.5799    0.7007    0.7823     0.9270   -0.0844
-      desc_core_W 43484  45.9108   7.0000  110.0000  630.0000  3796.0000   -0.0167
+          indeg_W 21972  41.8264  17.0000   82.0000  388.8700  8729.0000    0.1282
+   strong_indeg_W 21972   5.7034   3.0000   14.0000   46.0000   213.0000    0.1137
+      longevity_W 21972   0.8983   1.0000    1.0000    1.0000     1.0000    0.0578
+        breadth_W 21972   0.5862   0.5851    0.7097    0.7941     0.9270   -0.0925
+      desc_core_W 21972  58.6870  11.0000  154.0000  676.0000  3426.0000    0.1186
       A_authority 43484   0.5000   0.4795    0.8637    0.9783     0.9884   -0.0468
      F_foundation 43484   0.5000   0.4875    0.7358    0.9144     0.9967   -0.5863
         S_seminal 43484   0.5000   0.4826    0.7669    0.9237     0.9925   -0.2864
  S_seminal_cohort 43484   0.5028   0.4922    0.7747    0.9155     0.9940    0.0014
          S_window 21972   0.5000   0.4962    0.7684    0.9002     0.9454    0.1083
-
-> **Note (cached snapshot warning):** Prior to the fix in `scripts/export_report_tables.py`, the `*_W` rows (`indeg_W`, `strong_indeg_W`, `longevity_W`, `breadth_W`, `desc_core_W`, `n=43484`) were computed over the global eligible pool including 2021–2023 papers with incomplete 5-year windows. Do **not** cite `rho_year` from those five cached rows (e.g., `longevity_W = -0.6078`). Only `S_window` (`n=21972`, `rho_year = +0.1083`) is evaluated on the valid window-eligible pool.
 
 ## Spearman Matrix (7 Core Metrics)
                indeg  pagerank  hits_auth   kcore  breadth_disp  longevity  desc_core

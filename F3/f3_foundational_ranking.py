@@ -35,8 +35,8 @@ CONFIG = dict(
     st_model="allenai-specter",
     # emb_cache="emb_cache.npz",          # dung lai emb_cache.npz tu thu muc khac
     # recluster_from="f3_final/cluster_state.npz",        # lay E da giam chieu tu cluster_state.npz cu de fit lai KMeans
-    # cluster_state=None,                        # KHONG dat khi can phan cum lai; dien duong dan khi da co cum chot
-    # cluster_names=None,                        # duong dan f3_clusters.csv da dien final_name
+    cluster_state="cluster_state.npz",                        # KHONG dat khi can phan cum lai; dien duong dan khi da co cum chot
+    cluster_names="f3_final/f3_clusters.csv",                        # duong dan f3_clusters.csv da dien final_name
     # gold_titles=None,                          # smoke test nhanh (file .txt, moi dong 1 tieu de)
 )
 
