@@ -1,0 +1,437 @@
+16:29:50 | F3 - Explainable Foundational Paper Ranking | tham so: out_dir=f3_final, embed_backend=st, st_model=allenai-specter, batch_size=64, no_cache=False, emb_cache=emb_cache.npz, recluster_from=f3_final/cluster_state.npz, cluster_state=None, cluster_names=None, pca_dim=128, k=20, k_min=6, k_max=60, k_tol=0.003, k_step=2, min_cluster=10, window=5, obs_year=2025, min_age=2, min_cohort=30, min_citers=5, shrink_m=5.0, w_auth=0.5, gamma=0.5, core_hops=3, q_pos=0.75, min_adopt=3, max_terms=8, max_df_term=0.002, min_prior_docs=500, desc_metric=desc_core, breadth_metric=breadth_disp, gold_titles=None, top_n=20, audit_n=210, keep_existing_audit=False, seed=42
+16:29:50 | 
+16:29:50 | ============================================================================================
+16:29:50 | 1. NAP DU LIEU & DUNG DO THI TRICH DAN
+16:29:50 | ============================================================================================
+16:29:53 |   doc papers: papers_final.jsonl -> 130855 dong, cot: ['paperId', 'title', 'abstract', 'year', 'conference', 'externalIds', 'citationCount', 'in_official_list', 'abstract_from', 'references_from', 'list_source']
+16:29:57 |   doc refs: references_final.jsonl -> 130855 dong, cot: ['paperId', 'references']
+16:30:02 |   doc outside: outside_papers.jsonl -> 277741 dong, cot: ['paperId', 'title', 'year', 'publicationDate', 'venue', 'abstract', 'citationCount', 'source', 'cited_by_in_set', 'merged_ids']
+16:30:02 |   papers_final: 130855 | references_final: 130855 | outside_papers: 277741 (bo 0 dong trung voi corpus)
+16:30:03 |   node = 408596 (130855 trong corpus, 277741 ngoai corpus); alias id (merged_ids) = 2291
+16:30:04 |   [corpus] n=130855 | co_year=130855 | thieu_year=0 | abs>=20=128864 | abs>=50=128797 | abs>200=128491 | thieu_abs(<20)=1991
+16:30:04 |   [outside] n=277741 | co_year=260218 | thieu_year=17523 | abs>=20=155783 | abs>=50=155734 | abs>200=155013 | thieu_abs(<20)=121958
+16:30:04 |   thieu year (tong): 17523 | thieu abstract (<20 ky tu, tong): 123949 (title-only van duoc embedding)
+16:30:14 |   tong so reference: 5519091 | khop duoc node: 5161650 (93.5%) | khong khop: 357441 | self-loop: 0 | trung lap: 0
+16:30:14 |   canh trich dan sau khi bo trung/self-loop: 5161650 (corpus->corpus 2474686, corpus->outside 2686964)
+16:30:14 |   canh nguoc thoi gian (cited moi hon citing): 18102 (0.35%) -> bi loai khoi G_flow; canh thieu nam: 126984
+16:30:14 |   bai trong corpus khong co canh di (thieu danh sach reference): 14540
+16:30:15 |   obs_year (nam quan sat) = 2025
+16:30:15 |   cat moc obs_year: loai 724149 canh co dau mut nam > 2025
+16:30:15 | 
+16:30:15 | ============================================================================================
+16:30:15 | 2. EMBEDDING + KMEANS (phan cum de lam cohort & do breadth)
+16:30:15 | ============================================================================================
+16:30:18 |   TAI SU DUNG embedding da giam chieu (dim=128) tu f3_final/cluster_state.npz: 392303/408596 node co embedding (bo qua buoc tinh embedding + PCA)
+16:30:18 |   fit KMeans tren 128797 node TRONG CORPUS co abstract >= 50 ky tu; 263506 node con lai (title-only + outside) duoc GAN vao tam cum gan nhat
+16:30:18 |   dung k co dinh = 20
+16:30:49 |   CHAT LUONG CUM cuoi (toan bo): silhouette(cos)=0.0818 davies-bouldin=3.177 | (corpus-only): silhouette(cos)=0.0989 davies-bouldin=3.070 | k=20
+16:30:49 |   cap tam cum gan nhau nhat (cosine): C8-C16:0.574, C5-C7:0.541, C0-C10:0.538, C0-C12:0.531, C8-C13:0.527, C15-C16:0.524, C7-C8:0.501, C5-C13:0.492, C0-C18:0.484, C6-C11:0.483
+16:32:10 |   DA LUU phan cum -> f3_final/cluster_state.npz, f3_clusters.csv, cluster_assignments.csv
+16:32:10 |   Lan sau: them  --cluster_state f3_final\cluster_state.npz  de bo qua embedding + KMeans
+16:32:10 | 
+  DE XUAT TEN CUM (c-TF-IDF tren corpus; kem 3 bai corpus gan tam cum nhat de ban dat ten cuoi cung):
+16:32:10 |   C0  n=31693   n_corpus=6813    nam_tv=2014  (corpus=2021 ) -> causal / inference / distribution
+16:32:10 |        tu khoa : causal, inference, distribution, bayesian, estimation, variables, sampling, gaussian, variational, regression, posterior, latent, statistical, sample, process
+16:32:10 |        dai dien: Fast and Flexible Inference of Joint Distributions from their Marginals || Finite-Dimensional BFRY Priors and Variational Bayesian Inference for Power Law Models || Learning Large-Scale Poisson DAG Models based on OverDispersion Scoring
+16:32:10 |   C1  n=23852   n_corpus=6812    nam_tv=2021  (corpus=2025 ) -> reasoning / llms / language
+16:32:10 |        tu khoa : reasoning, llms, language, agents, large, knowledge, search, planning, evaluation, problems, generation, complex, program, design, capabilities
+16:32:10 |        dai dien: THOR: Tool-Integrated Hierarchical Optimization via RL for Mathematical Reasoning || Reasoning-as-Logic-Units: Scaling Test-Time Reasoning in Large Language Models Through Lo… || ZebraLogic: On the Scaling Limits of LLMs for Logical Reasoning
+16:32:10 |   C2  n=13157   n_corpus=6256    nam_tv=2022  (corpus=2023 ) -> video / temporal / motion
+16:32:10 |        tu khoa : video, temporal, motion, action, frames, recognition, visual, understanding, state-of-the-art, information, event, features, human, object, generation
+16:32:10 |        dai dien: MOSO: Decomposing MOtion, Scene and Object for Video Prediction || VideoMamba: State Space Model for Efficient Video Understanding || Time Is MattEr: Temporal Self-supervision for Video Transformers
+16:32:10 |   C3  n=19017   n_corpus=6578    nam_tv=2020  (corpus=2022 ) -> gradient / optimization / generalization
+16:32:10 |        tu khoa : gradient, optimization, generalization, architectures, weights, loss, accuracy, descent, layer, linear, function, parameters, quantization, pruning, theoretical
+16:32:10 |        dai dien: Sharp Minima Can Generalize For Deep Nets || Generalization Properties of NAS under Activation and Skip Connection Search || A Layer-Wise Natural Gradient Optimizer for Training Deep Neural Networks
+16:32:10 |   C4  n=11568   n_corpus=4813    nam_tv=2022  (corpus=2023 ) -> graph / gnns / node
+16:32:10 |        tu khoa : graph, gnns, node, information, prediction, knowledge, structure, representation, embedding, molecular, structural, state-of-the-art, features, classification, real-world
+16:32:10 |        dai dien: Iterative Deep Graph Learning for Graph Neural Networks: Better and Robust Node Embeddings || AutoGEL: An Automated Graph Neural Network with Explicit Link Information || Graph Condensation for Graph Neural Networks
+16:32:10 |   C5  n=14097   n_corpus=6954    nam_tv=2021  (corpus=2022 ) -> segmentation / object / detection
+16:32:10 |        tu khoa : segmentation, object, detection, semantic, image, instance, features, state-of-the-art, labels, domain, information, regions, annotations, supervised, classes
+16:32:10 |        dai dien: Weakly-Supervised Concealed Object Segmentation with SAM-based Pseudo Labeling and Multi-… || Non-Salient Region Object Mining for Weakly Supervised Semantic Segmentation || Open-Vocabulary Camouflaged Object Segmentation
+16:32:10 |   C6  n=13129   n_corpus=6589    nam_tv=2021  (corpus=2023 ) -> reinforcement / policy / reward
+16:32:10 |        tu khoa : reinforcement, policy, reward, offline, policies, agent, exploration, function, value, control, environment, optimization, optimal, action, sample
+16:32:10 |        dai dien: The Courage to Stop: Overcoming Sunk Cost Fallacy in Deep Reinforcement Learning || Regularized Anderson Acceleration for Off-Policy Deep Reinforcement Learning || Truncated Horizon Policy Search: Combining Reinforcement Learning & Imitation Learning
+16:32:10 |   C7  n=16644   n_corpus=5936    nam_tv=2020  (corpus=2021 ) -> image / vision / feature
+16:32:10 |        tu khoa : image, vision, feature, recognition, convolutional, visual, classification, attention, detection, object, state-of-the-art, accuracy, representations, information, cnns
+16:32:10 |        dai dien: Conformer: Local Features Coupling Global Representations for Visual Recognition || Visformer: The Vision-friendly Transformer || Dual-stream Network for Visual Recognition
+16:32:10 |   C8  n=17643   n_corpus=6834    nam_tv=2021  (corpus=2023 ) -> image / reconstruction / rendering
+16:32:10 |        tu khoa : image, reconstruction, rendering, restoration, quality, super-resolution, scene, depth, diffusion, camera, state-of-the-art, light, imaging, gaussian, information
+16:32:10 |        dai dien: Exploiting Deblurring Networks for Radiance Fields || Ultra-High-Definition Image HDR Reconstruction via Collaborative Bilateral Learning || Image Correction via Deep Reciprocating HDR Transformation
+16:32:10 |   C9  n=11007   n_corpus=4388    nam_tv=2021  (corpus=2023 ) -> adversarial / attacks / robustness
+16:32:10 |        tu khoa : adversarial, attacks, robustness, backdoor, privacy, defense, examples, perturbations, federated, detection, samples, accuracy, face, image, generative
+16:32:10 |        dai dien: Catastrophic Overfitting: A Potential Blessing in Disguise || Cross-Domain Transferability of Adversarial Perturbations || Randomized Adversarial Training via Taylor Expansion
+16:32:10 |   C10 n=49363   n_corpus=6630    nam_tv=2010  (corpus=2016 ) -> clustering / kernel / matrix
+16:32:10 |        tu khoa : clustering, kernel, matrix, classification, sparse, regression, feature, linear, problems, number, subspace, selection, set, optimization, function
+16:32:10 |        dai dien: Robust Discriminative Clustering with Sparse Regularizers || A Supervised Low-Rank Method for Learning Invariant Subspaces || Convex Sparse Coding, Subspace Learning, and Semi-Supervised Extensions
+16:32:10 |   C11 n=14470   n_corpus=4857    nam_tv=2022  (corpus=2024 ) -> motion / navigation / planning
+16:32:10 |        tu khoa : motion, navigation, planning, driving, robot, manipulation, environments, human, agents, world, trajectory, autonomous, policy, reasoning, visual
+16:32:10 |        dai dien: TIC-VLA: A Think-in-Control Vision-Language-Action Model for Robot Navigation in Dynamic … || IRASim: A Fine-Grained World Model for Robot Manipulation || VLA-R1: Enhancing Reasoning in Vision-Language-Action Models
+16:32:10 |   C12 n=22465   n_corpus=6256    nam_tv=2018  (corpus=2022 ) -> regret / online / fairness
+16:32:10 |        tu khoa : regret, online, fairness, optimal, games, bandit, agents, setting, bound, number, decision, social, linear, consider, feedback
+16:32:10 |        dai dien: Optimal and Efficient Dynamic Regret Algorithms for Non-Stationary Dueling Bandits || Optimal Design for Multinomial Logit Model with Applications to Best Assortment Identific… || Bandit Learning with Positive Externalities
+16:32:10 |   C13 n=23762   n_corpus=9787    nam_tv=2020  (corpus=2022 ) -> point / pose / estimation
+16:32:10 |        tu khoa : point, pose, estimation, depth, object, reconstruction, shape, cloud, scene, camera, images, geometric, state-of-the-art, surface, human
+16:32:10 |        dai dien: GGPT: Geometry Grounded Point Transformer || Efficient Dense Point Cloud Object Reconstruction Using Deformation Vector Fields || Coupled Iterative Refinement for 6D Multi-Object Pose Estimation
+16:32:10 |   C14 n=31986   n_corpus=9779    nam_tv=2023  (corpus=2025 ) -> language / llms / large
+16:32:10 |        tu khoa : language, llms, large, text, knowledge, reasoning, generation, fine-tuning, attention, tokens, information, inference, evaluation, alignment, human
+16:32:10 |        dai dien: Supervised Knowledge Makes Large Language Models Better In-context Learners || ARGS: Alignment as Reward-Guided Search || Efficient Streaming Language Models with Attention Sinks
+16:32:10 |   C15 n=13067   n_corpus=7069    nam_tv=2024  (corpus=2024 ) -> visual / image / multimodal
+16:32:10 |        tu khoa : visual, image, multimodal, language, text, reasoning, vision, vlms, large, understanding, retrieval, semantic, mllms, clip, attention
+16:32:10 |        dai dien: Visually-Augmented Language Modeling || Marten: Visual Question Answering with Mask Generation for Multi-modal Document Understan… || Coarse-to-Fine Vision-Language Pre-training with Fusion in the Backbone
+16:32:10 |   C16 n=14036   n_corpus=7770    nam_tv=2024  (corpus=2024 ) -> generation / diffusion / image
+16:32:10 |        tu khoa : generation, diffusion, image, editing, generative, style, synthesis, quality, latent, text, visual, video, generate, content, human
+16:32:10 |        dai dien: MatPedia: A Universal Generative Foundation for High-Fidelity Material Synthesis || Diverse and Stable 2D Diffusion Guided Text to 3D Generation with Noise Recalibration || Composer: Creative and Controllable Image Synthesis with Composable Conditions
+16:32:10 |   C17 n=20136   n_corpus=4438    nam_tv=2018  (corpus=2023 ) -> time / series / forecasting
+16:32:10 |        tu khoa : time, series, forecasting, temporal, dynamics, modeling, prediction, latent, recurrent, dynamical, real-world, brain, information, representations, complex
+16:32:10 |        dai dien: ContiFormer: Continuous-Time Transformer for Irregular Time Series Modeling || Slimming the Fat-Tail: Morphing-Flow for Adaptive Time Series Modeling || Koopman Neural Operator Forecaster for Time-series with Temporal Distributional Shifts
+16:32:10 |   C18 n=17595   n_corpus=4668    nam_tv=2017  (corpus=2022 ) -> optimization / gradient / convergence
+16:32:10 |        tu khoa : optimization, gradient, convergence, stochastic, problems, convex, descent, function, optimal, bounds, complexity, linear, rate, epsilon, sgd
+16:32:10 |        dai dien: Stochastic Smoothed Primal-Dual Algorithms for Nonconvex Optimization with Linear Inequal… || SGDA with shuffling: faster convergence for nonconvex-PŁ minimax optimization || Optimal Extragradient-Based Algorithms for Stochastic Variational Inequalities with Separ…
+16:32:10 |   C19 n=13616   n_corpus=7628    nam_tv=2022  (corpus=2023 ) -> domain / label / samples
+16:32:10 |        tu khoa : domain, label, samples, knowledge, classes, classification, adaptation, distribution, target, generalization, feature, loss, source, distillation, federated
+16:32:10 |        dai dien: Federated Learning from Only Unlabeled Data with Class-Conditional-Sharing Clients || Partial Label Unsupervised Domain Adaptation with Class-Prototype Alignment || Active Learning with Cross-Class Knowledge Transfer
+16:32:10 | 
+16:32:10 | ============================================================================================
+16:32:10 | 3. CHI SO AUTHORITY TREN G_cite
+16:32:10 | ============================================================================================
+16:32:10 |   G_cite: 408596 node, 4437501 canh
+16:32:11 |   PageRank: alpha=0.85, 21 vong lap, sai so L1 cuoi = 9.91e-11
+16:32:11 |   [time] pagerank: 0.8s
+16:32:13 |   HITS: 37 vong lap, sai so L1 cuoi = 5.56e-11
+16:32:13 |   [time] hits: 2.1s
+16:32:19 |   [time] k-core: 5.4s
+16:32:19 |   k-core (do thi vo huong, 4431919 canh): max core = 45
+16:32:19 |   in-degree                  n=  408596 mean=10.86      median=3          p90=19         p99=128        max=2.001e+04
+16:32:19 |   out-degree                 n=  408596 mean=10.86      median=0          p90=47         p99=85         max=357
+16:32:19 |   pagerank                   n=  408596 mean=2.447e-06  median=1.977e-06  p90=2.776e-06  p99=9.507e-06  max=0.001196
+16:32:19 |   hits_authority             n=  408596 mean=0.0001266  median=1.59e-05   p90=0.0001777  p99=0.001665   max=0.4709
+16:32:19 |   hits_hub                   n=  408596 mean=0.0005186  median=0          p90=0.001939   p99=0.007118   max=0.01959
+16:32:19 |   k-core                     n=  408596 mean=11         median=4          p90=35         p99=45         max=45
+16:32:19 | 
+16:32:19 | ============================================================================================
+16:32:19 | 3b. DO THI DONG CHAY TRI THUC G_flow (DAG)
+16:32:19 | ============================================================================================
+16:32:19 |   canh G_cite=4437501 | loai thieu nam=124129 | loai nguoc nam=16173 | time-consistent=4297199/4437501 | canh trong chu trinh cung-nam bi loai=11928
+16:32:19 |   G_flow: 4285271 canh (cited -> citing), DAG theo nam
+16:32:19 | 
+16:32:19 | ============================================================================================
+16:32:19 | 4. BANG CHUNG KE THUA TRI THUC TREN TUNG CANH (tam giac hoa 3 tin hieu)
+16:32:19 | ============================================================================================
+16:32:56 |   ung vien thuat ngu dat ra: 373863 bai co >=1 ung vien (title-df <= 817, min_prior_docs=500); chi co hieu luc neu >= 3 bai trich dan dung no
+16:33:36 |   bai co >=1 thuat ngu duoc lan truyen (>= 3 citer dung): 8130
+16:33:37 |   so canh danh gia: 4285271
+16:33:37 |   s1 semantic (rank trong ref-list)    co du lieu: 4276719/4285271 ( 99.8%) | duong tinh: 1131594/4276719 ( 26.5% trong so co du lieu)
+16:33:37 |   s2 structure (Jaccard ref chung)     co du lieu: 2018216/4285271 ( 47.1%) | duong tinh: 503759/2018216 ( 25.0% trong so co du lieu)
+16:33:37 |   s3 lexical (term adoption)           co du lieu: 979326/4285271 ( 22.9%) | duong tinh: 73486/979326 (  7.5% trong so co du lieu)
+16:33:37 |   phan bo so tin hieu co san (0/1/2/3): [8405, 1887256, 1781825, 607785]
+16:33:37 |   phan bo so tin hieu duong tinh (0/1/2/3): [2887450, 1096136, 292352, 9333]
+16:33:37 |   phan tang canh tren G_flow (avail>=2=2389610): strong=301685 (7.04%) | mid=646148 (15.08%) | weak=1441777 (33.64%) | thieu_tin_hieu(<2)=1895661 (44.24%)
+16:33:37 |   CANH STRONG (>=2 tin hieu duong tinh): 301685 = 7.04% tong canh | tren canh co >=2 tin hieu: 12.62%
+16:33:37 |   Spearman giua cac tin hieu (kiem tra co doc lap khong):
+16:33:41 | 
+              s1_semantic  s2_structure  s3_lexical
+s1_semantic         1.000         0.496       0.186
+s2_structure        0.496         1.000       0.136
+s3_lexical          0.186         0.136       1.000
+16:33:41 | 
+16:33:41 | ============================================================================================
+16:33:41 | 5. CHI SO FOUNDATION (breadth, longevity, descendants) + BIEN THE
+16:33:41 | ============================================================================================
+16:33:41 |   [breadth]
+16:33:42 |     do phan tan ngu nghia trung binh (prior) = 0.6321; shrinkage m=5.0
+16:33:43 |   [longevity] so nam khac nhau co it nhat 1 trich dan (bo trich dan cung nam: yr[cf] > yr[df_])
+16:33:43 |     longevity max (toan bo) = 16 | max (corpus) = 15
+16:33:43 |   [descendants] cac bien the:
+16:33:49 |   [time] reach 2-hop (moi canh): 5.4s
+16:33:49 |   [time] reach 3-hop (canh strong): 0.5s
+16:33:50 |     credit-flow gamma=0.5: 17 vong lap, sai so max = 4.11e-10
+16:33:50 |     credit-flow gamma=0.5: 15 vong lap, sai so max = 7.37e-10
+16:33:50 |     KIEM TRA BAO HOA (descendants / so bai xuat ban sau no): 
+16:33:50 |   desc_2hop_all / later      n=  391073 mean=0.0007419  median=7.946e-05  p90=0.001201   p99=0.01176    max=0.2598
+16:33:50 |   desc_core / later          n=  391073 mean=4.272e-05  median=0          p90=2.266e-05  p99=0.0009321  max=0.03162
+16:33:50 |     ti le bai co desc_2hop_all > 50% so bai sau: 0.00% | desc_core: 0.00%  (cao => chi so chi do tuoi)
+16:33:50 |   [cua so thoi gian W=5 nam: chi tinh trich dan trong (nam bai, nam bai+W]]
+16:33:52 |     bai du cua so quan sat (nam + W <= 2025): toan bo=214886/408596 | trong corpus=37952/130855
+16:33:54 | 
+16:33:54 | ============================================================================================
+16:33:54 | 6. THONG KE CAC CHI SO & TUONG QUAN (E1)
+16:33:54 | ============================================================================================
+16:33:54 |   [Tren toan bo node]
+16:33:54 |   indeg                      n=  408596 mean=10.86      median=3          p90=19         p99=128        max=2.001e+04
+16:33:54 |   pagerank                   n=  408596 mean=2.447e-06  median=1.977e-06  p90=2.776e-06  p99=9.507e-06  max=0.001196
+16:33:54 |   hits_auth                  n=  408596 mean=0.0001266  median=1.59e-05   p90=0.0001777  p99=0.001665   max=0.4709
+16:33:54 |   kcore                      n=  408596 mean=11         median=4          p90=35         p99=45         max=45
+16:33:54 |   breadth_disp               n=  408596 mean=0.6117     median=0.6321     p90=0.6984     p99=0.7923     max=0.9496
+16:33:54 |   breadth_entropy            n=  299731 mean=0.2539     median=0.2314     p90=0.4924     p99=0.7083     max=0.9643
+16:33:54 |   breadth_nclusters          n=  408596 mean=2.399      median=2          p90=5          p99=13         max=20
+16:33:54 |   longevity                  n=  408596 mean=2.463      median=2          p90=6          p99=12         max=16
+16:33:54 |   desc_2hop_all              n=  408596 mean=150.8      median=12         p90=225        p99=2530       max=7.12e+04
+16:33:54 |   desc_core                  n=  408596 mean=6.705      median=0          p90=2          p99=156        max=4306
+16:33:54 |   credit_evidence            n=  408596 mean=0.3196     median=0.08428    p90=0.6156     p99=4.01       max=249.4
+16:33:54 |   credit_frac                n=  408596 mean=0.3128     median=0.07533    p90=0.5171     p99=3.85       max=621.5
+16:33:54 |   indeg_W                    n=  408596 mean=6.675      median=1          p90=12         p99=87         max=8729
+16:33:54 |   strong_indeg_W             n=  408596 mean=0.6314     median=0          p90=1          p99=14         max=374
+16:33:54 |   longevity_W                n=  408596 mean=0.2825     median=0.2        p90=0.8        p99=1          max=1
+16:33:54 |   breadth_W                  n=  408596 mean=0.5944     median=0.6058     p90=0.6502     p99=0.7479     max=0.9425
+16:33:54 |   desc_core_W                n=  408596 mean=5.287      median=0          p90=1          p99=123        max=3796
+16:33:54 | 
+  [Chi tren node corpus eligible (base)]
+16:33:54 |   indeg                      n=   43484 mean=43.61      median=16         p90=78         p99=438        max=2.001e+04
+16:33:54 |   pagerank                   n=   43484 mean=4.151e-06  median=2.501e-06  p90=5.782e-06  p99=2.824e-05  max=0.001196
+16:33:54 |   hits_auth                  n=   43484 mean=0.0006444  median=0.0001625  p90=0.001108   p99=0.00753    max=0.4709
+16:33:54 |   kcore                      n=   43484 mean=32.89      median=35         p90=44         p99=45         max=45
+16:33:54 |   breadth_disp               n=   43484 mean=0.5899     median=0.5879     p90=0.7133     p99=0.7956     max=0.939
+16:33:54 |   breadth_entropy            n=   43479 mean=0.3704     median=0.3727     p90=0.5965     p99=0.7682     max=0.9615
+16:33:54 |   breadth_nclusters          n=   43484 mean=5.46       median=5          p90=10         p99=18         max=20
+16:33:54 |   longevity                  n=   43484 mean=4.598      median=4          p90=8          p99=12         max=15
+16:33:54 |   desc_2hop_all              n=   43484 mean=612.3      median=135        p90=1217       p99=8583       max=7.12e+04
+16:33:54 |   desc_core                  n=   43484 mean=57.28      median=8          p90=137        p99=820.2      max=4306
+16:33:54 |   credit_evidence            n=   43484 mean=1.307      median=0.5256     p90=2.643      p99=12.68      max=249.4
+16:33:54 |   credit_frac                n=   43484 mean=1.21       median=0.3907     p90=2.119      p99=12.92      max=621.5
+16:33:54 |   indeg_W                    n=   43484 mean=33.88      median=13         p90=64         p99=324        max=8729
+16:33:54 |   strong_indeg_W             n=   43484 mean=5.079      median=2          p90=12         p99=42         max=374
+16:33:54 |   longevity_W                n=   43484 mean=0.728      median=0.8        p90=1          p99=1          max=1
+16:33:54 |   breadth_W                  n=   43484 mean=0.5813     median=0.5799     p90=0.7007     p99=0.7823     max=0.927
+16:33:54 |   desc_core_W                n=   43484 mean=45.91      median=7          p90=110        p99=630        max=3796
+16:33:54 | 
+  Spearman giua cac chi so (tren corpus eligible):
+16:33:54 | 
+              indeg  pagerank  hits_auth  kcore  breadth_disp  longevity  desc_core
+indeg         1.000     0.934      0.813  0.538        -0.011      0.475      0.651
+pagerank      0.934     1.000      0.696  0.379         0.024      0.607      0.612
+hits_auth     0.813     0.696      1.000  0.768         0.075      0.221      0.588
+kcore         0.538     0.379      0.768  1.000        -0.039     -0.079      0.519
+breadth_disp -0.011     0.024      0.075 -0.039         1.000      0.072     -0.237
+longevity     0.475     0.607      0.221 -0.079         0.072      1.000      0.277
+desc_core     0.651     0.612      0.588  0.519        -0.237      0.277      1.000
+16:33:54 | 
+  Tuong quan giua cac bien the descendants / breadth (tren corpus eligible):
+16:33:55 | 
+                   desc_2hop_all  desc_core  credit_evidence  credit_frac  pagerank  breadth_disp  breadth_entropy  breadth_nclusters
+desc_2hop_all              1.000      0.573            0.829        0.857     0.878         0.106            0.333              0.626
+desc_core                  0.573      1.000            0.696        0.619     0.612        -0.237            0.094              0.377
+credit_evidence            0.829      0.696            1.000        0.977     0.970        -0.084            0.270              0.626
+credit_frac                0.857      0.619            0.977        1.000     0.994         0.009            0.327              0.672
+pagerank                   0.878      0.612            0.970        0.994     1.000         0.024            0.327              0.665
+breadth_disp               0.106     -0.237           -0.084        0.009     0.024         1.000            0.636              0.468
+breadth_entropy            0.333      0.094            0.270        0.327     0.327         0.636            1.000              0.841
+breadth_nclusters          0.626      0.377            0.626        0.672     0.665         0.468            0.841              1.000
+16:33:55 | 
+  Trang thai (toan bo): eligible=126195, low_evidence=176634, no_year=17523, too_recent=88244 | nghi la survey: 5411
+16:33:55 |   Trang thai (chi corpus): eligible=43484, low_evidence=28628, no_year=0, too_recent=58743 | eligible_global=43484 | eligible_window=21972 | nghi la survey (corpus): 24
+16:33:55 | 
+16:33:55 | ============================================================================================
+16:33:55 | 7. TINH DIEM S_seminal / S_seminal_cohort / S_window
+16:33:55 | ============================================================================================
+16:33:55 |   CO SO XEP HANG (phan vi): chi 43484/130855 node corpus 'eligible' (tong node=408596; co nam, tuoi >= 2, >= 5 citer). Node khac (bao gom outside): diem = NaN
+16:33:55 |   breadth chinh = breadth_disp | descendants chinh = desc_core
+16:33:55 |   ti le bai 'eligible' co descendants = 0: 20.0%
+16:33:55 |   Spearman(A_authority, F_foundation) tren node eligible = 0.562 (thap = hai nhom bo sung cho nhau; cao = Foundation chi lap lai Authority)
+16:33:56 |   cohort (chi dem node eligible): year_x_cluster=42726 (98.3%), year_only=758 (cohort(nam,cum) < 30 bai -> gop theo nam), insufficient=0
+16:33:56 |   kich thuoc cohort(nam,cum) n=   43484 mean=295.2      median=276        p90=541        p99=613        max=613
+16:33:56 |   S_window: 21972 bai trong corpus du cua so 5 nam va indeg_W >= 5; phan vi tinh CHUNG tren cac bai nay (moi bai co dung 5 nam quan sat)
+16:34:08 | 
+16:34:08 | ============================================================================================
+16:34:08 | 8. KIEM TRA THIEN KIEN TUOI (Spearman(nam xuat ban, chi so); gan 0 = it phu thuoc tuoi)
+16:34:08 | ============================================================================================
+16:34:08 |   (tren 43484 node corpus eligible)
+16:34:08 |   in-degree                      rho(year) = -0.159
+16:34:08 |   pagerank                       rho(year) = -0.388
+16:34:08 |   hits_auth                      rho(year) = +0.059
+16:34:08 |   k-core                         rho(year) = +0.305
+16:34:08 |   breadth (breadth_disp)         rho(year) = -0.105
+16:34:08 |   breadth_disp                   rho(year) = -0.105
+16:34:08 |   breadth_entropy                rho(year) = -0.073
+16:34:08 |   breadth_nclusters              rho(year) = -0.129
+16:34:08 |   longevity (cong don)           rho(year) = -0.848
+16:34:08 |   descendants (desc_core)        rho(year) = -0.092
+16:34:08 |   A_authority                    rho(year) = -0.047
+16:34:08 |   F_foundation                   rho(year) = -0.586
+16:34:08 |   S_seminal (toan corpus)        rho(year) = -0.286
+16:34:08 |   S_seminal_cohort               rho(year) = +0.001
+16:34:08 |   S_window (W nam dau doi)       rho(year) = +0.108  (tren 21972 bai du cua so)
+16:34:08 | 
+  Nam trung vi cua TOP-100 (nam trung vi cua node corpus eligible = 2020):
+16:34:08 |     top-100 theo S_seminal        : nam trung vi = 2016, ti le bai cu hon 2015 = 19%
+16:34:08 |     top-100 theo S_seminal_cohort : nam trung vi = 2014, ti le bai cu hon 2015 = 50%
+16:34:08 |     top-100 theo S_window         : nam trung vi = 2018, ti le bai cu hon 2015 = 1%
+16:34:08 | 
+16:34:08 | ============================================================================================
+16:34:08 | 9. TOP-20 (khong gom survey nghi ngo; chi node corpus 'eligible')
+16:34:08 | ============================================================================================
+16:34:08 |   [cot cuoi cua moi dong: cac diem phu; C<k> = cum; '(ngoai corpus)' = bai nen tang ngoai chu de]
+16:34:08 | 
+  --- BAI TRONG CORPUS - theo S_seminal (toan corpus, con thien kiem tuoi) ---
+16:34:08 |     1. [2012] ImageNet classification with deep convolutional neural ne… | 0.993 0.993 0.887 | C3 
+16:34:08 |     2. [2015] Batch Normalization: Accelerating Deep Network Training b… | 0.988 0.961 0.945 | C7 
+16:34:08 |     3. [2015] Very Deep Convolutional Networks for Large-Scale Image Re… | 0.988 0.962 0.940 | C7 
+16:34:08 |     4. [2015] Delving Deep into Rectifiers: Surpassing Human-Level Perf… | 0.987 0.949 0.939 | C7 
+16:34:08 |     5. [2014] Generative Adversarial Nets                                | 0.986 0.981 0.893 | C9 
+16:34:08 |     6. [2015] Going Deeper With Convolutions                             | 0.986 0.949 0.788 | C7 
+16:34:08 |     7. [2014] Visualizing and Understanding Convolutional Networks       | 0.986 0.949 0.820 | C7 
+16:34:08 |     8. [2014] Sequence to Sequence Learning with Neural Networks         | 0.986 0.979 0.917 | C14 
+16:34:08 |     9. [2014] DeCAF: A Deep Convolutional Activation Feature for Generi… | 0.985 0.937 0.757 | C7 
+16:34:08 |    10. [2016] Deep Residual Learning for Image Recognition               | 0.984 0.955 0.943 | C7 
+16:34:08 |    11. [2014] Rich Feature Hierarchies for Accurate Object Detection an… | 0.984 0.973 0.930 | C5 
+16:34:08 |    12. [2016] Rethinking the Inception Architecture for Computer Vision  | 0.984 0.951 0.922 | C7 
+16:34:08 |    13. [2015] Neural Machine Translation by Jointly Learning to Align a… | 0.984 0.965 0.901 | C14 
+16:34:08 |    14. [2011] Unbiased look at dataset bias                              | 0.984 0.992 0.809 | C10 
+16:34:08 |    15. [2016] Identity Mappings in Deep Residual Networks                | 0.983 0.949 0.943 | C7 
+16:34:08 |    16. [2015] Show, Attend and Tell: Neural Image Caption Generation wi… | 0.983 0.935 0.939 | C15 
+16:34:08 |    17. [2015] Variational Inference with Normalizing Flows               | 0.982 0.979 0.904 | C0 
+16:34:08 |    18. [2015] Faster R-CNN: Towards Real-Time Object Detection with Reg… | 0.982 0.979 0.941 | C5 
+16:34:08 |    19. [2016] Unsupervised Representation Learning with Deep Convolutio… | 0.981 0.942 0.921 | C7 
+16:34:08 |    20. [2015] DRAW: A Recurrent Neural Network For Image Generation      | 0.981 0.955 0.909 | C16 
+16:34:08 | 
+  --- BAI TRONG CORPUS - theo S_seminal_cohort (cung nam & cung cum) ---
+16:34:08 |     1. [2011] Bayesian Learning via Stochastic Gradient Langevin Dynami… | 0.994 0.965 0.773 | C0 
+16:34:08 |     2. [2012] ImageNet classification with deep convolutional neural ne… | 0.993 0.993 0.887 | C3 
+16:34:08 |     3. [2011] Unbiased look at dataset bias                              | 0.992 0.984 0.809 | C10 
+16:34:08 |     4. [2012] Practical Bayesian Optimization of Machine Learning Algor… | 0.988 0.945 0.828 | C0 
+16:34:08 |     5. [2013] Stochastic variational inference                           | 0.983 0.935 0.864 | C0 
+16:34:08 |     6. [2012] A Kernel Two-Sample Test                                   | 0.982 0.946 0.745 | C10 
+16:34:08 |     7. [2014] Generative Adversarial Nets                                | 0.981 0.986 0.893 | C9 
+16:34:08 |     8. [2013] On the importance of initialization and momentum in deep … | 0.980 0.967 0.806 | C3 
+16:34:08 |     9. [2014] Sequence to Sequence Learning with Neural Networks         | 0.979 0.986 0.917 | C14 
+16:34:08 |    10. [2015] Faster R-CNN: Towards Real-Time Object Detection with Reg… | 0.979 0.982 0.941 | C5 
+16:34:08 |    11. [2015] Variational Inference with Normalizing Flows               | 0.979 0.982 0.904 | C0 
+16:34:08 |    12. [2010] Modeling mutual context of object and human pose in human… | 0.978 0.944 0.765 | C5 
+16:34:08 |    13. [2010] Deep learning via Hessian-free optimization                | 0.977 0.932 0.711 | C3 
+16:34:08 |    14. [2013] Distributed Representations of Words and Phrases and thei… | 0.976 0.939 0.809 | C0 
+16:34:08 |    15. [2012] Large Scale Distributed Deep Networks                      | 0.975 0.941 0.787 | C3 
+16:34:08 |    16. [2011] Algorithms for Hyper-Parameter Optimization                | 0.975 0.925 0.668 | C10 
+16:34:08 |    17. [2013] Sinkhorn Distances: Lightspeed Computation of Optimal Tra… | 0.975 0.951 0.701 | C10 
+16:34:08 |    18. [2010] Guided Image Filtering                                     | 0.975 0.871 0.713 | C8 
+16:34:08 |    19. [2013] What regularized auto-encoders learn from the data-genera… | 0.974 0.877 0.650 | C0 
+16:34:08 |    20. [2012] Multiple Choice Learning: Learning to Produce Multiple St… | 0.973 0.887 0.675 | C19 
+16:34:08 | 
+  --- BAI TRONG CORPUS - theo S_window (chi 5 nam dau doi - cong bang tuoi) ---
+16:34:08 |     1. [2020] A Simple Framework for Contrastive Learning of Visual Rep… | 0.945 0.934 0.942 | C7 
+16:34:08 |     2. [2015] Batch Normalization: Accelerating Deep Network Training b… | 0.945 0.988 0.961 | C7 
+16:34:08 |     3. [2019] EfficientNet: Rethinking Model Scaling for Convolutional … | 0.944 0.954 0.946 | C7 
+16:34:08 |     4. [2016] Identity Mappings in Deep Residual Networks                | 0.943 0.983 0.949 | C7 
+16:34:08 |     5. [2016] Deep Residual Learning for Image Recognition               | 0.943 0.984 0.955 | C7 
+16:34:08 |     6. [2017] Model-Agnostic Meta-Learning for Fast Adaptation of Deep … | 0.943 0.976 0.947 | C19 
+16:34:08 |     7. [2018] Glow: Generative Flow with Invertible 1x1 Convolutions     | 0.942 0.967 0.944 | C16 
+16:34:08 |     8. [2020] Bootstrap Your Own Latent: A New Approach to Self-Supervi… | 0.942 0.930 0.934 | C7 
+16:34:08 |     9. [2017] Densely Connected Convolutional Networks                   | 0.942 0.978 0.955 | C7 
+16:34:08 |    10. [2020] Supervised Contrastive Learning                            | 0.941 0.929 0.929 | C7 
+16:34:08 |    11. [2018] MobileNetV2: Inverted Residuals and Linear Bottlenecks     | 0.941 0.967 0.951 | C5 
+16:34:08 |    12. [2015] Faster R-CNN: Towards Real-Time Object Detection with Reg… | 0.941 0.982 0.979 | C5 
+16:34:08 |    13. [2020] Denoising Diffusion Probabilistic Models                   | 0.941 0.930 0.937 | C16 
+16:34:08 |    14. [2017] Improved Training of Wasserstein GANs                      | 0.940 0.975 0.917 | C9 
+16:34:08 |    15. [2019] Generative Modeling by Estimating Gradients of the Data D… | 0.940 0.951 0.932 | C16 
+16:34:08 |    16. [2018] Towards Deep Learning Models Resistant to Adversarial Att… | 0.940 0.965 0.938 | C9 
+16:34:08 |    17. [2015] Very Deep Convolutional Networks for Large-Scale Image Re… | 0.940 0.988 0.962 | C7 
+16:34:08 |    18. [2017] Semi-Supervised Classification with Graph Convolutional N… | 0.939 0.970 0.959 | C4 
+16:34:08 |    19. [2015] Show, Attend and Tell: Neural Image Caption Generation wi… | 0.939 0.983 0.935 | C15 
+16:34:08 |    20. [2015] Delving Deep into Rectifiers: Surpassing Human-Level Perf… | 0.939 0.987 0.949 | C7 
+16:34:08 | 
+  --- BAI NGOAI CORPUS (nen tang ngoai chu de) - theo S_seminal ---
+16:34:08 | 
+  --- SURVEY nghi ngo (tach rieng) ---
+16:34:08 |     1. [2017] Automatic differentiation in machine learning: a survey    | 0.784 | C18 
+16:34:08 |     2. [2014] Policy evaluation with temporal differences: a survey and… | 0.677 | C12 
+16:34:08 |     3. [2017] A Survey of Preference-Based Reinforcement Learning Metho… | 0.657 | C6 
+16:34:08 |     4. [2017] A survey of Algorithms and Analysis for Adaptive Online L… | 0.605 | C18 
+16:34:08 |     5. [2019] Neural Architecture Search: A Survey                       | 0.587 | C3 
+16:34:08 |     6. [2020] Representation Learning for Dynamic Graphs: A Survey       | 0.563 | C4 
+16:34:08 |     7. [2014] Off-policy learning with eligibility traces: a survey      | 0.562 | C6 
+16:34:08 |     8. [2021] Preference-based Online Learning with Dueling Bandits: A … | 0.529 | C12 
+16:34:08 |     9. [2017] Statistical Inference on Random Dot Product Graphs: a Sur… | 0.444 | C0 
+16:34:08 |    10. [2021] A Review of Robot Learning for Manipulation: Challenges, … | 0.339 | C11 
+16:34:08 | 
+  --- Phan bo goc phan tu (quadrant, tren corpus eligible) ---
+16:34:08 |   {'regular': 42459, 'classic_by_age': 406, 'foundational_both': 330, 'cohort_star': 289}
+16:34:08 | 
+  --- Top 3 moi cum theo S_seminal_cohort ---
+16:34:08 |   C0 [causal / inference / distribution]
+16:34:08 |       - [2011] Bayesian Learning via Stochastic Gradient Langevin Dynamics (S_cohort=0.994)
+16:34:08 |       - [2012] Practical Bayesian Optimization of Machine Learning Algorithms (S_cohort=0.988)
+16:34:08 |       - [2013] Stochastic variational inference (S_cohort=0.983)
+16:34:08 |   C1 [reasoning / llms / language]
+16:34:08 |       - [2017] A simple neural network module for relational reasoning (S_cohort=0.970)
+16:34:08 |       - [2016] Interaction Networks for Learning about Objects, Relations and Physics (S_cohort=0.967)
+16:34:08 |       - [2018] Towards Robust Interpretability with Self-Explaining Neural Networks (S_cohort=0.950)
+16:34:08 |   C2 [video / temporal / motion]
+16:34:08 |       - [2014] Two-Stream Convolutional Networks for Action Recognition in Videos (S_cohort=0.964)
+16:34:08 |       - [2015] Long-Term Recurrent Convolutional Networks for Visual Recognition and Desc… (S_cohort=0.953)
+16:34:08 |       - [2016] Deep multi-scale video prediction beyond mean square error (S_cohort=0.938)
+16:34:08 |   C3 [gradient / optimization / generalization]
+16:34:08 |       - [2012] ImageNet classification with deep convolutional neural networks (S_cohort=0.993)
+16:34:08 |       - [2013] On the importance of initialization and momentum in deep learning (S_cohort=0.980)
+16:34:08 |       - [2010] Deep learning via Hessian-free optimization (S_cohort=0.977)
+16:34:08 |   C4 [graph / gnns / node]
+16:34:08 |       - [2017] Semi-Supervised Classification with Graph Convolutional Networks (S_cohort=0.959)
+16:34:08 |       - [2018] Graph Attention Networks (S_cohort=0.938)
+16:34:08 |       - [2014] Spectral Networks and Locally Connected Networks on Graphs (S_cohort=0.937)
+16:34:08 |   C5 [segmentation / object / detection]
+16:34:08 |       - [2015] Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Netw… (S_cohort=0.979)
+16:34:08 |       - [2010] Modeling mutual context of object and human pose in human-object interacti… (S_cohort=0.978)
+16:34:08 |       - [2014] Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmen… (S_cohort=0.973)
+16:34:08 |   C6 [reinforcement / policy / reward]
+16:34:08 |       - [2015] Trust Region Policy Optimization (S_cohort=0.957)
+16:34:08 |       - [2016] Asynchronous Methods for Deep Reinforcement Learning (S_cohort=0.945)
+16:34:08 |       - [2020] Gradient Surgery for Multi-Task Learning (S_cohort=0.935)
+16:34:08 |   C7 [image / vision / feature]
+16:34:08 |       - [2015] Very Deep Convolutional Networks for Large-Scale Image Recognition (S_cohort=0.962)
+16:34:08 |       - [2015] Batch Normalization: Accelerating Deep Network Training by Reducing Intern… (S_cohort=0.961)
+16:34:08 |       - [2013] Deep Neural Networks for Object Detection (S_cohort=0.957)
+16:34:08 |   C8 [image / reconstruction / rendering]
+16:34:08 |       - [2010] Guided Image Filtering (S_cohort=0.975)
+16:34:08 |       - [2011] From learning models of natural image patches to whole image restoration (S_cohort=0.966)
+16:34:08 |       - [2016] Perceptual Losses for Real-Time Style Transfer and Super-Resolution (S_cohort=0.960)
+16:34:08 |   C9 [adversarial / attacks / robustness]
+16:34:08 |       - [2014] Generative Adversarial Nets (S_cohort=0.981)
+16:34:08 |       - [2016] Improved Techniques for Training GANs (S_cohort=0.955)
+16:34:08 |       - [2016] Domain-Adversarial Training of Neural Networks (S_cohort=0.952)
+16:34:09 |   C10 [clustering / kernel / matrix]
+16:34:09 |       - [2011] Unbiased look at dataset bias (S_cohort=0.992)
+16:34:09 |       - [2012] A Kernel Two-Sample Test (S_cohort=0.982)
+16:34:09 |       - [2011] Algorithms for Hyper-Parameter Optimization (S_cohort=0.975)
+16:34:09 |   C11 [motion / navigation / planning]
+16:34:09 |       - [2020] CURL: Contrastive Unsupervised Representations for Reinforcement Learning (S_cohort=0.908)
+16:34:09 |       - [2023] Simplified State Space Layers for Sequence Modeling (S_cohort=0.899)
+16:34:09 |       - [2020] Dream to Control: Learning Behaviors by Latent Imagination (S_cohort=0.893)
+16:34:09 |   C12 [regret / online / fairness]
+16:34:09 |       - [2016] Equality of Opportunity in Supervised Learning (S_cohort=0.973)
+16:34:09 |       - [2016] Censoring Representations with an Adversary (S_cohort=0.973)
+16:34:09 |       - [2017] Counterfactual Fairness (S_cohort=0.962)
+16:34:09 |   C13 [point / pose / estimation]
+16:34:09 |       - [2012] Indoor Segmentation and Support Inference from RGBD Images (S_cohort=0.971)
+16:34:09 |       - [2014] Joint Training of a Convolutional Network and a Graphical Model for Human … (S_cohort=0.962)
+16:34:09 |       - [2014] Learning Rich Features from RGB-D Images for Object Detection and Segmenta… (S_cohort=0.962)
+16:34:09 |   C14 [language / llms / large]
+16:34:09 |       - [2014] Sequence to Sequence Learning with Neural Networks (S_cohort=0.979)
+16:34:09 |       - [2015] Neural Machine Translation by Jointly Learning to Align and Translate (S_cohort=0.965)
+16:34:09 |       - [2018] Deep contextualized word representations (S_cohort=0.965)
+16:34:09 |   C15 [visual / image / multimodal]
+16:34:09 |       - [2011] Relative attributes (S_cohort=0.970)
+16:34:09 |       - [2017] CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visu… (S_cohort=0.944)
+16:34:09 |       - [2013] DeViSE: A Deep Visual-Semantic Embedding Model (S_cohort=0.942)
+16:34:09 |   C16 [generation / diffusion / image]
+16:34:09 |       - [2015] DRAW: A Recurrent Neural Network For Image Generation (S_cohort=0.955)
+16:34:09 |       - [2018] Glow: Generative Flow with Invertible 1x1 Convolutions (S_cohort=0.944)
+16:34:09 |       - [2015] Deep Generative Image Models using a Laplacian Pyramid of Adversarial Netw… (S_cohort=0.938)
+16:34:09 |   C17 [time / series / forecasting]
+16:34:09 |       - [2017] Masked Autoregressive Flow for Density Estimation (S_cohort=0.968)
+16:34:09 |       - [2018] Neural Ordinary Differential Equations (S_cohort=0.959)
+16:34:09 |       - [2020] Transformers are RNNs: Fast Autoregressive Transformers with Linear Attent… (S_cohort=0.945)
+16:34:09 |   C18 [optimization / gradient / convergence]
+16:34:09 |       - [2016] Stein Variational Gradient Descent: A General Purpose Bayesian Inference A… (S_cohort=0.970)
+16:34:09 |       - [2015] Gradient Estimation Using Stochastic Computation Graphs (S_cohort=0.970)
+16:34:09 |       - [2016] Train faster, generalize better: Stability of stochastic gradient descent (S_cohort=0.969)
+16:34:09 |   C19 [domain / label / samples]
+16:34:09 |       - [2012] Multiple Choice Learning: Learning to Produce Multiple Structured Outputs (S_cohort=0.973)
+16:34:09 |       - [2011] Domain adaptation for object recognition: An unsupervised approach (S_cohort=0.963)
+16:34:09 |       - [2012] Learning Task Grouping and Overlap in Multi-task Learning (S_cohort=0.956)
+16:34:09 | 
+16:34:09 | ============================================================================================
+16:34:09 | 11. LUU KET QUA
+16:34:09 | ============================================================================================
+16:34:26 |   audit pool (abs_both>200 & avail>=2): strong=296639, mid=618314, weak=1315429
+16:34:26 |   edge_audit_sample.csv (210 canh, da tron, KHONG co diem) + edge_audit_key.csv (khoa tang)
+16:34:26 |   LUU Y: hay sao chep va dong bang 2 file audit nay sau lan chay cuoi truoc khi cham tay!
+16:34:26 |   f3_scores.csv (408596 dong), f3_clusters.csv (20 cum), f3_run.log -> f3_final/
+16:34:26 | 
+HOAN TAT.

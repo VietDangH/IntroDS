@@ -1,0 +1,5344 @@
+[
+  {
+    "cluster": 0,
+    "current_name": "causal / inference / distribution",
+    "size_all": 31693,
+    "n_corpus": 6813,
+    "year_median_all": 2014.0,
+    "year_median_corpus": 2021.0,
+    "keywords": [
+      "inference",
+      "causal",
+      "bayesian",
+      "estimation",
+      "gaussian",
+      "variational",
+      "sampling",
+      "processes",
+      "regression",
+      "graphical",
+      "markov",
+      "latent",
+      "random",
+      "diffusion",
+      "distributions",
+      "nonparametric",
+      "conditional",
+      "statistical"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "NeurIPS": 2500,
+      "ICML": 1899,
+      "JMLR": 1046,
+      "AAAI": 737,
+      "ICLR": 526,
+      "CVPR": 50,
+      "ECCV": 40,
+      "ICCV": 15
+    },
+    "recent_years": {
+      "2017": 309,
+      "2018": 350,
+      "2019": 405,
+      "2020": 485,
+      "2021": 496,
+      "2022": 519,
+      "2023": 688,
+      "2024": 749,
+      "2025": 787,
+      "2026": 485
+    },
+    "nearest_10": [
+      {
+        "paperId": "58a03c05a7d5234a3eed328dbb54f75d3c6f4a1a",
+        "year": 2019,
+        "venue": "ICML",
+        "indeg": 4,
+        "title": "Fast and Flexible Inference of Joint Distributions from their Marginals"
+      },
+      {
+        "paperId": "39de5abf8f3ed609e18d8e3e10d49dacfc4e839a",
+        "year": 2016,
+        "venue": "NeurIPS",
+        "indeg": 4,
+        "title": "Finite-Dimensional BFRY Priors and Variational Bayesian Inference for Power Law Models"
+      },
+      {
+        "paperId": "19ae46bfd0f8b1d4e3dd79784b83bc284710bb2a",
+        "year": 2015,
+        "venue": "NeurIPS",
+        "indeg": 7,
+        "title": "Learning Large-Scale Poisson DAG Models based on OverDispersion Scoring"
+      },
+      {
+        "paperId": "d074ac8717adfe1d5e0108225e1cd35072bf2dd6",
+        "year": 2013,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "Flexible sampling of discrete data correlations without the marginal distributions"
+      },
+      {
+        "paperId": "8f2b1ab13db75902c2ab5e359b7f8cfd200f77de",
+        "year": 2020,
+        "venue": "ICML",
+        "indeg": 10,
+        "title": "Full Law Identification in Graphical Models of Missing Data: Completeness Results"
+      },
+      {
+        "paperId": "e00fcf83c15dcec9e75039a249dc5920449feeec",
+        "year": 2021,
+        "venue": "JMLR",
+        "indeg": 0,
+        "title": "A General Framework for Empirical Bayes Estimation in Discrete Linear Exponential Family"
+      },
+      {
+        "paperId": "7eda8920082c36644a83f558a9343695c4961be9",
+        "year": 2022,
+        "venue": "JMLR",
+        "indeg": 0,
+        "title": "Posterior Asymptotics for Boosted Hierarchical Dirichlet Process Mixtures"
+      },
+      {
+        "paperId": "60b9ee677b9cd38c1bd2d44b99752f57810e873c",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Effectiveness of Constant Stepsize in Markovian LSA and Statistical Inference"
+      },
+      {
+        "paperId": "e084e12e24e3c1c4429a6185b47b1d1a94620520",
+        "year": 2023,
+        "venue": "JMLR",
+        "indeg": 1,
+        "title": "Gaussian Processes with Errors in Variables: Theory and Computation"
+      },
+      {
+        "paperId": "7d50dcd270f9af37a992c44c8f5d31c12e79b0e8",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 2,
+        "title": "A Conditional Independence Test in the Presence of Discretization"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "b8f8980efb2684ba2a0b7ddf8ea88a9fe09f2ade",
+        "year": 2015,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Predicting the Demographics of Twitter Users from Website Traffic Data"
+      },
+      {
+        "paperId": "b2dc37612f28092e6d742e4d68e11e6faef35ff7",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "On the Error-Propagation of Inexact Hotelling's Deflation for Principal Component Analysis"
+      },
+      {
+        "paperId": "97e2213e594322fcc6c54f6ff943842d39d1e67a",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 4,
+        "title": "A Unified Framework for Uniform Signal Recovery in Nonlinear Generative Compressed Sensing"
+      },
+      {
+        "paperId": "9d5233ea2135e7bc9023127af5b11a6af92e19cd",
+        "year": 2019,
+        "venue": "ICML",
+        "indeg": 54,
+        "title": "Automatic Posterior Transformation for Likelihood-Free Inference"
+      },
+      {
+        "paperId": "acfd90ae7e9afd2d7e6d2e1091839708da5653f3",
+        "year": 2012,
+        "venue": "JMLR",
+        "indeg": 0,
+        "title": "A topic modeling toolbox using belief propagation"
+      },
+      {
+        "paperId": "e7d0d52409fb57cdb2d8aed9f2db28c16118b555",
+        "year": 2017,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Scalable Nonparametric Tensor Analysis"
+      },
+      {
+        "paperId": "3c6bacf85968061816316b87b33fb74612397fe1",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Optimal structure learning and conditional independence testing"
+      },
+      {
+        "paperId": "9d032679a0ebc386af851547a2d5a5f5ca162122",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 29,
+        "title": "VarGrad: A Low-Variance Gradient Estimator for Variational Inference"
+      },
+      {
+        "paperId": "36d163ac3706ff4753fb196bbe6199debcf2e56d",
+        "year": 2012,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Hierarchical Double Dirichlet Process Mixture of Gaussian Processes"
+      },
+      {
+        "paperId": "6d641c496ed20dedf1722cc3c0ef8fe0a27d5de0",
+        "year": 2017,
+        "venue": "ICML",
+        "indeg": 3,
+        "title": "Stochastic Gradient Monomial Gamma Sampler"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "2dcef55a07f8607a819c21fe84131ea269cc2e3c",
+        "year": 2015,
+        "venue": "ICML",
+        "indeg": 2247,
+        "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics"
+      },
+      {
+        "paperId": "87f40e6f3022adbc1f1905e3e506abad05a9964f",
+        "year": 2013,
+        "venue": "NeurIPS",
+        "indeg": 1280,
+        "title": "Distributed Representations of Words and Phrases and their Compositionality"
+      },
+      {
+        "paperId": "de18baa4964804cf471d85a5a090498242d2e79f",
+        "year": 2021,
+        "venue": "ICML",
+        "indeg": 1156,
+        "title": "Improved Denoising Diffusion Probabilistic Models"
+      },
+      {
+        "paperId": "0f899b92b7fb03b609fee887e4b6f3b633eaf30d",
+        "year": 2015,
+        "venue": "ICML",
+        "indeg": 863,
+        "title": "Variational Inference with Normalizing Flows"
+      },
+      {
+        "paperId": "442e10a3c6640ded9408622005e3c2a8906ce4c2",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 667,
+        "title": "A Unified Approach to Interpreting Model Predictions"
+      },
+      {
+        "paperId": "4530c25da949bb2185c50663158ef19d52e3c6b5",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 665,
+        "title": "DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps"
+      },
+      {
+        "paperId": "aeed631d6a84100b5e9a021ec1914095c66de415",
+        "year": 2011,
+        "venue": "ICML",
+        "indeg": 650,
+        "title": "Bayesian Learning via Stochastic Gradient Langevin Dynamics"
+      },
+      {
+        "paperId": "244054a4254a2147e43a3dad9c124b9b7eb4a04a",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 584,
+        "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow"
+      },
+      {
+        "paperId": "2e2089ae76fe914706e6fa90081a79c8fe01611e",
+        "year": 2012,
+        "venue": "NeurIPS",
+        "indeg": 576,
+        "title": "Practical Bayesian Optimization of Machine Learning Algorithms"
+      },
+      {
+        "paperId": "bccb2f99a9d1c105699f5d88c479569085e2c7ba",
+        "year": 2013,
+        "venue": "JMLR",
+        "indeg": 381,
+        "title": "Stochastic variational inference"
+      }
+    ]
+  },
+  {
+    "cluster": 1,
+    "current_name": "reasoning / llms / language",
+    "size_all": 23852,
+    "n_corpus": 6812,
+    "year_median_all": 2021.0,
+    "year_median_corpus": 2025.0,
+    "keywords": [
+      "reasoning",
+      "language",
+      "agents",
+      "llms",
+      "large",
+      "planning",
+      "knowledge",
+      "search",
+      "generation",
+      "logic",
+      "multi-agent",
+      "evaluating",
+      "program",
+      "benchmarking",
+      "automated",
+      "verification",
+      "design",
+      "evaluation"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "AAAI": 2568,
+      "ICML": 1417,
+      "NeurIPS": 1331,
+      "ICLR": 1274,
+      "CVPR": 83,
+      "ECCV": 79,
+      "JMLR": 41,
+      "ICCV": 19
+    },
+    "recent_years": {
+      "2017": 124,
+      "2018": 144,
+      "2019": 199,
+      "2020": 236,
+      "2021": 263,
+      "2022": 252,
+      "2023": 439,
+      "2024": 769,
+      "2025": 1599,
+      "2026": 2112
+    },
+    "nearest_10": [
+      {
+        "paperId": "66152393e107ad9b5080de3272c88bd312c551b4",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "THOR: Tool-Integrated Hierarchical Optimization via RL for Mathematical Reasoning"
+      },
+      {
+        "paperId": "c3bd20c5794efdde989a7dfbbc29946a9550878d",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Reasoning-as-Logic-Units: Scaling Test-Time Reasoning in Large Language Models Through Logic Unit Alignment"
+      },
+      {
+        "paperId": "ea2da86fd9d6488a4935b6c135658accc8f64d6c",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 10,
+        "title": "ZebraLogic: On the Scaling Limits of LLMs for Logical Reasoning"
+      },
+      {
+        "paperId": "3fc248638c83201702b1f8b31dd84ed2c95dad60",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 1,
+        "title": "RE-IMAGINE: Symbolic Benchmark Synthesis for Reasoning Evaluation"
+      },
+      {
+        "paperId": "b8931188bdac0cc384246e4be6785b3004a09f31",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Reasoning Structure of Large Language Models"
+      },
+      {
+        "paperId": "6b8b9c975eee4c5bf81a805bb8bf717d58fe2b65",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "RL Squeezes, SFT Expands: A Comparative Study of Reasoning LLMs"
+      },
+      {
+        "paperId": "a8e3adb778b5ac210caaac854256496ea146197f",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 2,
+        "title": "Improving Reasoning Performance in Large Language Models via Representation Engineering"
+      },
+      {
+        "paperId": "e6fb9671f5cf6aa47d7caa920c952759f0b36222",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Automating Thought of Search: A Journey Towards Soundness and Completeness (Student Abstract)"
+      },
+      {
+        "paperId": "5b0839b975870f487577be346cb01a25abc89252",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "PRISM-Physics: Causal DAG-Based Process Evaluation for Physics Reasoning"
+      },
+      {
+        "paperId": "f25d6dc68b1f961e00ad9ab9eeb287880af1db6e",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Teaching Language Models to Reason with Tools"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "3cde35edc9eb6194a68f87c184191b76322317c2",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Better, Faster: Harnessing Self-Improvement in Large Reasoning Models"
+      },
+      {
+        "paperId": "8f8b06780acbe9e2a0356c8acfcfa209bed40bd6",
+        "year": 2023,
+        "venue": "AAAI",
+        "indeg": 4,
+        "title": "Logical Satisfiability of Counterfactuals for Faithful Explanations in NLI"
+      },
+      {
+        "paperId": "f179c2b3c5e3ea6c00de583ff8619538d1833d42",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 3,
+        "title": "Position: An Inner Interpretability Framework for AI Inspired by Lessons from Cognitive Neuroscience"
+      },
+      {
+        "paperId": "3f0736c8d2e5418b5ef077c4218c2790a4823765",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Imitation of Life: A Search Engine for Biologically Inspired Design"
+      },
+      {
+        "paperId": "6dcbe97acdc9c5063ed4a1fa871d2dc7116a12d2",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "CoffeeBoost: Gradient Boosting Native Conformal Inference for Bayesian Optimization"
+      },
+      {
+        "paperId": "550300f63860fc347fb97401cf55015fd369056b",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Language Models can Self-Improve at State-Value Estimation for Better Search"
+      },
+      {
+        "paperId": "ed8f0ec61218d5990c7e4ca0c520245e48ba59bd",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Rational Transductors"
+      },
+      {
+        "paperId": "a0f0a94927c0013fa924ee43c8ddbace1d71e3fb",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 69,
+        "title": "Explanations can be manipulated and geometry is to blame"
+      },
+      {
+        "paperId": "bad51c5276328e5da338b624fb556bd6ffc146a4",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Revisiting Conjunctive Query Entailment for \ud835\udcae"
+      },
+      {
+        "paperId": "b92d30286e7984a54cf1f537b4b72b2dd1b168a7",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 7,
+        "title": "How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "1b6e810ce0afd0dd093f789d2b2742d047e316d5",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 1694,
+        "title": "Chain of Thought Prompting Elicits Reasoning in Large Language Models"
+      },
+      {
+        "paperId": "57d1e7ac339e783898f2c3b1af55737cbeee9fc5",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 582,
+        "title": "Measuring Mathematical Problem Solving With the MATH Dataset"
+      },
+      {
+        "paperId": "5f19ae1135a9500940978104ec15a5b8751bc7d2",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 547,
+        "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models"
+      },
+      {
+        "paperId": "04f4e55e14150b7c48b0287ba77c7443df76ed45",
+        "year": 2020,
+        "venue": "AAAI",
+        "indeg": 474,
+        "title": "PIQA: Reasoning about Physical Commonsense in Natural Language"
+      },
+      {
+        "paperId": "b50d19c5c298f6562c3b3c6c3822a351bdc89260",
+        "year": 2024,
+        "venue": "CVPR",
+        "indeg": 347,
+        "title": "MMMU: A Massive Multi-Discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI"
+      },
+      {
+        "paperId": "9653d5c2c7844347343d073bbedd96e05d52f69b",
+        "year": 2015,
+        "venue": "NeurIPS",
+        "indeg": 338,
+        "title": "Pointer Networks"
+      },
+      {
+        "paperId": "996445d847f06e99b0bd259345408a0cf1bce87e",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 311,
+        "title": "Locating and Editing Factual Associations in GPT"
+      },
+      {
+        "paperId": "be8db99310602d66bba64bcf41a572c45816fbfc",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 311,
+        "title": "Let's Verify Step by Step"
+      },
+      {
+        "paperId": "007112213ece771be72cbecfd59f048209facabd",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 303,
+        "title": "A simple neural network module for relational reasoning"
+      },
+      {
+        "paperId": "ae42c0cff384495683192b06bd985cdd7a54632a",
+        "year": 2016,
+        "venue": "NeurIPS",
+        "indeg": 280,
+        "title": "Interaction Networks for Learning about Objects, Relations and Physics"
+      }
+    ]
+  },
+  {
+    "cluster": 2,
+    "current_name": "video / temporal / motion",
+    "size_all": 13157,
+    "n_corpus": 6256,
+    "year_median_all": 2022.0,
+    "year_median_corpus": 2023.0,
+    "keywords": [
+      "video",
+      "action",
+      "temporal",
+      "motion",
+      "recognition",
+      "understanding",
+      "detection",
+      "segmentation",
+      "generation",
+      "audio-visual",
+      "object",
+      "tracking",
+      "event",
+      "human",
+      "localization",
+      "long",
+      "representation",
+      "grounding"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "CVPR": 2267,
+      "ECCV": 995,
+      "ICCV": 963,
+      "AAAI": 841,
+      "NeurIPS": 602,
+      "ICLR": 367,
+      "ICML": 215,
+      "JMLR": 6
+    },
+    "recent_years": {
+      "2017": 182,
+      "2018": 260,
+      "2019": 290,
+      "2020": 380,
+      "2021": 476,
+      "2022": 553,
+      "2023": 625,
+      "2024": 763,
+      "2025": 1082,
+      "2026": 1029
+    },
+    "nearest_10": [
+      {
+        "paperId": "5ac7ee33baa42ced66d6f906361429deeb9e6aba",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 5,
+        "title": "MOSO: Decomposing MOtion, Scene and Object for Video Prediction"
+      },
+      {
+        "paperId": "3af7273d7ca20c0c63cbaa47e60b058840835052",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 93,
+        "title": "VideoMamba: State Space Model for Efficient Video Understanding"
+      },
+      {
+        "paperId": "ef8b6688c9416e91fe52586b1d2c3f4cda94ad68",
+        "year": 2022,
+        "venue": "ICML",
+        "indeg": 7,
+        "title": "Time Is MattEr: Temporal Self-supervision for Video Transformers"
+      },
+      {
+        "paperId": "58b88d50cb941b83bf22d746fc30495d9440aa77",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 5,
+        "title": "Streaming Video Model"
+      },
+      {
+        "paperId": "322a2ef6f45162beafae892b4ed60ca20a078ea5",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 0,
+        "title": "Learning Streaming Video Representation via Multitask Training"
+      },
+      {
+        "paperId": "d89c52727714ed680b6cdf2d2072119f7d055807",
+        "year": 2024,
+        "venue": "CVPR",
+        "indeg": 3,
+        "title": "Adapting Short-Term Transformers for Action Detection in Untrimmed Videos"
+      },
+      {
+        "paperId": "341767beaf8e943784df40858fd248cf27ea6846",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 9,
+        "title": "Modeling Video as Stochastic Processes for Fine-Grained Video Representation Learning"
+      },
+      {
+        "paperId": "02b5558f26bebb8944b8a4ce4ebba3b30cc02a0b",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 30,
+        "title": "Object-Region Video Transformers"
+      },
+      {
+        "paperId": "f4b5ed58491de52904c5eeb4b0c616dac507792f",
+        "year": 2023,
+        "venue": "ICCV",
+        "indeg": 14,
+        "title": "UniFormerV2: Unlocking the Potential of Image ViTs for Video Understanding"
+      },
+      {
+        "paperId": "3daf403385ef66b4868b4951c30824f5dade6e33",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "UniTransfer: Video Concept Transfer via Progressive Spatio-Temporal Decomposition"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "OA:W7212115879",
+        "year": 2026,
+        "venue": "ECCV",
+        "indeg": 0,
+        "title": "PhysAlign: Learning Physical Priors for Dynamical Event-Driven Video Generation via Representation Alignment"
+      },
+      {
+        "paperId": "b3c4b37f63bdffb5854e4e8d96099de8175f4cb5",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "SyncVIS: Synchronized Video Instance Segmentation"
+      },
+      {
+        "paperId": "d878aac73038c3bc175ccc2b93acc04675f33bbd",
+        "year": 2019,
+        "venue": "CVPR",
+        "indeg": 18,
+        "title": "DMC-Net: Generating Discriminative Motion Cues for Fast Compressed Video Action Recognition"
+      },
+      {
+        "paperId": "9163e2ff414f0a7793545c87b79c2bbece48c103",
+        "year": 2020,
+        "venue": "ICML",
+        "indeg": 14,
+        "title": "Learning Flat Latent Manifolds with VAEs"
+      },
+      {
+        "paperId": "cd15047f781fe58a8fc61e0d112e85c54eb101d5",
+        "year": 2022,
+        "venue": "ECCV",
+        "indeg": 9,
+        "title": "Semi-Supervised Temporal Action Detection with Proposal-Free Masking"
+      },
+      {
+        "paperId": "062c41dad67bb68fefd9ff0c5c4d296e796004dc",
+        "year": 2017,
+        "venue": "ICCV",
+        "indeg": 120,
+        "title": "Temporal Generative Adversarial Nets with Singular Value Clipping"
+      },
+      {
+        "paperId": "0f170ef970b4febb9115b5b142123cce5a1c6396",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 19,
+        "title": "Large Motion Model for Unified Multi-Modal Motion Generation"
+      },
+      {
+        "paperId": "30d36795ef383051d6f1f5db3d6f3c22f8beb0e5",
+        "year": 2019,
+        "venue": "ICCV",
+        "indeg": 2,
+        "title": "Instance-Level Future Motion Estimation in a Single Image Based on Ordinal Regression"
+      },
+      {
+        "paperId": "19ea2ec1582fdf34e68d9307292e1108293f81be",
+        "year": 2023,
+        "venue": "ICCV",
+        "indeg": 2,
+        "title": "Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Representation Mapping"
+      },
+      {
+        "paperId": "896f1d9348336da581e3e89f1d8a4e4eaeb0b3f8",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 14,
+        "title": "Probabilistic Representations for Video Contrastive Learning"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "b61a3f8b80bbd44f24544dc915f52fd30bbdf485",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 1591,
+        "title": "Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset"
+      },
+      {
+        "paperId": "d25c65d261ea0e6a458be4c50c40ffe5bc508f77",
+        "year": 2015,
+        "venue": "ICCV",
+        "indeg": 1002,
+        "title": "Learning Spatiotemporal Features With 3D Convolutional Networks"
+      },
+      {
+        "paperId": "67dccc9a856b60bdc4d058d83657a089b8ad4486",
+        "year": 2014,
+        "venue": "NeurIPS",
+        "indeg": 908,
+        "title": "Two-Stream Convolutional Networks for Action Recognition in Videos"
+      },
+      {
+        "paperId": "8b47b9c3c35b2b2a78bff7822605b3040f87d699",
+        "year": 2019,
+        "venue": "ICCV",
+        "indeg": 758,
+        "title": "SlowFast Networks for Video Recognition"
+      },
+      {
+        "paperId": "0a28efacb92d16e6e0dd4d87b5aca91b28be8853",
+        "year": 2015,
+        "venue": "CVPR",
+        "indeg": 714,
+        "title": "ActivityNet: A large-scale video benchmark for human activity understanding"
+      },
+      {
+        "paperId": "f01fc808592ea7c473a69a6e7484040a435f36d9",
+        "year": 2015,
+        "venue": "CVPR",
+        "indeg": 646,
+        "title": "Long-Term Recurrent Convolutional Networks for Visual Recognition and Description"
+      },
+      {
+        "paperId": "ea3d7de6c0880e14455b9acb28f1bc1234321456",
+        "year": 2016,
+        "venue": "ECCV",
+        "indeg": 638,
+        "title": "Temporal Segment Networks: Towards Good Practices for Deep Action Recognition"
+      },
+      {
+        "paperId": "8b3b8848a311c501e704c45c6d50430ab7068956",
+        "year": 2011,
+        "venue": "ICCV",
+        "indeg": 637,
+        "title": "HMDB: A large video database for human motion recognition"
+      },
+      {
+        "paperId": "87c5b281fa43e6f27191b20a8dd694eda1126336",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 587,
+        "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+      },
+      {
+        "paperId": "05e9e85b5137016c93d042170e82f77bb551a108",
+        "year": 2016,
+        "venue": "CVPR",
+        "indeg": 541,
+        "title": "A Benchmark Dataset and Evaluation Methodology for Video Object Segmentation"
+      }
+    ]
+  },
+  {
+    "cluster": 3,
+    "current_name": "gradient / optimization / generalization",
+    "size_all": 19017,
+    "n_corpus": 6578,
+    "year_median_all": 2020.0,
+    "year_median_corpus": 2022.0,
+    "keywords": [
+      "gradient",
+      "optimization",
+      "architecture",
+      "generalization",
+      "efficient",
+      "relu",
+      "descent",
+      "spiking",
+      "quantization",
+      "pruning",
+      "linear",
+      "search",
+      "sparse",
+      "compression",
+      "convolutional",
+      "weight",
+      "implicit",
+      "dynamics"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "NeurIPS": 2111,
+      "ICML": 1551,
+      "ICLR": 1449,
+      "AAAI": 548,
+      "CVPR": 376,
+      "JMLR": 240,
+      "ECCV": 170,
+      "ICCV": 133
+    },
+    "recent_years": {
+      "2017": 226,
+      "2018": 369,
+      "2019": 491,
+      "2020": 667,
+      "2021": 696,
+      "2022": 714,
+      "2023": 806,
+      "2024": 847,
+      "2025": 848,
+      "2026": 549
+    },
+    "nearest_10": [
+      {
+        "paperId": "58123025178256279bb060ca5da971b62bc329ee",
+        "year": 2017,
+        "venue": "ICML",
+        "indeg": 231,
+        "title": "Sharp Minima Can Generalize For Deep Nets"
+      },
+      {
+        "paperId": "ee3eb6d56e1933ebfd4c5b562f790db1b0575248",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 4,
+        "title": "Generalization Properties of NAS under Activation and Skip Connection Search"
+      },
+      {
+        "paperId": "99bf5df2d38ff4741e4ede77cd184cf4d2b47b39",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "A Layer-Wise Natural Gradient Optimizer for Training Deep Neural Networks"
+      },
+      {
+        "paperId": "bf114f8b4a9f8ae09c12cf4f93f04cf50f542172",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 2,
+        "title": "LPGD: A General Framework for Backpropagation through Embedded Optimization Layers"
+      },
+      {
+        "paperId": "ca195fc6d5879060135a5cf6ff571b243f0c6156",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 7,
+        "title": "Which Layer is Learning Faster? A Systematic Exploration of Layer-wise Convergence Rate for Deep Neural Networks"
+      },
+      {
+        "paperId": "77aecf26808e57974db6d4feb5ee1a7f375cb4c9",
+        "year": 2020,
+        "venue": "ICLR",
+        "indeg": 82,
+        "title": "The Break-Even Point on Optimization Trajectories of Deep Neural Networks"
+      },
+      {
+        "paperId": "e1369b1e9084decb70be2007c7c183d9e9c6b220",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Bias of Stochastic Gradient Descent or the Architecture: Disentangling the Effects of Overparameterization of Neural Networks"
+      },
+      {
+        "paperId": "dc7828f8c59773b29471d34fcde986be96246193",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Balancing Learning Rates Across Layers: Exact Two-Step Dynamics and Optimal Scaling in Linear Neural Networks"
+      },
+      {
+        "paperId": "41455876a28649955f7b05783df4bd1721a81445",
+        "year": 2018,
+        "venue": "ICML",
+        "indeg": 9,
+        "title": "Understanding Generalization and Optimization Performance of Deep CNNs"
+      },
+      {
+        "paperId": "4ac62731b802c727f916e8deefda1a992991505d",
+        "year": 2022,
+        "venue": "JMLR",
+        "indeg": 39,
+        "title": "Are All Layers Created Equal?"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "bb65cea109111c142ab87fcb954f3a606e381e5d",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "Convex Formulations for Training Two-Layer ReLU Neural Networks"
+      },
+      {
+        "paperId": "c0bb2b869211028755c6610231ccf95619d3ede9",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 7,
+        "title": "Some Fundamental Aspects about Lipschitz Continuity of Neural Networks"
+      },
+      {
+        "paperId": "0a9a3380090d994e867026388f64a85481cdb700",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 140,
+        "title": "Overcoming Catastrophic Forgetting by Incremental Moment Matching"
+      },
+      {
+        "paperId": "05d9643138bf6f0ccaab45b92daac8ca29fd3092",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "A Law of Data Reconstruction for Random Features (And Beyond)"
+      },
+      {
+        "paperId": "69640b4f08dbac192d1e2643a007fb48b88069d5",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 1,
+        "title": "Density-Softmax: Efficient Test-time Model for Uncertainty Estimation and Robustness under Distribution Shifts"
+      },
+      {
+        "paperId": "812ae1db94308ae4c246e9983e7addfad8f35767",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 4,
+        "title": "Improving Equivariant Model Training via Constraint Relaxation"
+      },
+      {
+        "paperId": "OA:W7133206264",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 3,
+        "title": "\"Lossless\" Compression of Deep Neural Networks: A High-dimensional Neural Tangent Kernel Approach"
+      },
+      {
+        "paperId": "eaabde9159c5289873e758916a1af30882904636",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 5,
+        "title": "Computing Linear Restrictions of Neural Networks"
+      },
+      {
+        "paperId": "a3f5fe615e6496555cb7736755e94554bf478b90",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Genomics Data Lossless Compression with (S, K)-Mer Encoding and Deep Neural Networks"
+      },
+      {
+        "paperId": "af03fc4f1510c80aaa0215ee072e4291b8631dcf",
+        "year": 2022,
+        "venue": "ICML",
+        "indeg": 7,
+        "title": "Optimal Clipping and Magnitude-aware Differentiation for Improved Quantization-aware Training"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "abd1c342495432171beb7ca8fd9551ef13cbd0ff",
+        "year": 2012,
+        "venue": "NeurIPS",
+        "indeg": 6422,
+        "title": "ImageNet classification with deep convolutional neural networks"
+      },
+      {
+        "paperId": "5f5dc5b9a2ba710937e2c413b37b053cd673df02",
+        "year": 2014,
+        "venue": "ICLR",
+        "indeg": 5367,
+        "title": "Auto-Encoding Variational Bayes"
+      },
+      {
+        "paperId": "3c8a456509e6c0805354bd40a35e3f2dbf8069b1",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 5365,
+        "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library"
+      },
+      {
+        "paperId": "d07284a6811f1b2745d91bdb06b040b57f226882",
+        "year": 2019,
+        "venue": "ICLR",
+        "indeg": 4964,
+        "title": "Decoupled Weight Decay Regularization"
+      },
+      {
+        "paperId": "34f25a8704614163c4095b3ee2fc969b60de4698",
+        "year": 2014,
+        "venue": "JMLR",
+        "indeg": 2051,
+        "title": "Dropout: a simple way to prevent neural networks from overfitting"
+      },
+      {
+        "paperId": "d891dc72cbd40ffaeefdc79f2e7afe1e530a23ad",
+        "year": 2014,
+        "venue": "ICLR",
+        "indeg": 2026,
+        "title": "Intriguing properties of neural networks"
+      },
+      {
+        "paperId": "b022f2a277a4bf5f42382e86e4380b96340b9e86",
+        "year": 2017,
+        "venue": "ICLR",
+        "indeg": 1717,
+        "title": "SGDR: Stochastic Gradient Descent with Warm Restarts"
+      },
+      {
+        "paperId": "f466157848d1a7772fb6d02cdac9a7a5e7ef982e",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 1377,
+        "title": "Neural Discrete Representation Learning"
+      },
+      {
+        "paperId": "7a84a692327534fd227fa1e07fcb3816b633c591",
+        "year": 2018,
+        "venue": "NeurIPS",
+        "indeg": 1105,
+        "title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks"
+      },
+      {
+        "paperId": "a538b05ebb01a40323997629e171c91aa28b8e2f",
+        "year": 2010,
+        "venue": "ICML",
+        "indeg": 1098,
+        "title": "Rectified Linear Units Improve Restricted Boltzmann Machines"
+      }
+    ]
+  },
+  {
+    "cluster": 4,
+    "current_name": "graph / gnns / node",
+    "size_all": 11568,
+    "n_corpus": 4813,
+    "year_median_all": 2022.0,
+    "year_median_corpus": 2023.0,
+    "keywords": [
+      "graph",
+      "knowledge",
+      "prediction",
+      "representation",
+      "node",
+      "molecular",
+      "embedding",
+      "contrastive",
+      "gnns",
+      "convolutional",
+      "link",
+      "structure",
+      "dynamic",
+      "generation",
+      "message",
+      "heterogeneous",
+      "equivariant",
+      "passing"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "AAAI": 1565,
+      "NeurIPS": 1186,
+      "ICML": 893,
+      "ICLR": 798,
+      "CVPR": 191,
+      "ICCV": 64,
+      "JMLR": 61,
+      "ECCV": 55
+    },
+    "recent_years": {
+      "2017": 67,
+      "2018": 128,
+      "2019": 235,
+      "2020": 381,
+      "2021": 422,
+      "2022": 449,
+      "2023": 684,
+      "2024": 782,
+      "2025": 929,
+      "2026": 571
+    },
+    "nearest_10": [
+      {
+        "paperId": "ff6a4a9a41b78c8b1fcab185db780266bbb06caf",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 51,
+        "title": "Iterative Deep Graph Learning for Graph Neural Networks: Better and Robust Node Embeddings"
+      },
+      {
+        "paperId": "b36def603507151622fcefd3d1bb40187a865d43",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 2,
+        "title": "AutoGEL: An Automated Graph Neural Network with Explicit Link Information"
+      },
+      {
+        "paperId": "5f3173e24d17b92a96e82d0499b365f341edfcd2",
+        "year": 2022,
+        "venue": "ICLR",
+        "indeg": 37,
+        "title": "Graph Condensation for Graph Neural Networks"
+      },
+      {
+        "paperId": "7fc37fbd2f808984cfc5c78410a993f89eb0ef49",
+        "year": 2022,
+        "venue": "AAAI",
+        "indeg": 33,
+        "title": "Graph Structure Learning with Variational Information Bottleneck"
+      },
+      {
+        "paperId": "f631fef661e6c6c1ccbbd2085b5a0cb273ed0f9f",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 18,
+        "title": "Multi-task Self-supervised Graph Neural Networks Enable Stronger Task Generalization"
+      },
+      {
+        "paperId": "065deb8fa04b575490a6d173dbe44f6f263d0a21",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 6,
+        "title": "Graph Lottery Ticket Automated"
+      },
+      {
+        "paperId": "c38be73c2e17cd2a0f808fe6ae008c1f248fa989",
+        "year": 2023,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Deep Graph Structural Infomax"
+      },
+      {
+        "paperId": "625920dff26468f86c9bb3b13e31538496bf222e",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 3,
+        "title": "Enhancing Size Generalization in Graph Neural Networks through Disentangled Representation Learning"
+      },
+      {
+        "paperId": "aa63ac11aa9dcaa9edd4c88db18bec87e0834328",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 89,
+        "title": "Graph Transformer Networks"
+      },
+      {
+        "paperId": "f7a3d9bcf052f2b4ef7d59dcca4013ea11081d0f",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 84,
+        "title": "Long Range Graph Benchmark"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "5e351d37e4188765ef90784e693c6cff33309bbd",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "Topology and geometry of the learning space of ReLU networks: connectivity and singularities"
+      },
+      {
+        "paperId": "98f2105a2c3a2ab65070296cca8fdbda2aa61694",
+        "year": 2020,
+        "venue": "AAAI",
+        "indeg": 10,
+        "title": "Spatio-Temporal Graph Structure Learning for Traffic Forecasting"
+      },
+      {
+        "paperId": "311a9cc19ca7e10906fbf1a50f3627899ee30bcd",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 3,
+        "title": "Multi-Track Message Passing: Tackling Oversmoothing and Oversquashing in Graph Learning via Preventing Heterophily Mixing"
+      },
+      {
+        "paperId": "bc334ae52a022f39b876888ad3764bba686f1000",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "FUG: Feature-Universal Graph Contrastive Pre-training for Graphs with Diverse Node Features"
+      },
+      {
+        "paperId": "7f5ea861a57e14796f033fd0f5580dbc34ff88f2",
+        "year": 2019,
+        "venue": "ICML",
+        "indeg": 94,
+        "title": "Relational Pooling for Graph Representations"
+      },
+      {
+        "paperId": "a4bea03d7a62917bf46ece2eb1e24f1fcacbc6ed",
+        "year": 2022,
+        "venue": "ICLR",
+        "indeg": 1,
+        "title": "Learning to Schedule Learning rate with Graph Neural Networks"
+      },
+      {
+        "paperId": "6ef559d4c0bebbd21bf88ee9717c408525c40474",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Multi-Modal Discussion Transformer: Integrating Text, Images and Graph Transformers to Detect Hate Speech on Social Media"
+      },
+      {
+        "paperId": "28329a7f58f95f1b8127d93c3865b3c5edbbbca5",
+        "year": 2022,
+        "venue": "AAAI",
+        "indeg": 2,
+        "title": "Learning to Walk with Dual Agents for Knowledge Graph Reasoning"
+      },
+      {
+        "paperId": "ca039fcc706fe23fb3b076949d322ea0f32e5f5a",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Beyond Fixed Depth: Adaptive Graph Neural Networks for Node Classification Under Varying Homophily"
+      },
+      {
+        "paperId": "f10e36cb4305c26762fb4ed837714f4982fcf1a5",
+        "year": 2023,
+        "venue": "ICML",
+        "indeg": 1,
+        "title": "Projected Tensor Power Method for Hypergraph Community Recovery"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "36eff562f65125511b5dfab68ce7f7a943c27478",
+        "year": 2017,
+        "venue": "ICLR",
+        "indeg": 2855,
+        "title": "Semi-Supervised Classification with Graph Convolutional Networks"
+      },
+      {
+        "paperId": "33998aff64ce51df8dee45989cdca4b6b1329ec4",
+        "year": 2018,
+        "venue": "ICLR",
+        "indeg": 1927,
+        "title": "Graph Attention Networks"
+      },
+      {
+        "paperId": "6b7d6e6416343b2a122f8416e69059ce919026ef",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 1337,
+        "title": "Inductive Representation Learning on Large Graphs"
+      },
+      {
+        "paperId": "62ed9bf1d83c8db1f9cbf92ea2f57ea90ef683d9",
+        "year": 2019,
+        "venue": "ICLR",
+        "indeg": 1212,
+        "title": "How Powerful are Graph Neural Networks?"
+      },
+      {
+        "paperId": "e24cdf73b3e7e590c2fe5ecac9ae8aa983801367",
+        "year": 2017,
+        "venue": "ICML",
+        "indeg": 1129,
+        "title": "Neural Message Passing for Quantum Chemistry"
+      },
+      {
+        "paperId": "c41eb895616e453dcba1a70c9b942c5063cc656c",
+        "year": 2016,
+        "venue": "NeurIPS",
+        "indeg": 832,
+        "title": "Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering"
+      },
+      {
+        "paperId": "597bd2e45427563cdf025e53a3239006aa364cfc",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 617,
+        "title": "Open Graph Benchmark: Datasets for Machine Learning on Graphs"
+      },
+      {
+        "paperId": "515a21e90117941150923e559729c59f5fdade1c",
+        "year": 2017,
+        "venue": "ICLR",
+        "indeg": 611,
+        "title": "The Concrete Distribution: A Continuous Relaxation of Discrete Random Variables"
+      },
+      {
+        "paperId": "5e925a9f1e20df61d1e860a7aa71894b35a1c186",
+        "year": 2014,
+        "venue": "ICLR",
+        "indeg": 497,
+        "title": "Spectral Networks and Locally Connected Networks on Graphs"
+      },
+      {
+        "paperId": "efeaa6e3114d6d6ae5c3041b66ac9a9ae9bf52bf",
+        "year": 2018,
+        "venue": "AAAI",
+        "indeg": 433,
+        "title": "Spatial Temporal Graph Convolutional Networks for Skeleton-Based Action Recognition"
+      }
+    ]
+  },
+  {
+    "cluster": 5,
+    "current_name": "segmentation / object / detection",
+    "size_all": 14097,
+    "n_corpus": 6954,
+    "year_median_all": 2021.0,
+    "year_median_corpus": 2022.0,
+    "keywords": [
+      "segmentation",
+      "object",
+      "detection",
+      "semantic",
+      "instance",
+      "image",
+      "weakly",
+      "supervised",
+      "few-shot",
+      "person",
+      "medical",
+      "domain",
+      "re-identification",
+      "open-vocabulary",
+      "tracking",
+      "localization",
+      "adaptive",
+      "adaptation"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "CVPR": 2742,
+      "ICCV": 1212,
+      "AAAI": 1010,
+      "ECCV": 968,
+      "NeurIPS": 617,
+      "ICLR": 236,
+      "ICML": 165,
+      "JMLR": 4
+    },
+    "recent_years": {
+      "2017": 216,
+      "2018": 272,
+      "2019": 449,
+      "2020": 530,
+      "2021": 651,
+      "2022": 740,
+      "2023": 838,
+      "2024": 899,
+      "2025": 850,
+      "2026": 534
+    },
+    "nearest_10": [
+      {
+        "paperId": "ed67192cff934d21428fa0e2ae071eaa476dc086",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 36,
+        "title": "Weakly-Supervised Concealed Object Segmentation with SAM-based Pseudo Labeling and Multi-scale Feature Grouping"
+      },
+      {
+        "paperId": "35c6c542164c31f9572a495422815c32a85fa4f6",
+        "year": 2021,
+        "venue": "CVPR",
+        "indeg": 42,
+        "title": "Non-Salient Region Object Mining for Weakly Supervised Semantic Segmentation"
+      },
+      {
+        "paperId": "133c110d318769e9fd2442f816d0613fc0e9cb63",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 4,
+        "title": "Open-Vocabulary Camouflaged Object Segmentation"
+      },
+      {
+        "paperId": "f50136a443b2b5716f0dee4411579f6b667d2728",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 2,
+        "title": "SOS: Segment Object System for Open-World Instance Segmentation With Object Priors"
+      },
+      {
+        "paperId": "a14c2e5e235392feced0cd1ab242e74e25a72660",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 6,
+        "title": "The devil is in the object boundary: towards annotation-free instance segmentation using Foundation Models"
+      },
+      {
+        "paperId": "354956fb5ff09e02cde005aac9061a47e3725cd9",
+        "year": 2026,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "The Missing Point in Vision Transformers for Universal Image Segmentation"
+      },
+      {
+        "paperId": "fcba11e0a4b4c1430c729f773fd0906e6df2d099",
+        "year": 2021,
+        "venue": "CVPR",
+        "indeg": 6,
+        "title": "Toward Joint Thing-and-Stuff Mining for Weakly Supervised Panoptic Segmentation"
+      },
+      {
+        "paperId": "20ebc53fb5d590a3d0b1a6ac3763fb41243601a1",
+        "year": 2024,
+        "venue": "CVPR",
+        "indeg": 5,
+        "title": "Frozen CLIP: A Strong Backbone for Weakly Supervised Semantic Segmentation"
+      },
+      {
+        "paperId": "13177ad90ca882efbf0fe45a1a6f66ccdd3d61c3",
+        "year": 2021,
+        "venue": "CVPR",
+        "indeg": 8,
+        "title": "Weakly-supervised Instance Segmentation via Class-agnostic Learning with Salient Images"
+      },
+      {
+        "paperId": "ea8d6c2de162e0f9ad89af7b950333cb29e94622",
+        "year": 2019,
+        "venue": "CVPR",
+        "indeg": 100,
+        "title": "Semantic Projection Network for Zero- and Few-Label Semantic Segmentation"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "c1410978dcbdca429035057969c61da78f399aa6",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 6,
+        "title": "ScribblePrompt: Fast and Flexible Interactive Segmentation for Any Biomedical Image"
+      },
+      {
+        "paperId": "25d0d032c76b9c09613faa35e25f2997aac261a5",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 2,
+        "title": "Delving into Shape-aware Zero-shot Semantic Segmentation"
+      },
+      {
+        "paperId": "72bea7d7d912fa180b981a5230cbfde729e17b55",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 4,
+        "title": "Sequential Voting with Relational Box Fields for Active Object Detection"
+      },
+      {
+        "paperId": "d14909d4a69e859680c445cb17800e0cddcb82ea",
+        "year": 2023,
+        "venue": "ICCV",
+        "indeg": 23,
+        "title": "Towards Geospatial Foundation Models via Continual Pretraining"
+      },
+      {
+        "paperId": "453d36c646576b04241ca7b964698eef64ebbdc8",
+        "year": 2023,
+        "venue": "AAAI",
+        "indeg": 16,
+        "title": "High-resolution Iterative Feedback Network for Camouflaged Object Detection"
+      },
+      {
+        "paperId": "de3d417b34d9cf7835d40e966b1aa3068f8037ee",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 0,
+        "title": "MOBIUS: Big-to-Mobile Universal Instance Segmentation via Multi-modal Bottleneck Fusion and Calibrated Decoder Pruning"
+      },
+      {
+        "paperId": "0182d090478be67241392df90212d6cd0fb659e6",
+        "year": 2012,
+        "venue": "CVPR",
+        "indeg": 63,
+        "title": "Discovering localized attributes for fine-grained recognition"
+      },
+      {
+        "paperId": "857e0e26c5beb6dc9da370a6f57c6d8f8a31d74d",
+        "year": 2011,
+        "venue": "CVPR",
+        "indeg": 8,
+        "title": "Finding the weakest link in person detectors"
+      },
+      {
+        "paperId": "e05574d98a6166a22bd7707ca571084ca318ea03",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "IQGS: Instance Query-based Gaussian Segmentation"
+      },
+      {
+        "paperId": "fa42a8c5586b3156ddbec0e102b8378695ddbfda",
+        "year": 2024,
+        "venue": "CVPR",
+        "indeg": 3,
+        "title": "Vanishing-Point-Guided Video Semantic Segmentation of Driving Scenes"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "71b7178df5d2b112d07e45038cb5637208659ff7",
+        "year": 2014,
+        "venue": "ECCV",
+        "indeg": 7597,
+        "title": "Microsoft COCO: Common Objects in Context"
+      },
+      {
+        "paperId": "424561d8585ff8ebce7d5d07de8dbf7aae5e7270",
+        "year": 2015,
+        "venue": "NeurIPS",
+        "indeg": 4626,
+        "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks"
+      },
+      {
+        "paperId": "79cfb51a51fc093f66aac8e858afe2e14d4a1f20",
+        "year": 2017,
+        "venue": "ICCV",
+        "indeg": 2599,
+        "title": "Focal Loss for Dense Object Detection"
+      },
+      {
+        "paperId": "962dc29fdc3fbdc5930a10aba114050b82fe5a3e",
+        "year": 2020,
+        "venue": "ECCV",
+        "indeg": 2575,
+        "title": "End-to-End Object Detection with Transformers"
+      },
+      {
+        "paperId": "c8c494ee5488fe20e0aa01bddf3fc4632086d654",
+        "year": 2016,
+        "venue": "CVPR",
+        "indeg": 2128,
+        "title": "The Cityscapes Dataset for Semantic Urban Scene Understanding"
+      },
+      {
+        "paperId": "7470a1702c8c86e6f28d32cfa315381150102f5b",
+        "year": 2023,
+        "venue": "ICCV",
+        "indeg": 1929,
+        "title": "Segment Anything"
+      },
+      {
+        "paperId": "2f4df08d9072fc2ac181b7fced6a245315ce05c8",
+        "year": 2014,
+        "venue": "CVPR",
+        "indeg": 1702,
+        "title": "Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation"
+      },
+      {
+        "paperId": "dd9cfe7124c734f5a6fc90227d541d3dbcd72ba4",
+        "year": 2018,
+        "venue": "CVPR",
+        "indeg": 1486,
+        "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks"
+      },
+      {
+        "paperId": "4d7a9197433acbfb24ef0e9d0f33ed1699e4a5b0",
+        "year": 2016,
+        "venue": "ECCV",
+        "indeg": 1469,
+        "title": "SSD: Single Shot MultiBox Detector"
+      },
+      {
+        "paperId": "f8e79ac0ea341056ef20f2616628b3e964764cfd",
+        "year": 2016,
+        "venue": "CVPR",
+        "indeg": 1420,
+        "title": "You Only Look Once: Unified, Real-Time Object Detection"
+      }
+    ]
+  },
+  {
+    "cluster": 6,
+    "current_name": "reinforcement / policy / reward",
+    "size_all": 13129,
+    "n_corpus": 6589,
+    "year_median_all": 2021.0,
+    "year_median_corpus": 2023.0,
+    "keywords": [
+      "reinforcement",
+      "policy",
+      "offline",
+      "multi-agent",
+      "exploration",
+      "optimization",
+      "reward",
+      "control",
+      "model-based",
+      "policies",
+      "efficient",
+      "value",
+      "imitation",
+      "mdps",
+      "online",
+      "games",
+      "safe",
+      "decision"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "NeurIPS": 2036,
+      "ICML": 1789,
+      "ICLR": 1325,
+      "AAAI": 1188,
+      "JMLR": 166,
+      "CVPR": 49,
+      "ECCV": 25,
+      "ICCV": 11
+    },
+    "recent_years": {
+      "2017": 140,
+      "2018": 244,
+      "2019": 340,
+      "2020": 534,
+      "2021": 645,
+      "2022": 686,
+      "2023": 878,
+      "2024": 963,
+      "2025": 962,
+      "2026": 854
+    },
+    "nearest_10": [
+      {
+        "paperId": "6efb0c7c785ab0e735436ee32daef0a854c76be7",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 2,
+        "title": "The Courage to Stop: Overcoming Sunk Cost Fallacy in Deep Reinforcement Learning"
+      },
+      {
+        "paperId": "aab0d785275579038d0944c36c42d6ab8098faa4",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 2,
+        "title": "Regularized Anderson Acceleration for Off-Policy Deep Reinforcement Learning"
+      },
+      {
+        "paperId": "d07fe76aa2ca2337c8aa6001c8cfe296fa824109",
+        "year": 2018,
+        "venue": "ICLR",
+        "indeg": 30,
+        "title": "Truncated Horizon Policy Search: Combining Reinforcement Learning & Imitation Learning"
+      },
+      {
+        "paperId": "fa75b928404a250f68cf089ff2b2bdb0a2b6552b",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "Towards Principled Unsupervised Multi-Agent Reinforcement Learning"
+      },
+      {
+        "paperId": "2957c024af67935ec18ff6a94e451115eeb8d98e",
+        "year": 2022,
+        "venue": "ICML",
+        "indeg": 15,
+        "title": "A Simple Reward-free Approach to Constrained Reinforcement Learning"
+      },
+      {
+        "paperId": "e825e6325dfb5b93066817e7cc6b226ba7d3b799",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 1,
+        "title": "Bayesian Design Principles for Offline-to-Online Reinforcement Learning"
+      },
+      {
+        "paperId": "60380ee913d20e722368245f23e0d4baf52e139a",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 25,
+        "title": "A Policy-Guided Imitation Approach for Offline Reinforcement Learning"
+      },
+      {
+        "paperId": "51cf888c11617d2a78843b96573b9cac867ac4f9",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 6,
+        "title": "Influencing Long-Term Behavior in Multiagent Reinforcement Learning"
+      },
+      {
+        "paperId": "ea14465601f45bf50a148563c73c4d6e1971dcb1",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 8,
+        "title": "Redeeming Intrinsic Rewards via Constrained Optimization"
+      },
+      {
+        "paperId": "da8a4416db1da4887572ed47240a72b6f177a472",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 41,
+        "title": "Online and Offline Reinforcement Learning by Planning with a Learned Model"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "b2d7ffedc614de190df02ef8613743b5a76c578d",
+        "year": 2022,
+        "venue": "AAAI",
+        "indeg": 13,
+        "title": "Sample-Efficient Reinforcement Learning via Conservative Model-Based Actor-Critic"
+      },
+      {
+        "paperId": "b3455d9133856b75966aef831ca0e8505bb39950",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Learning Memory-Enhanced Improvement Heuristics for Flexible Job Shop Scheduling"
+      },
+      {
+        "paperId": "416e6d641d4448beed3eb65f83ef6004d4ddf0a6",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Refined Analysis of Entropy-Regularized Actor-Critic"
+      },
+      {
+        "paperId": "5072dd780d5f69b3479a71858d8e6d25566b712c",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "AlberDICE: Addressing Out-Of-Distribution Joint Actions in Offline Multi-Agent RL via Alternating Stationary Distribution Correction Estimation"
+      },
+      {
+        "paperId": "a6c7846fb31946622302eeba2186d8c4b39e425a",
+        "year": 2023,
+        "venue": "AAAI",
+        "indeg": 6,
+        "title": "Learning Control Policies for Stochastic Systems with Reach-avoid Guarantees"
+      },
+      {
+        "paperId": "28efd129dc5f4bf511f485ee380f1066d237ea1e",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "Backstepping Temporal Difference Learning"
+      },
+      {
+        "paperId": "bae701051804ba96c19d57e1538cd51ee1c71d42",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "In-Context Compositional Q-Learning for Offline Reinforcement Learning"
+      },
+      {
+        "paperId": "73f6ea7de3edee1a9bfa93cc15fc3365ca88490f",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Provably Efficient RL under Episode-Wise Safety in Constrained MDPs with Linear Function Approximation"
+      },
+      {
+        "paperId": "b882185e72d77bad1a996ae294c03ed7a9fc3bbc",
+        "year": 2014,
+        "venue": "ICML",
+        "indeg": 7,
+        "title": "Online Stochastic Optimization under Correlated Bandit Feedback"
+      },
+      {
+        "paperId": "cd2258dca551bbf1fadfe42f128cddd88b500ee7",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "Parseval Regularization for Continual Reinforcement Learning"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "811df72e210e20de99719539505da54762a11c6d",
+        "year": 2018,
+        "venue": "ICML",
+        "indeg": 1330,
+        "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor"
+      },
+      {
+        "paperId": "024006d4c2a89f7acacc6e4438d156525b60a98f",
+        "year": 2016,
+        "venue": "ICLR",
+        "indeg": 1118,
+        "title": "Continuous control with deep reinforcement learning"
+      },
+      {
+        "paperId": "449532187c94af3dd3aa55e16d2c50f7854d2199",
+        "year": 2015,
+        "venue": "ICML",
+        "indeg": 1012,
+        "title": "Trust Region Policy Optimization"
+      },
+      {
+        "paperId": "69e76e16740ed69f4dc55361a3d319ac2f1293dd",
+        "year": 2016,
+        "venue": "ICML",
+        "indeg": 906,
+        "title": "Asynchronous Methods for Deep Reinforcement Learning"
+      },
+      {
+        "paperId": "4debb99c0c63bfaa97dd433bc2828e4dac81c48b",
+        "year": 2018,
+        "venue": "ICML",
+        "indeg": 710,
+        "title": "Addressing Function Approximation Error in Actor-Critic Methods"
+      },
+      {
+        "paperId": "5bbb6f9a8204eb13070b6f033e61c84ef8ee68dd",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 653,
+        "title": "Deep Reinforcement Learning from Human Preferences"
+      },
+      {
+        "paperId": "d316c82c12cf4c45f9e85211ef3d1fa62497bff8",
+        "year": 2016,
+        "venue": "ICLR",
+        "indeg": 562,
+        "title": "High-Dimensional Continuous Control Using Generalized Advantage Estimation"
+      },
+      {
+        "paperId": "28db20a81eec74a50204686c3cf796c42a020d2e",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 540,
+        "title": "Conservative Q-Learning for Offline Reinforcement Learning"
+      },
+      {
+        "paperId": "4ab53de69372ec2cd2d90c126b6a100165dc8ed1",
+        "year": 2016,
+        "venue": "NeurIPS",
+        "indeg": 531,
+        "title": "Generative Adversarial Imitation Learning"
+      },
+      {
+        "paperId": "118fae4b4d07453561f1eded88654f812c7c61ec",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 528,
+        "title": "Gradient Episodic Memory for Continual Learning"
+      }
+    ]
+  },
+  {
+    "cluster": 7,
+    "current_name": "image / vision / feature",
+    "size_all": 16644,
+    "n_corpus": 5936,
+    "year_median_all": 2020.0,
+    "year_median_corpus": 2021.0,
+    "keywords": [
+      "recognition",
+      "vision",
+      "image",
+      "visual",
+      "convolutional",
+      "detection",
+      "feature",
+      "transformers",
+      "attention",
+      "object",
+      "classification",
+      "face",
+      "representation",
+      "efficient",
+      "re-identification",
+      "self-supervised",
+      "facial",
+      "person"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "CVPR": 1883,
+      "NeurIPS": 848,
+      "ICCV": 790,
+      "AAAI": 779,
+      "ECCV": 740,
+      "ICLR": 520,
+      "ICML": 356,
+      "JMLR": 20
+    },
+    "recent_years": {
+      "2017": 317,
+      "2018": 411,
+      "2019": 452,
+      "2020": 511,
+      "2021": 546,
+      "2022": 620,
+      "2023": 665,
+      "2024": 625,
+      "2025": 558,
+      "2026": 362
+    },
+    "nearest_10": [
+      {
+        "paperId": "5faf75b5c5a4d83bd6407b4aba8fb0bccd7fa31d",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 51,
+        "title": "Conformer: Local Features Coupling Global Representations for Visual Recognition"
+      },
+      {
+        "paperId": "8d3ddc27dce9c6c0fe110e4f9cb45d3b59feb04b",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 52,
+        "title": "Visformer: The Vision-friendly Transformer"
+      },
+      {
+        "paperId": "2444103bfe203802c9344ba0532b088e1d20afee",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 16,
+        "title": "Dual-stream Network for Visual Recognition"
+      },
+      {
+        "paperId": "a0964686d80e173529efca6377f47e6a1b2fe69a",
+        "year": 2022,
+        "venue": "AAAI",
+        "indeg": 22,
+        "title": "Less is More: Pay Less Attention in Vision Transformers"
+      },
+      {
+        "paperId": "99864b6f513ee34032e20e9b8cb8db11a7ee2db2",
+        "year": 2016,
+        "venue": "CVPR",
+        "indeg": 11,
+        "title": "Scene Recognition with CNNs: Objects, Scales and Dataset Bias"
+      },
+      {
+        "paperId": "26c80bd65baa90f5b18157de4951f4eb0b62ab69",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 131,
+        "title": "InternImage: Exploring Large-Scale Vision Foundation Models with Deformable Convolutions"
+      },
+      {
+        "paperId": "40f4d7fe800810288a80f84cdb357a8f4c28e880",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 142,
+        "title": "Rethinking Spatial Dimensions of Vision Transformers"
+      },
+      {
+        "paperId": "0eff37167876356da2163b2e396df2719adf7de9",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 221,
+        "title": "CrossViT: Cross-Attention Multi-Scale Vision Transformer for Image Classification"
+      },
+      {
+        "paperId": "761240b06248b9836ee564bdab61559c84b681ed",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 105,
+        "title": "CMT: Convolutional Neural Networks Meet Vision Transformers"
+      },
+      {
+        "paperId": "adb4302eb7c420a46d770afe2448d4508c65fe58",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 20,
+        "title": "ResT: An Efficient Transformer for Visual Recognition"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "1fb6e63f3552628ffdb119efa4866526a6cf1fb1",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Learning to cluster neuronal function"
+      },
+      {
+        "paperId": "ba6e446a9c0aeb181e420dfb42c4c0d0a2742b28",
+        "year": 2010,
+        "venue": "CVPR",
+        "indeg": 28,
+        "title": "Exploring features in a Bayesian framework for material recognition"
+      },
+      {
+        "paperId": "b427d30b218c3325cb801f9ba6b3a5336cf5d953",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 2,
+        "title": "Fish-Vista: A Multi-Purpose Dataset for Understanding & Identification of Traits from Images"
+      },
+      {
+        "paperId": "bb713d56a39a040b35e4f9e036fb4422f543e614",
+        "year": 2020,
+        "venue": "ICLR",
+        "indeg": 106,
+        "title": "On the Relationship between Self-Attention and Convolutional Layers"
+      },
+      {
+        "paperId": "f15c1509c723056a43faebc8f691bfac696d4cb8",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 16,
+        "title": "Vi2CLR: Video and Image for Visual Contrastive Learning of Representation"
+      },
+      {
+        "paperId": "4d8fa3ac5f995441f2427a5f245e7d7e4f1b2a52",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 6,
+        "title": "Progressively Compressed Auto-Encoder for Self-supervised Representation Learning"
+      },
+      {
+        "paperId": "90d223944aa568022936068b336c2ca4fe3fe296",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 4,
+        "title": "Online Convolutional Reparameterization"
+      },
+      {
+        "paperId": "d02d5b4ab5a2c4b18d7b503ad2d5f0efd166609a",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "BiggerGait: Unlocking Gait Recognition with Layer-wise Representations from Large Vision Models"
+      },
+      {
+        "paperId": "fbf1cfd507fb9e5846d6cb4fd208e2c461058872",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 4,
+        "title": "Learning and Refining of Privileged Information-Based RNNs for Action Recognition from Depth Sequences"
+      },
+      {
+        "paperId": "4eed41206704c8fd35965c0823dd6d370472fdf6",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 1,
+        "title": "The Effect of Intrinsic Dataset Properties on Generalization: Unraveling Learning Differences Between Natural and Medical Images"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "2c03df8b48bf3fa39054345bafabfeff15bfd11d",
+        "year": 2016,
+        "venue": "CVPR",
+        "indeg": 20013,
+        "title": "Deep Residual Learning for Image Recognition"
+      },
+      {
+        "paperId": "268d347e8a55b5eb82fb5e7d2f800e33c75ab18a",
+        "year": 2021,
+        "venue": "ICLR",
+        "indeg": 7409,
+        "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"
+      },
+      {
+        "paperId": "eb42cf88027de515750f230b23b1a057dc782108",
+        "year": 2015,
+        "venue": "ICLR",
+        "indeg": 7329,
+        "title": "Very Deep Convolutional Networks for Large-Scale Image Recognition"
+      },
+      {
+        "paperId": "995c5f5e62614fcb4d2796ad2faab969da51713e",
+        "year": 2015,
+        "venue": "ICML",
+        "indeg": 4008,
+        "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"
+      },
+      {
+        "paperId": "c468bbde6a22d961829e1970e6ad5795e05418d1",
+        "year": 2018,
+        "venue": "CVPR",
+        "indeg": 3552,
+        "title": "The Unreasonable Effectiveness of Deep Features as a Perceptual Metric"
+      },
+      {
+        "paperId": "7af72a461ed7cda180e7eab878efd5f35d79bbf4",
+        "year": 2020,
+        "venue": "ICML",
+        "indeg": 3512,
+        "title": "A Simple Framework for Contrastive Learning of Visual Representations"
+      },
+      {
+        "paperId": "c8b25fab5608c3e033d34b4483ec47e68ba109b7",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 3354,
+        "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows"
+      },
+      {
+        "paperId": "add2f205338d70e10ce5e686df4a690e2851bdfc",
+        "year": 2020,
+        "venue": "CVPR",
+        "indeg": 2896,
+        "title": "Momentum Contrast for Unsupervised Visual Representation Learning"
+      },
+      {
+        "paperId": "6fc6803df5f9ae505cae5b2f178ade4062c768d0",
+        "year": 2015,
+        "venue": "CVPR",
+        "indeg": 2773,
+        "title": "Fully Convolutional Networks for Semantic Segmentation"
+      },
+      {
+        "paperId": "5694e46284460a648fe29117cbc55f6c9be3fa3c",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 2508,
+        "title": "Densely Connected Convolutional Networks"
+      }
+    ]
+  },
+  {
+    "cluster": 8,
+    "current_name": "image / reconstruction / rendering",
+    "size_all": 17643,
+    "n_corpus": 6834,
+    "year_median_all": 2021.0,
+    "year_median_corpus": 2023.0,
+    "keywords": [
+      "image",
+      "super-resolution",
+      "restoration",
+      "reconstruction",
+      "splatting",
+      "gaussian",
+      "diffusion",
+      "stereo",
+      "rendering",
+      "imaging",
+      "video",
+      "deblurring",
+      "radiance",
+      "fields",
+      "synthesis",
+      "single",
+      "depth",
+      "light"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "CVPR": 2655,
+      "ECCV": 1118,
+      "ICCV": 1091,
+      "AAAI": 824,
+      "NeurIPS": 623,
+      "ICLR": 278,
+      "ICML": 238,
+      "JMLR": 7
+    },
+    "recent_years": {
+      "2017": 163,
+      "2018": 234,
+      "2019": 302,
+      "2020": 411,
+      "2021": 490,
+      "2022": 592,
+      "2023": 808,
+      "2024": 1037,
+      "2025": 1186,
+      "2026": 991
+    },
+    "nearest_10": [
+      {
+        "paperId": "2f6b43b1fa7d2a806ad6ccdad0807bbb4e7208f9",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "Exploiting Deblurring Networks for Radiance Fields"
+      },
+      {
+        "paperId": "a0077f14ae28b4274d2a60982ba2746181d92795",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 13,
+        "title": "Ultra-High-Definition Image HDR Reconstruction via Collaborative Bilateral Learning"
+      },
+      {
+        "paperId": "89f548f6b654ef001b3045b9882b6114d5948e2b",
+        "year": 2018,
+        "venue": "CVPR",
+        "indeg": 21,
+        "title": "Image Correction via Deep Reciprocating HDR Transformation"
+      },
+      {
+        "paperId": "592645ac9e8f16d9703c19a47c7fd67707956a19",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Dynamic Gaussian Splatting from Defocused and Motion-blurred Monocular Videos"
+      },
+      {
+        "paperId": "17016c545dfef2f02b35741e669e0dd1b8bab145",
+        "year": 2023,
+        "venue": "ICCV",
+        "indeg": 7,
+        "title": "Diffuse3D: Wide-Angle 3D Photography via Bilateral Diffusion"
+      },
+      {
+        "paperId": "bf0c7d7ee8e1652d2125e448f53e74e296309670",
+        "year": 2026,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "Physically Inspired Gaussian Splatting for HDR Novel View Synthesis"
+      },
+      {
+        "paperId": "193abb52235a0fc324bb089c73fe95862b14a205",
+        "year": 2020,
+        "venue": "CVPR",
+        "indeg": 20,
+        "title": "Joint Demosaicing and Denoising With Self Guidance"
+      },
+      {
+        "paperId": "7bc683fe1911f4987b845f7d2165d5888f0a50e9",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 72,
+        "title": "Deblur-NeRF: Neural Radiance Fields from Blurry Images"
+      },
+      {
+        "paperId": "314f1d10c228b32a3d64550f20841786c7f30c40",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 34,
+        "title": "BAD-NeRF: Bundle Adjusted Deblur Neural Radiance Fields"
+      },
+      {
+        "paperId": "dc32021df1c3692601fa2d4747e41f73005eda4f",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 22,
+        "title": "DP-NeRF: Deblurred Neural Radiance Field with Physical Scene Priors"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "498ba8f17497123917f4f94f3cf4d1fe594d463b",
+        "year": 2023,
+        "venue": "ICCV",
+        "indeg": 7,
+        "title": "Factorized Inverse Path Tracing for Efficient and Accurate Material-Lighting Estimation"
+      },
+      {
+        "paperId": "7b57fc742e4c03ceacae82335497f43346b28ae2",
+        "year": 2012,
+        "venue": "CVPR",
+        "indeg": 12,
+        "title": "From pixels to physics: Probabilistic color de-rendering"
+      },
+      {
+        "paperId": "f1b46cc23acf138e1841c335c0c04840e7ea8420",
+        "year": 2023,
+        "venue": "ICCV",
+        "indeg": 28,
+        "title": "Forward Flow for Novel View Synthesis of Dynamic Scenes"
+      },
+      {
+        "paperId": "779c47d73b51da68966947f6e2be2e3e2939ec35",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 6,
+        "title": "VideoGigaGAN: Towards Detail-rich Video Super-Resolution"
+      },
+      {
+        "paperId": "e9ab3cda04ea63dae5bbda7b72c332e949d3484c",
+        "year": 2021,
+        "venue": "CVPR",
+        "indeg": 20,
+        "title": "PPR10K: A Large-Scale Portrait Photo Retouching Dataset with Human-Region Mask and Group-Level Consistency"
+      },
+      {
+        "paperId": "8ce882674ad6b71696f62c15b28ad585f58051b7",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 1,
+        "title": "S3-Face: SSS-Compliant Facial Reflectance Estimation via Diffusion Priors"
+      },
+      {
+        "paperId": "74543dc9cdba2fc61e9686df1cf346b5ce5a8b43",
+        "year": 2026,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "What Makes Good Synthetic Training Data for Zero-Shot Stereo Matching?"
+      },
+      {
+        "paperId": "be8b3eb73634d81f00c3fe2e5c8f992847dcead5",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Multi-axis Prompt and Multi-dimension Fusion Network for All-in-one Weather-degraded Image Restoration"
+      },
+      {
+        "paperId": "3bc8bbf3f3909d83b96759af4831cf175a1a0e6e",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 21,
+        "title": "LDMVFI: Video Frame Interpolation with Latent Diffusion Models"
+      },
+      {
+        "paperId": "0826fc138ca1342d6af02e68db7b39d03b0adde3",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "IE-SRGS: An Internal-External Knowledge Fusion Framework for High-Fidelity 3D Gaussian Splatting Super-Resolution"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "915c4bb289b3642489e904c65a47fa56efb60658",
+        "year": 2016,
+        "venue": "ECCV",
+        "indeg": 1575,
+        "title": "Perceptual Losses for Real-Time Style Transfer and Super-Resolution"
+      },
+      {
+        "paperId": "df0c54fe61f0ffb9f0e36a17c2038d9a1964cba3",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 977,
+        "title": "Photo-Realistic Single Image Super-Resolution Using a Generative Adversarial Network"
+      },
+      {
+        "paperId": "21336e57dc2ab9ae2171a0f6c35f7d1aba584796",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 811,
+        "title": "Mip-NeRF: A Multiscale Representation for Anti-Aliasing Neural Radiance Fields"
+      },
+      {
+        "paperId": "ec90ffa017a2cc6a51342509ce42b81b478aefb3",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 747,
+        "title": "Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields"
+      },
+      {
+        "paperId": "4365f51fc270c55005adb794002685078a6fca1d",
+        "year": 2021,
+        "venue": "CVPR",
+        "indeg": 727,
+        "title": "pixelNeRF: Neural Radiance Fields from One or Few Images"
+      },
+      {
+        "paperId": "cf5647cb2613f5f697729eab567383006dcd4913",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 681,
+        "title": "NeuS: Learning Neural Implicit Surfaces by Volume Rendering for Multi-view Reconstruction"
+      },
+      {
+        "paperId": "d277218265a177a8f2cdce7f88b4152fc1eda66c",
+        "year": 2016,
+        "venue": "ECCV",
+        "indeg": 656,
+        "title": "Pixelwise View Selection for Unstructured Multi-View Stereo"
+      },
+      {
+        "paperId": "e91f73aaef155391b5b07e6612f5346dea888f64",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 634,
+        "title": "Plenoxels: Radiance Fields without Neural Networks"
+      },
+      {
+        "paperId": "694bdf6e5906992dad2987a3cc8d1a176de691c9",
+        "year": 2021,
+        "venue": "CVPR",
+        "indeg": 602,
+        "title": "D-NeRF: Neural Radiance Fields for Dynamic Scenes"
+      },
+      {
+        "paperId": "d267731870c41d977c9d51195c1e2fd018846949",
+        "year": 2022,
+        "venue": "ECCV",
+        "indeg": 553,
+        "title": "TensoRF: Tensorial Radiance Fields"
+      }
+    ]
+  },
+  {
+    "cluster": 9,
+    "current_name": "adversarial / attacks / robustness",
+    "size_all": 11007,
+    "n_corpus": 4388,
+    "year_median_all": 2021.0,
+    "year_median_corpus": 2023.0,
+    "keywords": [
+      "adversarial",
+      "attacks",
+      "robustness",
+      "federated",
+      "backdoor",
+      "detection",
+      "face",
+      "generative",
+      "privacy",
+      "defense",
+      "examples",
+      "poisoning",
+      "private",
+      "black-box",
+      "certified",
+      "diffusion",
+      "gans",
+      "improving"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "NeurIPS": 924,
+      "AAAI": 825,
+      "ICML": 735,
+      "ICLR": 667,
+      "CVPR": 613,
+      "ICCV": 293,
+      "ECCV": 284,
+      "JMLR": 47
+    },
+    "recent_years": {
+      "2017": 64,
+      "2018": 177,
+      "2019": 276,
+      "2020": 399,
+      "2021": 472,
+      "2022": 503,
+      "2023": 672,
+      "2024": 701,
+      "2025": 693,
+      "2026": 400
+    },
+    "nearest_10": [
+      {
+        "paperId": "e7488ac3a6a396101161b4e76c7f6f7c3d6fa4fe",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 0,
+        "title": "Catastrophic Overfitting: A Potential Blessing in Disguise"
+      },
+      {
+        "paperId": "bc1138738f24c4a23d865d7786fc4c8229e4662a",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 45,
+        "title": "Cross-Domain Transferability of Adversarial Perturbations"
+      },
+      {
+        "paperId": "dfefaf2ff0748bf74de1bc5eef7454a865a14b51",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 10,
+        "title": "Randomized Adversarial Training via Taylor Expansion"
+      },
+      {
+        "paperId": "fc3d72c1a4e118518dac880e22e8ac805892634a",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 33,
+        "title": "Learning to Confuse: Generating Training Time Adversarial Data with Auto-Encoder"
+      },
+      {
+        "paperId": "92018bf2418a2276cdadff9b81b740c8b13d89c4",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 16,
+        "title": "Shared Adversarial Unlearning: Backdoor Mitigation by Unlearning Shared Adversarial Examples"
+      },
+      {
+        "paperId": "2418bc3f97d1ee8d0caec7656af78343b83cabe3",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 9,
+        "title": "Is Adversarial Training Really a Silver Bullet for Mitigating Data Poisoning?"
+      },
+      {
+        "paperId": "ec3da7bb0b1ffce4ce5501e960ce9879c0ae1bd0",
+        "year": 2018,
+        "venue": "ECCV",
+        "indeg": 59,
+        "title": "Transferable Adversarial Perturbations"
+      },
+      {
+        "paperId": "57acaf4538d1a6e26c77cfae5640e359e763952e",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 34,
+        "title": "Learnable Boundary Guided Adversarial Training"
+      },
+      {
+        "paperId": "1935668faf67ed68c6320d45144785ce4256fdf0",
+        "year": 2022,
+        "venue": "AAAI",
+        "indeg": 7,
+        "title": "Learning Universal Adversarial Perturbation by Adversarial Example"
+      },
+      {
+        "paperId": "2fff1d71c751ad8bdaaa96b625d2b65eb2fb5eaa",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 101,
+        "title": "Certified Adversarial Robustness with Additive Noise"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "d18362341e4d7ffdbc94fef984fb686950f928b3",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 81,
+        "title": "Anti-Backdoor Learning: Training Clean Models on Poisoned Data"
+      },
+      {
+        "paperId": "42e32fce91ba5122b616df23bc4c55c0fa5290d4",
+        "year": 2020,
+        "venue": "ECCV",
+        "indeg": 4,
+        "title": "Adversarial Ranking Attack and Defense"
+      },
+      {
+        "paperId": "91d6ef180179a8c91ed6ad6a86a2b39b751435e5",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 22,
+        "title": "Gradient Driven Rewards to Guarantee Fairness in Collaborative Machine Learning"
+      },
+      {
+        "paperId": "d4a5736bd515896905ca2b9a28030045bb1b2887",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Learning to Generate Inversion-Resistant Model Explanations"
+      },
+      {
+        "paperId": "818c52f4ba56cb8cf152ad614f2f4803057a5cfe",
+        "year": 2018,
+        "venue": "ICLR",
+        "indeg": 248,
+        "title": "Certifying Some Distributional Robustness with Principled Adversarial Training"
+      },
+      {
+        "paperId": "OA:W4393146208",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "COPD-FlowNet: Elevating Non-invasive COPD Diagnosis with CFD Simulations (Student Abstract)"
+      },
+      {
+        "paperId": "a41979f071e49ed20547840ce9971bdf7ef7a4c5",
+        "year": 2022,
+        "venue": "AAAI",
+        "indeg": 8,
+        "title": "Privacy-Preserving Face Recognition in the Frequency Domain"
+      },
+      {
+        "paperId": "4be3611c353159e6575f5b87ebae2327249eaafd",
+        "year": 2020,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Actionable Ethics through Neural Learning"
+      },
+      {
+        "paperId": "fb1a85443b4fcddba3ba38cc78c02073f18aa0c8",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 63,
+        "title": "Stochastic Controlled Averaging for Federated Learning with Communication Compression"
+      },
+      {
+        "paperId": "d74b100d22638d5f8bfd1ebf1f5bbb2d945de6e1",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 8,
+        "title": "ViP: A Differentially Private Foundation Model for Computer Vision"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "86ee1835a56722b76564119437070782fc90eb19",
+        "year": 2014,
+        "venue": "NeurIPS",
+        "indeg": 4520,
+        "title": "Generative Adversarial Nets"
+      },
+      {
+        "paperId": "bee044c8e8903fb67523c1f8c105ab4718600cdb",
+        "year": 2015,
+        "venue": "ICLR",
+        "indeg": 2425,
+        "title": "Explaining and Harnessing Adversarial Examples"
+      },
+      {
+        "paperId": "7aa38b85fa8cba64d6a4010543f6695dbf5f1386",
+        "year": 2018,
+        "venue": "ICLR",
+        "indeg": 2104,
+        "title": "Towards Deep Learning Models Resistant to Adversarial Attacks"
+      },
+      {
+        "paperId": "4feef0fd284feb1233399b400eb897f59ec92755",
+        "year": 2018,
+        "venue": "ICLR",
+        "indeg": 1848,
+        "title": "mixup: Beyond Empirical Risk Minimization"
+      },
+      {
+        "paperId": "571b0750085ae3d939525e62af510ee2cee9d5ea",
+        "year": 2016,
+        "venue": "NeurIPS",
+        "indeg": 1439,
+        "title": "Improved Techniques for Training GANs"
+      },
+      {
+        "paperId": "1d5972b32a9b5a455a6eef389de5b7fca25771ad",
+        "year": 2016,
+        "venue": "JMLR",
+        "indeg": 1169,
+        "title": "Domain-Adversarial Training of Neural Networks"
+      },
+      {
+        "paperId": "edf73ab12595c6709f646f542a0d2b33eb20a3f4",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 1070,
+        "title": "Improved Training of Wasserstein GANs"
+      },
+      {
+        "paperId": "acd87843a451d18b4dc6474ddce1ae946429eaf1",
+        "year": 2017,
+        "venue": "ICML",
+        "indeg": 1038,
+        "title": "Wasserstein Generative Adversarial Networks"
+      },
+      {
+        "paperId": "49b64383fe36268410c430352637ed23b16820c5",
+        "year": 2019,
+        "venue": "ICLR",
+        "indeg": 1010,
+        "title": "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations"
+      },
+      {
+        "paperId": "84de7d27e2f6160f634a483e8548c499a2cda7fa",
+        "year": 2018,
+        "venue": "ICLR",
+        "indeg": 974,
+        "title": "Spectral Normalization for Generative Adversarial Networks"
+      }
+    ]
+  },
+  {
+    "cluster": 10,
+    "current_name": "clustering / kernel / matrix",
+    "size_all": 49363,
+    "n_corpus": 6630,
+    "year_median_all": 2010.0,
+    "year_median_corpus": 2016.0,
+    "keywords": [
+      "clustering",
+      "kernel",
+      "classification",
+      "sparse",
+      "matrix",
+      "regression",
+      "feature",
+      "subspace",
+      "robust",
+      "selection",
+      "fast",
+      "linear",
+      "low-rank",
+      "random",
+      "spectral",
+      "manifold",
+      "efficient",
+      "recognition"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "NeurIPS": 1599,
+      "ICML": 1242,
+      "AAAI": 871,
+      "CVPR": 857,
+      "JMLR": 851,
+      "ECCV": 615,
+      "ICCV": 310,
+      "ICLR": 285
+    },
+    "recent_years": {
+      "2017": 391,
+      "2018": 278,
+      "2019": 348,
+      "2020": 308,
+      "2021": 329,
+      "2022": 302,
+      "2023": 341,
+      "2024": 343,
+      "2025": 349,
+      "2026": 249
+    },
+    "nearest_10": [
+      {
+        "paperId": "df66473d58b0ab0aa5decea55e684fd94438b502",
+        "year": 2017,
+        "venue": "JMLR",
+        "indeg": 2,
+        "title": "Robust Discriminative Clustering with Sparse Regularizers"
+      },
+      {
+        "paperId": "01c7a778cde86ad1b89909ea809d55230e569390",
+        "year": 2015,
+        "venue": "ICCV",
+        "indeg": 2,
+        "title": "A Supervised Low-Rank Method for Learning Invariant Subspaces"
+      },
+      {
+        "paperId": "dc27976aad78634787e876337a7bae36cba6bd56",
+        "year": 2011,
+        "venue": "AAAI",
+        "indeg": 11,
+        "title": "Convex Sparse Coding, Subspace Learning, and Semi-Supervised Extensions"
+      },
+      {
+        "paperId": "822012c14d30a376aef0f3cab29ade4b54ed7c9f",
+        "year": 2014,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Pairwise-Covariance Linear Discriminant Analysis"
+      },
+      {
+        "paperId": "f1ed3994c1ad04e15675a6817041fcfa019995b1",
+        "year": 2019,
+        "venue": "JMLR",
+        "indeg": 11,
+        "title": "Scalable Kernel K-Means Clustering with Nystrom Approximation: Relative-Error Bounds"
+      },
+      {
+        "paperId": "9839ba5f1208f715ff60609fc112a77bc69ec791",
+        "year": 2011,
+        "venue": "CVPR",
+        "indeg": 36,
+        "title": "A closed form solution to robust subspace estimation and clustering"
+      },
+      {
+        "paperId": "30a36acf0f77d10a9e167c3ceccf5f143d441591",
+        "year": 2014,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "On a Theory of Nonparametric Pairwise Similarity for Clustering: Connecting Clustering to Classification"
+      },
+      {
+        "paperId": "f4f4270fd2c050ae3cdd3fe7fc934633c970c90e",
+        "year": 2014,
+        "venue": "NeurIPS",
+        "indeg": 11,
+        "title": "Spectral k-Support Norm Regularization"
+      },
+      {
+        "paperId": "e39c2d72eaa95a50eb9e25c3433d01df671c810d",
+        "year": 2023,
+        "venue": "ICML",
+        "indeg": 3,
+        "title": "Random Matrix Analysis to Balance between Supervised and Unsupervised Learning under the Low Density Separation Assumption"
+      },
+      {
+        "paperId": "d47ddf0a45d4c97abea1be658e5d8e2139dd6150",
+        "year": 2010,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Sufficient Conditions for Generating Group Level Sparsity in a Robust Minimax Framework"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "643ce4aa9d6c82b9985c132ca4c575d45476e6c6",
+        "year": 2012,
+        "venue": "NeurIPS",
+        "indeg": 14,
+        "title": "Iterative Thresholding Algorithm for Sparse Inverse Covariance Estimation"
+      },
+      {
+        "paperId": "ea1d5f352136bc3a08d0acbd5be9c42f36fb067e",
+        "year": 2015,
+        "venue": "AAAI",
+        "indeg": 14,
+        "title": "Generalized Singular Value Thresholding"
+      },
+      {
+        "paperId": "731b6d6e56a8d80cc684d7574c3fd3113d958a18",
+        "year": 2020,
+        "venue": "AAAI",
+        "indeg": 2,
+        "title": "Stochastically Robust Personalized Ranking for LSH Recommendation Retrieval"
+      },
+      {
+        "paperId": "57d7c1a816f8b07bf13f4b4ba2e381c009b84f85",
+        "year": 2017,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "An Efficient, Sparsity-Preserving, Online Algorithm for Low-Rank Approximation"
+      },
+      {
+        "paperId": "f342285b29a207f6918f49b12fd49aa7d9eb0d38",
+        "year": 2012,
+        "venue": "ECCV",
+        "indeg": 3,
+        "title": "Visual Tracking via Adaptive Tracker Selection with Multiple Features"
+      },
+      {
+        "paperId": "493b7442c32c0cbc0f5238f857da2a24385d4c83",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 7,
+        "title": "Template Matching with Deformable Diversity Similarity"
+      },
+      {
+        "paperId": "c39db69c6a9903582a7be7e732682c9432929898",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 2,
+        "title": "The Multimodal Universe: Enabling Large-Scale Machine Learning with 100 TB of Astronomical Scientific Data"
+      },
+      {
+        "paperId": "8c38a8eee16e84947b6fb0a3d531ff482e3fce63",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 40,
+        "title": "Product Manifold Filter: Non-rigid Shape Correspondence via Kernel Density Estimation in the Product Space"
+      },
+      {
+        "paperId": "740a50f5d7f494fc87ee606a441946ab3db0806a",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Simple Algorithms for Bad Triangle Transversals with Applications to Correlation Clustering"
+      },
+      {
+        "paperId": "5b10fa6b4c0921af7b36a58f4fd2d8fca6e3c9b1",
+        "year": 2015,
+        "venue": "AAAI",
+        "indeg": 15,
+        "title": "Low-Rank Multi-View Learning in Matrix Completion for Multi-Label Image Classification"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "a6cb366736791bcccc5c8639de5a8f9636bf87e8",
+        "year": 2015,
+        "venue": "ICLR",
+        "indeg": 13880,
+        "title": "Adam: A Method for Stochastic Optimization"
+      },
+      {
+        "paperId": "ad4fd2c149f220a62441576af92a8a669fe81246",
+        "year": 2011,
+        "venue": "JMLR",
+        "indeg": 1447,
+        "title": "Scikit-learn: Machine Learning in Python"
+      },
+      {
+        "paperId": "0080118b0eb02af581ff32b85a1bb6aed7081f45",
+        "year": 2013,
+        "venue": "NeurIPS",
+        "indeg": 905,
+        "title": "Sinkhorn Distances: Lightspeed Computation of Optimal Transport"
+      },
+      {
+        "paperId": "225f78ae8a44723c136646044fd5c5d7f1d3d15a",
+        "year": 2012,
+        "venue": "JMLR",
+        "indeg": 822,
+        "title": "A Kernel Two-Sample Test"
+      },
+      {
+        "paperId": "8e3f12804882b60ad5f59aad92755c5edb34860e",
+        "year": 2014,
+        "venue": "ECCV",
+        "indeg": 735,
+        "title": "Food-101 - Mining Discriminative Components with Random Forests"
+      },
+      {
+        "paperId": "0302bb2d5476540cfb21467473f5eca843caf90b",
+        "year": 2011,
+        "venue": "CVPR",
+        "indeg": 529,
+        "title": "Unbiased look at dataset bias"
+      },
+      {
+        "paperId": "b183947ee15718b45546eda6b01e179b9a95421f",
+        "year": 2014,
+        "venue": "ECCV",
+        "indeg": 365,
+        "title": "Edge Boxes: Locating Object Proposals from Edges"
+      },
+      {
+        "paperId": "79c286bf03ed97fb94d33511f3355770dcee0aec",
+        "year": 2013,
+        "venue": "ICML",
+        "indeg": 337,
+        "title": "Domain Generalization via Invariant Feature Representation"
+      },
+      {
+        "paperId": "d957ad316f7145c054d2dcbd47949869e46776b0",
+        "year": 2010,
+        "venue": "ECCV",
+        "indeg": 322,
+        "title": "ClassCut for Unsupervised Class Segmentation"
+      },
+      {
+        "paperId": "7de1d1612debcbde32cd588fa607a408df79c717",
+        "year": 2012,
+        "venue": "CVPR",
+        "indeg": 313,
+        "title": "Geodesic flow kernel for unsupervised domain adaptation"
+      }
+    ]
+  },
+  {
+    "cluster": 11,
+    "current_name": "motion / navigation / planning",
+    "size_all": 14470,
+    "n_corpus": 4857,
+    "year_median_all": 2022.0,
+    "year_median_corpus": 2024.0,
+    "keywords": [
+      "navigation",
+      "driving",
+      "manipulation",
+      "planning",
+      "autonomous",
+      "world",
+      "motion",
+      "embodied",
+      "trajectory",
+      "prediction",
+      "robotic",
+      "reinforcement",
+      "reasoning",
+      "human",
+      "visual",
+      "control",
+      "vision-language-action",
+      "policy"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "CVPR": 956,
+      "NeurIPS": 885,
+      "AAAI": 811,
+      "ICLR": 721,
+      "ICML": 573,
+      "ECCV": 504,
+      "ICCV": 400,
+      "JMLR": 7
+    },
+    "recent_years": {
+      "2017": 79,
+      "2018": 112,
+      "2019": 159,
+      "2020": 214,
+      "2021": 298,
+      "2022": 317,
+      "2023": 469,
+      "2024": 630,
+      "2025": 1068,
+      "2026": 1283
+    },
+    "nearest_10": [
+      {
+        "paperId": "a63c7f137569e527b61522584bc2816ce38c5812",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "TIC-VLA: A Think-in-Control Vision-Language-Action Model for Robot Navigation in Dynamic Environments"
+      },
+      {
+        "paperId": "280f2ea5ac05cab2d5a85c74f0a23257c7947690",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 3,
+        "title": "IRASim: A Fine-Grained World Model for Robot Manipulation"
+      },
+      {
+        "paperId": "084f8a422b1a58c21d1e061e8a594f9e836a960b",
+        "year": 2026,
+        "venue": "ECCV",
+        "indeg": 0,
+        "title": "VLA-R1: Enhancing Reasoning in Vision-Language-Action Models"
+      },
+      {
+        "paperId": "25caf432faf629085f4db9c9614086a57ddd233b",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 0,
+        "title": "Training-Free Generation of Temporally Consistent Rewards from VLMs"
+      },
+      {
+        "paperId": "006b1b538de4f43c9e2c72f470334b9ee3feca3d",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "Sparse Imagination for Efficient Visual World Model Planning"
+      },
+      {
+        "paperId": "00469ec0915e0edaefca2aec1a84745282b0446e",
+        "year": 2026,
+        "venue": "ECCV",
+        "indeg": 0,
+        "title": "Towards Spatial Trace with Reasoning in Vision-Language Models for Robotics"
+      },
+      {
+        "paperId": "57431570f624069de2fa99429c7c3d3760271bc2",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 19,
+        "title": "TraceVLA: Visual Trace Prompting Enhances Spatial-Temporal Awareness for Generalist Robotic Policies"
+      },
+      {
+        "paperId": "6cb9f57a6bf0b00ad524c5831f4f467a67b99991",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "Translating Flow to Policy via Hindsight Online Imitation"
+      },
+      {
+        "paperId": "1c5e67b4e459c1ff7f9d3651975562ccd59d328d",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 1,
+        "title": "Reasoning in visual navigation of end-to-end trained agents: a dynamical systems approach"
+      },
+      {
+        "paperId": "3118c0691c2e2fad2f337ccdb6031950ea8ab223",
+        "year": 2026,
+        "venue": "ECCV",
+        "indeg": 0,
+        "title": "Pondering the Way: Spatial-perceiving World Action Model for Embodied Navigation"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "04162cb8cfaa0f7e37586823ff4ad0bff09ed21d",
+        "year": 2016,
+        "venue": "ICML",
+        "indeg": 138,
+        "title": "Guided Cost Learning: Deep Inverse Optimal Control via Policy Optimization"
+      },
+      {
+        "paperId": "4c212a248ccc8a47c64b3f65967075bc959ebbc8",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "From Noise to Intent: Anchoring Generative VLA Policies with Residual Bridges"
+      },
+      {
+        "paperId": "b755a1747494d2c267bb37bf08b26e653210978f",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 3,
+        "title": "Uniocc: a Unified Benchmark for Occupancy Forecasting and Prediction in Autonomous Driving"
+      },
+      {
+        "paperId": "5096e8e89e053f1c2f5a0fac66e343e2068be627",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 3,
+        "title": "Beyond the Destination: A Novel Benchmark for Exploration-Aware Embodied Question Answering"
+      },
+      {
+        "paperId": "471bdc02b64efba8d5ec0eb9d93f44340cc32827",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "4D-VLA: Spatiotemporal Vision-Language-Action Pretraining with Cross-Scene Calibration"
+      },
+      {
+        "paperId": "2190cf89d6844fc059601cf9c3434ca92ba9d933",
+        "year": 2018,
+        "venue": "NeurIPS",
+        "indeg": 23,
+        "title": "Learning to Play with Intrinsically-Motivated Self-Aware Agents"
+      },
+      {
+        "paperId": "96b35f4ec32c20fe1e42d608204c5b8b7a5d5281",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "SpikeVLA: Vision-Language-Action Models with Spiking Neural Networks"
+      },
+      {
+        "paperId": "e898a7d56d7276241e3e91116d047c12982b8fc0",
+        "year": 2013,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Message Passing Inference with Chemical Reaction Networks"
+      },
+      {
+        "paperId": "58c1ab0e9decb8441e66ee6a83acf253f30067da",
+        "year": 2026,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer"
+      },
+      {
+        "paperId": "30adeee0e086aa763457177cd3f8d750b190787a",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Learning Representations for Robust Human-Robot Interaction"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "225ab689f41cef1dc18237ef5dab059a49950abf",
+        "year": 2017,
+        "venue": "ICML",
+        "indeg": 515,
+        "title": "Curiosity-driven Exploration by Self-supervised Prediction"
+      },
+      {
+        "paperId": "270b95262f2100c279c4c65ef2521473841ca8ad",
+        "year": 2020,
+        "venue": "ICLR",
+        "indeg": 433,
+        "title": "Dream to Control: Learning Behaviors by Latent Imagination"
+      },
+      {
+        "paperId": "b4a35e548de27b6924e5f2ee41d37238a5c4a1d5",
+        "year": 2019,
+        "venue": "ICCV",
+        "indeg": 432,
+        "title": "Habitat: A Platform for Embodied AI Research"
+      },
+      {
+        "paperId": "fea3e63c97c7292dc6fbcb3ffe7131eb54053986",
+        "year": 2019,
+        "venue": "ICML",
+        "indeg": 419,
+        "title": "Learning Latent Dynamics for Planning from Pixels"
+      },
+      {
+        "paperId": "b6b8a1b80891c96c28cc6340267b58186157e536",
+        "year": 2016,
+        "venue": "JMLR",
+        "indeg": 385,
+        "title": "End-to-End Training of Deep Visuomotor Policies"
+      },
+      {
+        "paperId": "c37c23b12e00168833eccff8025a830ce27c5abc",
+        "year": 2018,
+        "venue": "CVPR",
+        "indeg": 354,
+        "title": "Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Environments"
+      },
+      {
+        "paperId": "6e90fd78e8a3b98af3954aae5209703aa966603e",
+        "year": 2016,
+        "venue": "NeurIPS",
+        "indeg": 345,
+        "title": "Unifying Count-Based Exploration and Intrinsic Motivation"
+      },
+      {
+        "paperId": "9efb64f20ab1f157ca9f4050d4aaacf6c3f9b2b2",
+        "year": 2020,
+        "venue": "ICML",
+        "indeg": 337,
+        "title": "CURL: Contrastive Unsupervised Representations for Reinforcement Learning"
+      },
+      {
+        "paperId": "4def603277e077d11eb6ce030df931330d758207",
+        "year": 2020,
+        "venue": "ECCV",
+        "indeg": 321,
+        "title": "Lift, Splat, Shoot: Encoding Images From Arbitrary Camera Rigs by Implicitly Unprojecting to 3D"
+      },
+      {
+        "paperId": "e11a020f0d2942d09127daf1ce7e658d3bf67291",
+        "year": 2016,
+        "venue": "CVPR",
+        "indeg": 313,
+        "title": "Social LSTM: Human Trajectory Prediction in Crowded Spaces"
+      }
+    ]
+  },
+  {
+    "cluster": 12,
+    "current_name": "regret / online / fairness",
+    "size_all": 22465,
+    "n_corpus": 6256,
+    "year_median_all": 2018.0,
+    "year_median_corpus": 2022.0,
+    "keywords": [
+      "bandits",
+      "games",
+      "online",
+      "fairness",
+      "regret",
+      "optimal",
+      "contextual",
+      "linear",
+      "private",
+      "multi-armed",
+      "feedback",
+      "optimization",
+      "social",
+      "decision",
+      "stochastic",
+      "strategic",
+      "design",
+      "bounds"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "AAAI": 2179,
+      "NeurIPS": 2029,
+      "ICML": 1460,
+      "ICLR": 341,
+      "JMLR": 222,
+      "ECCV": 17,
+      "CVPR": 6,
+      "ICCV": 2
+    },
+    "recent_years": {
+      "2017": 236,
+      "2018": 248,
+      "2019": 361,
+      "2020": 470,
+      "2021": 554,
+      "2022": 563,
+      "2023": 712,
+      "2024": 723,
+      "2025": 811,
+      "2026": 555
+    },
+    "nearest_10": [
+      {
+        "paperId": "78095f5e02bf88e196375317e0d64b2f9013d0ab",
+        "year": 2022,
+        "venue": "ICML",
+        "indeg": 2,
+        "title": "Optimal and Efficient Dynamic Regret Algorithms for Non-Stationary Dueling Bandits"
+      },
+      {
+        "paperId": "5fc8d4b3f2ac9c2ead9e3905a80bc00fc9e2735e",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Optimal Design for Multinomial Logit Model with Applications to Best Assortment Identification"
+      },
+      {
+        "paperId": "80ad53467dbfa1f4380483a82de6608b02d7553c",
+        "year": 2018,
+        "venue": "NeurIPS",
+        "indeg": 2,
+        "title": "Bandit Learning with Positive Externalities"
+      },
+      {
+        "paperId": "f0b85ccd52c5af25c632998e5806c428625e3b3b",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Optimizing the coalition gain in Online Auctions with Greedy Structured Bandits"
+      },
+      {
+        "paperId": "OA:W4299649098",
+        "year": 2017,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Weighted Bandits or: How Bandits Learn Distorted Values That Are Not Expected"
+      },
+      {
+        "paperId": "f1a8c6ec6d9e54cbc0bb96ec73a5f47a49189b86",
+        "year": 2015,
+        "venue": "NeurIPS",
+        "indeg": 56,
+        "title": "Explore no more: Improved high-probability regret bounds for non-stochastic bandits"
+      },
+      {
+        "paperId": "684366703e5028a26bc6ceead067fa74f6e53b9e",
+        "year": 2016,
+        "venue": "ICML",
+        "indeg": 31,
+        "title": "Conservative Bandits"
+      },
+      {
+        "paperId": "46fd17cf86235fd70e8dec50000bd3928e00af71",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 3,
+        "title": "A Closer Look at the Worst-case Behavior of Multi-armed Bandit Algorithms"
+      },
+      {
+        "paperId": "6441e49c43822de997eba27a173259767ffe3aee",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 2,
+        "title": "The price of unfairness in linear bandits with biased feedback"
+      },
+      {
+        "paperId": "10a8e7875007ba91c350a9030aeeb4079f825176",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Trading Off Resource Budgets for Improved Regret Bounds"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "af1b0a358aac3fcb8a7c8a3b50863f69d22dbd25",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "A Causal Framework to Measure and Mitigate Non-binary Treatment Discrimination"
+      },
+      {
+        "paperId": "59525f06cabc9c0982d4349bd35297f6dd784451",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Fair Algorithms with Probing for Multi-Agent Multi-Armed Bandits"
+      },
+      {
+        "paperId": "63c4069e254ccabc17aaaa4e1f71d485e1ee1916",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 6,
+        "title": "Surrogate Objectives for Batch Policy Optimization in One-step Decision Making"
+      },
+      {
+        "paperId": "6d5d9223b4a3a3106e4eb0e5781ae7047cb3e684",
+        "year": 2017,
+        "venue": "AAAI",
+        "indeg": 25,
+        "title": "Preference Elicitation For Participatory Budgeting"
+      },
+      {
+        "paperId": "51e0179e8ad26f861717e7d060ba46a04d797a70",
+        "year": 2019,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Randomized Strategies for Robust Combinatorial Optimization"
+      },
+      {
+        "paperId": "ed2c8a88b17172d3169a5b86fc83e05807639b4b",
+        "year": 2023,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Utility Maximizer or Value Maximizer: Mechanism Design for Mixed Bidders in Online Advertising"
+      },
+      {
+        "paperId": "f4c7e853371bd539c5469244ddfdecb0f1f97fb6",
+        "year": 2013,
+        "venue": "NeurIPS",
+        "indeg": 15,
+        "title": "A Stability-based Validation Procedure for Differentially Private Machine Learning"
+      },
+      {
+        "paperId": "d2d155cd05bcce1a98f16a504343bac308af5453",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 7,
+        "title": "Optimal Algorithms for Stochastic Multi-Armed Bandits with Heavy Tailed Rewards"
+      },
+      {
+        "paperId": "ddf88f7f1f74746cc887ff14e002b8cded71551b",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 3,
+        "title": "Optimal Clustering with Bandit Feedback"
+      },
+      {
+        "paperId": "8ef49537bcf83326a0c7ac64b0123598baedb293",
+        "year": 2018,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "Bounded-Loss Private Prediction Markets"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "6bea71fa6deb19c67e9586428f8f240e789fb3df",
+        "year": 2011,
+        "venue": "NeurIPS",
+        "indeg": 556,
+        "title": "Improved Algorithms for Linear Stochastic Bandits"
+      },
+      {
+        "paperId": "d42b11ce90c9c69a20ed015b73dc33e0e4100a7b",
+        "year": 2016,
+        "venue": "NeurIPS",
+        "indeg": 540,
+        "title": "Equality of Opportunity in Supervised Learning"
+      },
+      {
+        "paperId": "0cafe2903b097fc042782c359cb231ea34ef7ed3",
+        "year": 2010,
+        "venue": "JMLR",
+        "indeg": 444,
+        "title": "Near-optimal Regret Bounds for Reinforcement Learning"
+      },
+      {
+        "paperId": "ab867c140d2947511979c87e7ae580d9d3f0aeab",
+        "year": 2011,
+        "venue": "NeurIPS",
+        "indeg": 201,
+        "title": "An Empirical Evaluation of Thompson Sampling"
+      },
+      {
+        "paperId": "043f084e379a44608c470059c2aa174a323e9774",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 200,
+        "title": "Counterfactual Fairness"
+      },
+      {
+        "paperId": "f26f1a3c034b96514fc092dee99acacedd9c380b",
+        "year": 2013,
+        "venue": "ICML",
+        "indeg": 193,
+        "title": "Thompson Sampling for Contextual Bandits with Linear Payoffs"
+      },
+      {
+        "paperId": "5a8f99c24bce7241a23c0941ab4be7e7b8faf49d",
+        "year": 2018,
+        "venue": "ICML",
+        "indeg": 192,
+        "title": "A Reductions Approach to Fair Classification"
+      },
+      {
+        "paperId": "942bb109cfcaef46e2d2e5573bed0db764be657b",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 165,
+        "title": "Model Alignment as Prospect Theoretic Optimization"
+      },
+      {
+        "paperId": "16f0c508aa54e26aa18e3b0f3c91b0c143c6a605",
+        "year": 2018,
+        "venue": "ICML",
+        "indeg": 154,
+        "title": "Fairness Without Demographics in Repeated Loss Minimization"
+      },
+      {
+        "paperId": "89c2cbdf1a5049a4068ca9215aa8859a1a97b1a3",
+        "year": 2014,
+        "venue": "ICML",
+        "indeg": 151,
+        "title": "Taming the Monster: A Fast and Simple Algorithm for Contextual Bandits"
+      }
+    ]
+  },
+  {
+    "cluster": 13,
+    "current_name": "point / pose / estimation",
+    "size_all": 23762,
+    "n_corpus": 9787,
+    "year_median_all": 2020.0,
+    "year_median_corpus": 2022.0,
+    "keywords": [
+      "point",
+      "pose",
+      "estimation",
+      "reconstruction",
+      "cloud",
+      "object",
+      "shape",
+      "depth",
+      "monocular",
+      "human",
+      "scene",
+      "detection",
+      "tracking",
+      "surface",
+      "registration",
+      "multi-view",
+      "camera",
+      "single"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "CVPR": 4132,
+      "ICCV": 1788,
+      "ECCV": 1756,
+      "AAAI": 835,
+      "NeurIPS": 780,
+      "ICLR": 299,
+      "ICML": 191,
+      "JMLR": 6
+    },
+    "recent_years": {
+      "2017": 301,
+      "2018": 364,
+      "2019": 514,
+      "2020": 676,
+      "2021": 739,
+      "2022": 837,
+      "2023": 995,
+      "2024": 1159,
+      "2025": 1338,
+      "2026": 1150
+    },
+    "nearest_10": [
+      {
+        "paperId": "f689071f60d8d4831ae04fd2a65577ca655ded75",
+        "year": 2026,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "GGPT: Geometry Grounded Point Transformer"
+      },
+      {
+        "paperId": "d9c45b4f4c09d81b6692ca817cf8b1a3fe4d61cb",
+        "year": 2018,
+        "venue": "ECCV",
+        "indeg": 12,
+        "title": "Efficient Dense Point Cloud Object Reconstruction Using Deformation Vector Fields"
+      },
+      {
+        "paperId": "cf6a902bb51fc8c75e29db3cb91b04f12782e066",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 21,
+        "title": "Coupled Iterative Refinement for 6D Multi-Object Pose Estimation"
+      },
+      {
+        "paperId": "c59087509637ac821ba8e770d4487a8b6428a06c",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 0,
+        "title": "HAMSt3R: Human-Aware Multi-View Stereo 3D Reconstruction"
+      },
+      {
+        "paperId": "5e7496b47bde8ae6975a3458640d01343dcf97f1",
+        "year": 2022,
+        "venue": "ECCV",
+        "indeg": 4,
+        "title": "DProST: Dynamic Projective Spatial Transformer Network for 6D Pose Estimation"
+      },
+      {
+        "paperId": "69dff43d4ec651eebadb00d905d6e67cf3f608a5",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "FoundationSLAM: Unleashing the Power of Depth Foundation Models for End-to-End Dense Visual SLAM"
+      },
+      {
+        "paperId": "407d3d2b74361808fdfc5ebf0a435962cd7da8ae",
+        "year": 2026,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "AMB3R: Accurate Feed-forward Metric-scale 3D Reconstruction with Backend"
+      },
+      {
+        "paperId": "2f6d714c7c8c1a8aae09e65a111967a1bab2b9be",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 4,
+        "title": "Uni6D: A Unified CNN Framework without Projection Breakdown for 6D Pose Estimation"
+      },
+      {
+        "paperId": "7b725a7d4ccffb4d90d8f2b4ca8f8daa8ffed39a",
+        "year": 2022,
+        "venue": "ECCV",
+        "indeg": 1,
+        "title": "GeoRefine: Self-Supervised Online Depth Refinement for Accurate Dense Mapping"
+      },
+      {
+        "paperId": "5354957b11727f2ec86abe4587ce7dfa18de795d",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 39,
+        "title": "MoGe: Unlocking Accurate Monocular Geometry Estimation for Open-Domain Images with Optimal Training Supervision"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "131a3844939fe7a9c168008387af12508888bf58",
+        "year": 2018,
+        "venue": "ECCV",
+        "indeg": 4,
+        "title": "Simultaneous 3D Reconstruction for Water Surface and Underwater Scene"
+      },
+      {
+        "paperId": "d06e582437fd40ba4d3cbfbe1277a7c72e11197e",
+        "year": 2021,
+        "venue": "CVPR",
+        "indeg": 57,
+        "title": "On Self-Contact and Human Pose"
+      },
+      {
+        "paperId": "8e002fbf85c8453d760aacc32225308d1514f8b6",
+        "year": 2016,
+        "venue": "ECCV",
+        "indeg": 115,
+        "title": "Multi-view 3D Models from Single Images with a Convolutional Network"
+      },
+      {
+        "paperId": "0370d39f4772b3f1927070635b720f5c080d9888",
+        "year": 2022,
+        "venue": "ECCV",
+        "indeg": 6,
+        "title": "Learning Phase Mask for Privacy-Preserving Passive Depth Estimation"
+      },
+      {
+        "paperId": "f93e812428e5f5d72704db4c0512fc76d34d8013",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 9,
+        "title": "WHAC: World-grounded Humans and Cameras"
+      },
+      {
+        "paperId": "bdeb1de060a35e516f0310d33c971f41d51228aa",
+        "year": 2023,
+        "venue": "CVPR",
+        "indeg": 1,
+        "title": "DA Wand: Distortion-Aware Selection Using Neural Mesh Parameterization"
+      },
+      {
+        "paperId": "8c3d89223054a70f8938173b07541b84bf644bf1",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "GSDiff: Synthesizing Vector Floorplans via Geometry-enhanced Structural Graph Generation"
+      },
+      {
+        "paperId": "81b64054ae23b7bb2915c6e804c9c450cd8289fb",
+        "year": 2011,
+        "venue": "ICCV",
+        "indeg": 7,
+        "title": "Building large urban environments from unstructured point data"
+      },
+      {
+        "paperId": "e4176bcd30208e3905a88ecfa16ae51bcbb4dd2d",
+        "year": 2016,
+        "venue": "ECCV",
+        "indeg": 1,
+        "title": "Similarity Registration Problems for 2D/3D Ultrasound Calibration"
+      },
+      {
+        "paperId": "fc6ee19776953d97db295f4a6433dc08b0036e18",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 7,
+        "title": "DEFOM-Stereo: Depth Foundation Model Based Stereo Matching"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "d997beefc0922d97202789d2ac307c55c2c52fba",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 2235,
+        "title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation"
+      },
+      {
+        "paperId": "de5b0fd02ea4f4d67fe3ae0d74603b9822df4e42",
+        "year": 2012,
+        "venue": "CVPR",
+        "indeg": 1773,
+        "title": "Are we ready for autonomous driving? The KITTI vision benchmark suite"
+      },
+      {
+        "paperId": "8674494bd7a076286b905912d26d47f7501c4046",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 1691,
+        "title": "PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space"
+      },
+      {
+        "paperId": "e7d0c37f4f3589a3b787f39e8307704da5ed8d6c",
+        "year": 2016,
+        "venue": "CVPR",
+        "indeg": 1497,
+        "title": "Structure-from-Motion Revisited"
+      },
+      {
+        "paperId": "e52e37cd91366f07df1f98e88f87010f494dd16e",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 1449,
+        "title": "ScanNet: Richly-Annotated 3D Reconstructions of Indoor Scenes"
+      },
+      {
+        "paperId": "dd81523b9accdf1c13cd37f76b22ab27d84b7a42",
+        "year": 2019,
+        "venue": "CVPR",
+        "indeg": 1308,
+        "title": "DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation"
+      },
+      {
+        "paperId": "9e475a514f54665478aac6038c262e5a6bac5e64",
+        "year": 2020,
+        "venue": "CVPR",
+        "indeg": 1287,
+        "title": "nuScenes: A Multimodal Dataset for Autonomous Driving"
+      },
+      {
+        "paperId": "c1994ba5946456fc70948c549daf62363f13fa2d",
+        "year": 2012,
+        "venue": "ECCV",
+        "indeg": 1128,
+        "title": "Indoor Segmentation and Support Inference from RGBD Images"
+      },
+      {
+        "paperId": "2e689bdce24cf3644432505ce2783f03a1445ed2",
+        "year": 2019,
+        "venue": "CVPR",
+        "indeg": 1125,
+        "title": "Occupancy Networks: Learning 3D Reconstruction in Function Space"
+      },
+      {
+        "paperId": "7c8a51d04522496c43db68f2582efd45eaf59fea",
+        "year": 2015,
+        "venue": "CVPR",
+        "indeg": 1042,
+        "title": "3D ShapeNets: A Deep Representation for Volumetric Shapes"
+      }
+    ]
+  },
+  {
+    "cluster": 14,
+    "current_name": "language / llms / large",
+    "size_all": 31986,
+    "n_corpus": 9779,
+    "year_median_all": 2023.0,
+    "year_median_corpus": 2025.0,
+    "keywords": [
+      "language",
+      "large",
+      "llms",
+      "text",
+      "generation",
+      "attention",
+      "fine-tuning",
+      "translation",
+      "knowledge",
+      "alignment",
+      "efficient",
+      "reasoning",
+      "speech",
+      "multimodal",
+      "preference",
+      "optimization",
+      "decoding",
+      "modeling"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "AAAI": 2706,
+      "ICLR": 2464,
+      "NeurIPS": 2183,
+      "ICML": 2091,
+      "CVPR": 140,
+      "ECCV": 92,
+      "ICCV": 59,
+      "JMLR": 44
+    },
+    "recent_years": {
+      "2017": 132,
+      "2018": 253,
+      "2019": 305,
+      "2020": 454,
+      "2021": 455,
+      "2022": 389,
+      "2023": 691,
+      "2024": 1562,
+      "2025": 2676,
+      "2026": 2548
+    },
+    "nearest_10": [
+      {
+        "paperId": "3fa9f7aa5e8050b54e1aca41407c12922a6e4867",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 4,
+        "title": "Supervised Knowledge Makes Large Language Models Better In-context Learners"
+      },
+      {
+        "paperId": "1491e2d5d8ba63132ff157e47e824af76c422450",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 18,
+        "title": "ARGS: Alignment as Reward-Guided Search"
+      },
+      {
+        "paperId": "fdc53c2c10742464087c0525f77e32604827a21d",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 272,
+        "title": "Efficient Streaming Language Models with Attention Sinks"
+      },
+      {
+        "paperId": "18619335bd6efbb756b8a441656a549c5eb7cd53",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "ResT: Reshaping Token-Level Policy Gradients for Tool-Use Large Language Models"
+      },
+      {
+        "paperId": "b0435af3063195e8ae880489e64ccde64e6d7563",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 4,
+        "title": "Guiding Large Language Models via Directional Stimulus Prompting"
+      },
+      {
+        "paperId": "3ee7b090c1371801f5e7e7480d2282c1d87b7730",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 4,
+        "title": "A Closer Look at Machine Unlearning for Large Language Models"
+      },
+      {
+        "paperId": "311909621177c397c6b7099beff32332124f7d46",
+        "year": 2021,
+        "venue": "ICLR",
+        "indeg": 9,
+        "title": "On Learning Universal Representations Across Languages"
+      },
+      {
+        "paperId": "54dc43b0766dda4c9907c06a5288ac8fa452a254",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Interweaving Memories of a Siamese Large Language Model"
+      },
+      {
+        "paperId": "526f9e5268145910f265fb4ffc61b44f92b3a131",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Improving Model Alignment Through Collective Intelligence of Open-Source Models"
+      },
+      {
+        "paperId": "39d3021472b24bceef03808f53a11b2261b78657",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 9,
+        "title": "Your Weak LLM is Secretly a Strong Teacher for Alignment"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "ada511a3546b224f5421f5849dcb9edd785bb37e",
+        "year": 2018,
+        "venue": "NeurIPS",
+        "indeg": 5,
+        "title": "Generative Neural Machine Translation"
+      },
+      {
+        "paperId": "fd4ae71916cf400bfd1490f275e91b154eb69160",
+        "year": 2018,
+        "venue": "NeurIPS",
+        "indeg": 55,
+        "title": "Relational recurrent neural networks"
+      },
+      {
+        "paperId": "a7e8e2c8c4bc4c6d87fd18b2fbf0d60c43050812",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment"
+      },
+      {
+        "paperId": "1534dcb0bd7b4aa674138695a48c2ea2c3d5f6f3",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 21,
+        "title": "Correcting the Mythos of KL-Regularization: Direct Alignment without Overoptimization via Chi-Squared Preference Optimization"
+      },
+      {
+        "paperId": "f1f85dfdf48c55bff969d397cd60dd8df5d85c4d",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 3,
+        "title": "VeLoRA: Memory Efficient Training using Rank-1 Sub-Token Projections"
+      },
+      {
+        "paperId": "85958db873389240f2250c596e8afd20d6787881",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Revitalizing Bahnaric Language through Neural Machine Translation: Challenges, Strategies, and Promising Outcomes"
+      },
+      {
+        "paperId": "408f58eda60679cb0531ee19554adb3392560867",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "SCIR: A Self-Correcting Iterative Refinement Framework for Enhanced Information Extraction Based on Schema"
+      },
+      {
+        "paperId": "be312e930f6739a709e60547aa0dfb9c3dc44497",
+        "year": 2019,
+        "venue": "ICLR",
+        "indeg": 4,
+        "title": "Multilingual Neural Machine Translation With Soft Decoupled Encoding"
+      },
+      {
+        "paperId": "b4372dd781a468fdac519298970d8b88095a76e4",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Language Generation with Replay: A Learning-Theoretic View of Model Collapse"
+      },
+      {
+        "paperId": "ac549619b3d829d87f544392825ff3657cb203aa",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "LLM Agents Can Be Choice-Supportive Biased Evaluators: An Empirical Study"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "204e3073870fae3d05bcbc2f6a8e263d9b72e776",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 11978,
+        "title": "Attention is All you Need"
+      },
+      {
+        "paperId": "90abbc2cf38462b954ae1b772fac9532e2ccd8b0",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 5238,
+        "title": "Language Models are Few-Shot Learners"
+      },
+      {
+        "paperId": "6c4b76232bb72897685d19b3d264c6ee3005bc2b",
+        "year": 2020,
+        "venue": "JMLR",
+        "indeg": 2397,
+        "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer"
+      },
+      {
+        "paperId": "d766bffc357127e0dc86dd69561d5aeb520d6f4c",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 2080,
+        "title": "Training language models to follow instructions with human feedback"
+      },
+      {
+        "paperId": "a8ca46b171467ceb2d7652fbfb67fe701ad86092",
+        "year": 2022,
+        "venue": "ICLR",
+        "indeg": 2078,
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models"
+      },
+      {
+        "paperId": "fa72afa9b2cbc8f0d7b05d52548906610ffbb9c5",
+        "year": 2015,
+        "venue": "ICLR",
+        "indeg": 1616,
+        "title": "Neural Machine Translation by Jointly Learning to Align and Translate"
+      },
+      {
+        "paperId": "cea967b59209c6be22829699f05b8b1ac4dc092d",
+        "year": 2014,
+        "venue": "NeurIPS",
+        "indeg": 1253,
+        "title": "Sequence to Sequence Learning with Neural Networks"
+      },
+      {
+        "paperId": "29e944711a354c396fad71936f536e83025b6ce0",
+        "year": 2017,
+        "venue": "ICLR",
+        "indeg": 1184,
+        "title": "Categorical Reparameterization with Gumbel-Softmax"
+      },
+      {
+        "paperId": "0d1c76d45afa012ded7ab741194baf142117c495",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 1039,
+        "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+      },
+      {
+        "paperId": "094ff971d6a8b8ff870946c9b3ce5aa173617bfb",
+        "year": 2023,
+        "venue": "JMLR",
+        "indeg": 969,
+        "title": "PaLM: Scaling Language Modeling with Pathways"
+      }
+    ]
+  },
+  {
+    "cluster": 15,
+    "current_name": "visual / image / multimodal",
+    "size_all": 13067,
+    "n_corpus": 7069,
+    "year_median_all": 2024.0,
+    "year_median_corpus": 2024.0,
+    "keywords": [
+      "visual",
+      "vision-language",
+      "multimodal",
+      "image",
+      "large",
+      "reasoning",
+      "understanding",
+      "retrieval",
+      "question",
+      "captioning",
+      "answering",
+      "text",
+      "prompt",
+      "zero-shot",
+      "vision language",
+      "multi-modal",
+      "grounding",
+      "cross-modal"
+    ],
+    "bigram_keywords": [
+      "vision language"
+    ],
+    "top_venues": {
+      "CVPR": 1971,
+      "AAAI": 1128,
+      "NeurIPS": 1050,
+      "ICLR": 786,
+      "ICCV": 782,
+      "ECCV": 761,
+      "ICML": 585,
+      "JMLR": 6
+    },
+    "recent_years": {
+      "2017": 124,
+      "2018": 156,
+      "2019": 207,
+      "2020": 220,
+      "2021": 269,
+      "2022": 373,
+      "2023": 717,
+      "2024": 1270,
+      "2025": 1813,
+      "2026": 1696
+    },
+    "nearest_10": [
+      {
+        "paperId": "6d02cc3e66330fc170a5bde44be7b358149b9c0a",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 2,
+        "title": "Visually-Augmented Language Modeling"
+      },
+      {
+        "paperId": "0a64ef21ff53408f6d67946c006dccab7beb2d09",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 2,
+        "title": "Marten: Visual Question Answering with Mask Generation for Multi-modal Document Understanding"
+      },
+      {
+        "paperId": "4c559d29e19f1226353f52ffe9f8068db1cef943",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 55,
+        "title": "Coarse-to-Fine Vision-Language Pre-training with Fusion in the Backbone"
+      },
+      {
+        "paperId": "ea1cc8dc6ed9101fb1acdb062c847424c000ef06",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Exploring the Better Multimodal Synergy Strategy for Vision-Language Models"
+      },
+      {
+        "paperId": "0e7b0aacc697581696e506f13d0d9adadc13fd33",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 1,
+        "title": "SmartCLIP: Modular Vision-language Alignment with Identification Guarantees"
+      },
+      {
+        "paperId": "2fa4938001b18f464c62aa38a5a469bb92569d57",
+        "year": 2021,
+        "venue": "CVPR",
+        "indeg": 85,
+        "title": "Seeing Out of tHe bOx: End-to-End Pre-training for Vision-Language Representation Learning"
+      },
+      {
+        "paperId": "844286473f9afba35b46b960c706e5ecea190b0d",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 9,
+        "title": "Aligning Visual Regions and Textual Concepts for Semantic-Grounded Image Representations"
+      },
+      {
+        "paperId": "1474d4248e1cbcc91183456cdf1e7272e8a931de",
+        "year": 2024,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "COSA: Concatenated Sample Pretrained Vision-Language Foundation Model"
+      },
+      {
+        "paperId": "e5f7848ce1cf04d4e6959e2d0cf56c92157000a9",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 0,
+        "title": "Interpretable Zero-Shot Learning with Locally-Aligned Vision-Language Model"
+      },
+      {
+        "paperId": "8f167ec1149921fac63b1ea855443de109bb013a",
+        "year": 2022,
+        "venue": "ICLR",
+        "indeg": 114,
+        "title": "How Much Can CLIP Benefit Vision-and-Language Tasks?"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "2db74ac168fde14deee585f7fd21b05846711677",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Seeing is Understanding: Unlocking Causal Attention into Modality-Mutual Attention for Multimodal LLMs"
+      },
+      {
+        "paperId": "24ba809ff620dc91c10776d6dc7d06a8bdc473e5",
+        "year": 2026,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "GeoTikzBridge: Advancing Multimodal Code Generation for Geometric Perception and Reasoning"
+      },
+      {
+        "paperId": "ef2fa1afc79042a5e2676cca9b55b130803f08d5",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "GCD: Advancing Vision-Language Models for Incremental Object Detection via Global Alignment and Correspondence Distillation"
+      },
+      {
+        "paperId": "f1975ef3a08c9b70984bfefe94c4356646acff4c",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "PACT: Pruning and Clustering-Based Token Reduction for Faster Visual Language Models"
+      },
+      {
+        "paperId": "f61285acf5c3581f6c5fd9e3576352beb9c67612",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 9,
+        "title": "Telling the What while Pointing to the Where: Multimodal Queries for Image Retrieval"
+      },
+      {
+        "paperId": "19f8e72aed1209d78df9316787de7a3182aa1f7b",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "HMVLM: Human Motion-Vision-Language Model via MoE LoRA"
+      },
+      {
+        "paperId": "48adf25f6fda3711759e307c2e3aaab42f314854",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Attention-driven GUI Grounding: Leveraging Pretrained Multimodal Large Language Models without Fine-Tuning"
+      },
+      {
+        "paperId": "9ee07c29d44529075b8a57d34e8644de7acc19b9",
+        "year": 2024,
+        "venue": "NeurIPS",
+        "indeg": 5,
+        "title": "Instruction-Guided Visual Masking"
+      },
+      {
+        "paperId": "feeae7c695ff260be937da7903ae69bb5c4de4bb",
+        "year": 2026,
+        "venue": "ECCV",
+        "indeg": 0,
+        "title": "ARGENT: Adaptive Hierarchical Image-Text Representations"
+      },
+      {
+        "paperId": "013d404d1b67592c82fc1011317025a638cae585",
+        "year": 2025,
+        "venue": "ICCV",
+        "indeg": 0,
+        "title": "Enhancing Mamba Decoder with Bidirectional Interaction in Multi-Task Dense Prediction"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "6f870f7f02a8c59c3e23f407f3ef00dd1dcf8fc4",
+        "year": 2021,
+        "venue": "ICML",
+        "indeg": 8407,
+        "title": "Learning Transferable Visual Models From Natural Language Supervision"
+      },
+      {
+        "paperId": "a5036f31f0e629dc661f120b8c3b1f374d479ab8",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 1889,
+        "title": "Visual Instruction Tuning"
+      },
+      {
+        "paperId": "3f5b31c4f7350dc88002c121aecbdc82f86eb5bb",
+        "year": 2023,
+        "venue": "ICML",
+        "indeg": 1669,
+        "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models"
+      },
+      {
+        "paperId": "5582bebed97947a41e3ddd9bd1f284b73f1648c2",
+        "year": 2017,
+        "venue": "ICCV",
+        "indeg": 1558,
+        "title": "Grad-CAM: Visual Explanations From Deep Networks via Gradient-Based Localization"
+      },
+      {
+        "paperId": "e5c8960eb2ec034ffbd353ef39fd1cb541d3c7c9",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 1477,
+        "title": "LAION-5B: An open large-scale dataset for training next generation image-text models"
+      },
+      {
+        "paperId": "141a5033d9994242b18bb3b217e79582f1ee9306",
+        "year": 2021,
+        "venue": "ICML",
+        "indeg": 1331,
+        "title": "Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision"
+      },
+      {
+        "paperId": "26218bdcc3945c7edae7aa2adbfba4cd820a2df3",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 1242,
+        "title": "Flamingo: a Visual Language Model for Few-Shot Learning"
+      },
+      {
+        "paperId": "a3b42a83669998f65df60d7c065a70d07ca95e99",
+        "year": 2022,
+        "venue": "ICML",
+        "indeg": 1241,
+        "title": "BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation"
+      },
+      {
+        "paperId": "4d8f2d14af5991d4f0d050d22216825cac3157bd",
+        "year": 2015,
+        "venue": "ICML",
+        "indeg": 1135,
+        "title": "Show, Attend and Tell: Neural Image Caption Generation with Visual Attention"
+      },
+      {
+        "paperId": "97ad70a9fa3f99adf18030e5e38ebe3d90daa2db",
+        "year": 2015,
+        "venue": "ICCV",
+        "indeg": 1078,
+        "title": "VQA: Visual Question Answering"
+      }
+    ]
+  },
+  {
+    "cluster": 16,
+    "current_name": "generation / diffusion / image",
+    "size_all": 14036,
+    "n_corpus": 7770,
+    "year_median_all": 2024.0,
+    "year_median_corpus": 2024.0,
+    "keywords": [
+      "generation",
+      "diffusion",
+      "image",
+      "synthesis",
+      "editing",
+      "generative",
+      "style",
+      "video",
+      "latent",
+      "controllable",
+      "autoregressive",
+      "human",
+      "transfer",
+      "visual",
+      "face",
+      "scene",
+      "high-fidelity",
+      "guidance"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "CVPR": 2447,
+      "ECCV": 1034,
+      "NeurIPS": 993,
+      "ICCV": 974,
+      "ICLR": 914,
+      "AAAI": 766,
+      "ICML": 635,
+      "JMLR": 7
+    },
+    "recent_years": {
+      "2017": 103,
+      "2018": 182,
+      "2019": 255,
+      "2020": 302,
+      "2021": 394,
+      "2022": 470,
+      "2023": 804,
+      "2024": 1499,
+      "2025": 1950,
+      "2026": 1715
+    },
+    "nearest_10": [
+      {
+        "paperId": "62854483d050aa4006382efff6eb71a1fe56438f",
+        "year": 2026,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "MatPedia: A Universal Generative Foundation for High-Fidelity Material Synthesis"
+      },
+      {
+        "paperId": "6e04206e2e4111e13d174e658aad1b58f6054516",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 2,
+        "title": "Diverse and Stable 2D Diffusion Guided Text to 3D Generation with Noise Recalibration"
+      },
+      {
+        "paperId": "26e5b933b8f60bd749d428b5ff813b2abcd765d8",
+        "year": 2023,
+        "venue": "ICML",
+        "indeg": 118,
+        "title": "Composer: Creative and Controllable Image Synthesis with Composable Conditions"
+      },
+      {
+        "paperId": "673cd491fe07674ef08f956037bd790f0a091899",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 0,
+        "title": "ST-LDM: A Universal Framework for Text-Grounded Object Generation in Real Images"
+      },
+      {
+        "paperId": "189248ac91b030627507ed7ca3e86d990ed3fe39",
+        "year": 2024,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "EfficientDreamer: High-Fidelity and Stable 3D Creation via Orthogonal-view Diffusion Priors"
+      },
+      {
+        "paperId": "68137a0b77f9f63471f429317111f869f502c82c",
+        "year": 2024,
+        "venue": "CVPR",
+        "indeg": 12,
+        "title": "LeftRefill: Filling Right Canvas based on Left Reference through Generalized Text-to-Image Diffusion Model"
+      },
+      {
+        "paperId": "37fae26d9da2a47c36e5c81892bc7bdc9cb919dd",
+        "year": 2024,
+        "venue": "CVPR",
+        "indeg": 25,
+        "title": "A Unified Approach for Text-and Image-Guided 4D Scene Generation"
+      },
+      {
+        "paperId": "f01330066f2b68570b76a3af2324ed9309d5af35",
+        "year": 2025,
+        "venue": "CVPR",
+        "indeg": 0,
+        "title": "Training-free Dense-Aligned Diffusion Guidance for Modular Conditional Image Synthesis"
+      },
+      {
+        "paperId": "63cba94e9d5988736f4b58a01877748fb0ee97cc",
+        "year": 2024,
+        "venue": "ECCV",
+        "indeg": 2,
+        "title": "ByteEdit: Boost, Comply and Accelerate Generative Image Editing"
+      },
+      {
+        "paperId": "457828497f66d3c4abb1f0ee0d0dc58ab74d01cd",
+        "year": 2024,
+        "venue": "CVPR",
+        "indeg": 20,
+        "title": "GenTron: Diffusion Transformers for Image and Video Generation"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "48e77ff21d8fccccd9709b02f2de94b331c503d6",
+        "year": 2018,
+        "venue": "CVPR",
+        "indeg": 37,
+        "title": "Modeling Facial Geometry Using Compositional VAEs"
+      },
+      {
+        "paperId": "84f683b80b87da7989f7a2f9fe05234628bae1fb",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 18,
+        "title": "An analytic theory of creativity in convolutional diffusion models"
+      },
+      {
+        "paperId": "c0a9e5e71086cee2793f6396a1e332598b4df24d",
+        "year": 2020,
+        "venue": "AAAI",
+        "indeg": 18,
+        "title": "Distilling portable Generative Adversarial Networks for Image Translation"
+      },
+      {
+        "paperId": "74a992e242130d6d59302c2450a48069faad4f9e",
+        "year": 2022,
+        "venue": "ECCV",
+        "indeg": 43,
+        "title": "Semantic-Aware Implicit Neural Audio-Driven Video Portrait Generation"
+      },
+      {
+        "paperId": "caacd41348f398e0663029ff0a5ea58934c36c44",
+        "year": 2026,
+        "venue": "ECCV",
+        "indeg": 0,
+        "title": "StoryBlender: Inter-Shot Consistent and Editable 3D Storyboard with Spatial-temporal Dynamics"
+      },
+      {
+        "paperId": "369a0462afffb1deee4b071215c2d000c7bb9986",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "Diffusion Classifiers Understand Compositionality, but Conditions Apply"
+      },
+      {
+        "paperId": "78cfe046d9191508e0516eefb500c8bde5cd7c81",
+        "year": 2026,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "Aligning Visual Foundation Encoders to Tokenizers for Diffusion Models"
+      },
+      {
+        "paperId": "351b89a10d43f2351a9bc1fce5ab29a820b7a43c",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "StyleFM: Frequency Manipulation Empowered by Recursive Attention on Diffusion Models for Arbitrary Style Transfer"
+      },
+      {
+        "paperId": "792d86d09c2fe992d4ebfb5b80d6dd7ff76e1b3c",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 107,
+        "title": "I M Avatar: Implicit Morphable Head Avatars from Videos"
+      },
+      {
+        "paperId": "c306c207ac7299872280b47c88f28db4811a319f",
+        "year": 2017,
+        "venue": "ICCV",
+        "indeg": 53,
+        "title": "Adversarial Inverse Graphics Networks: Learning 2D-to-3D Lifting and Image-to-Image Translation from Unpaired Supervision"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "f58acfeb022ba15282ec5fc047c98010311fa9da",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 5552,
+        "title": "High-Resolution Image Synthesis with Latent Diffusion Models"
+      },
+      {
+        "paperId": "5c126ae3421f05768d8edd97ecd44b1364e2c99a",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 5294,
+        "title": "Denoising Diffusion Probabilistic Models"
+      },
+      {
+        "paperId": "231af7dc01a166cac3b5b01ca05778238f796e41",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 3544,
+        "title": "GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium"
+      },
+      {
+        "paperId": "014576b866078524286802b1d0e18628520aa886",
+        "year": 2021,
+        "venue": "ICLR",
+        "indeg": 2807,
+        "title": "Denoising Diffusion Implicit Models"
+      },
+      {
+        "paperId": "64ea8f180d0682e6c18d1eb688afdb2027c02794",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 2455,
+        "title": "Diffusion Models Beat GANs on Image Synthesis"
+      },
+      {
+        "paperId": "633e2fbfc0b21e959a244100937c5853afca4853",
+        "year": 2021,
+        "venue": "ICLR",
+        "indeg": 2437,
+        "title": "Score-Based Generative Modeling through Stochastic Differential Equations"
+      },
+      {
+        "paperId": "ceb2ebef0b41e31c1a21b28c2734123900c005e2",
+        "year": 2019,
+        "venue": "CVPR",
+        "indeg": 2376,
+        "title": "A Style-Based Generator Architecture for Generative Adversarial Networks"
+      },
+      {
+        "paperId": "9695824d7a01fad57ba9c01d7d76a519d78d65e7",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 2317,
+        "title": "Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding"
+      },
+      {
+        "paperId": "8acbe90d5b852dadea7810345451a99608ee54c7",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 2060,
+        "title": "Image-to-Image Translation with Conditional Adversarial Networks"
+      },
+      {
+        "paperId": "efbe97d20c4ffe356e8826c01dc550bacc405add",
+        "year": 2023,
+        "venue": "ICCV",
+        "indeg": 1761,
+        "title": "Adding Conditional Control to Text-to-Image Diffusion Models"
+      }
+    ]
+  },
+  {
+    "cluster": 17,
+    "current_name": "time / series / forecasting",
+    "size_all": 20136,
+    "n_corpus": 4438,
+    "year_median_all": 2018.0,
+    "year_median_corpus": 2023.0,
+    "keywords": [
+      "series",
+      "time",
+      "forecasting",
+      "dynamics",
+      "temporal",
+      "recurrent",
+      "modeling",
+      "multivariate",
+      "prediction",
+      "dynamical",
+      "latent",
+      "processes",
+      "diffusion",
+      "spiking",
+      "representation",
+      "equations",
+      "brain",
+      "foundation"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "NeurIPS": 1349,
+      "AAAI": 1024,
+      "ICML": 867,
+      "ICLR": 781,
+      "CVPR": 144,
+      "ECCV": 111,
+      "JMLR": 105,
+      "ICCV": 57
+    },
+    "recent_years": {
+      "2017": 119,
+      "2018": 155,
+      "2019": 196,
+      "2020": 261,
+      "2021": 318,
+      "2022": 307,
+      "2023": 471,
+      "2024": 630,
+      "2025": 846,
+      "2026": 742
+    },
+    "nearest_10": [
+      {
+        "paperId": "5ee2008c1eab4545f1e001b2cf3c0578b7a1aafe",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 12,
+        "title": "ContiFormer: Continuous-Time Transformer for Irregular Time Series Modeling"
+      },
+      {
+        "paperId": "e601a94c2d42d4c48a22b17fed55b2d11e50eabc",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Slimming the Fat-Tail: Morphing-Flow for Adaptive Time Series Modeling"
+      },
+      {
+        "paperId": "c920e78a562bdf0f44bcea25c65fccc04a51da34",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 5,
+        "title": "Koopman Neural Operator Forecaster for Time-series with Temporal Distributional Shifts"
+      },
+      {
+        "paperId": "b16e4557bc6dc031f144eaf3358e5a00b00a1096",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "PESD-TSF: A Period-Aware and Explicit Structured Decomposition Framework for Long-Term Time Series Forecasting"
+      },
+      {
+        "paperId": "14d9a2e298fce2ed77dbb3ede5a8ee2831c43d39",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "From Observations to States: Latent Time Series Forecasting"
+      },
+      {
+        "paperId": "bd3e8bef3767d9007569b1a93ff7cddd71d18bb7",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 1,
+        "title": "KooNPro: A Variance-Aware Koopman Probabilistic Model Enhanced by Neural Process for Time Series Forecasting"
+      },
+      {
+        "paperId": "41de3027e358b39597faa646e8c2baf7ed58cb8c",
+        "year": 2021,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Synergetic Learning of Heterogeneous Temporal Sequences for Multi-Horizon Probabilistic Forecasting"
+      },
+      {
+        "paperId": "a4d3b536fc43967df916a4d7fb169e67b34e2fec",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Neural Lad: A Neural Latent Dynamics Framework for Times Series Modeling"
+      },
+      {
+        "paperId": "c89cfd2d289394c013ed854b2948a3297822d73c",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Adaptive Time Encoding for Irregular Multivariate Time-Series Classification"
+      },
+      {
+        "paperId": "1aacd1dcf5c2fbb825de9b00d9621130c1c4300f",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "LETS Forecast: Learning Embedology for Time Series Forecasting"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "874deb5f06f35e52ae13a921b23611eec4abd1da",
+        "year": 2023,
+        "venue": "ICML",
+        "indeg": 44,
+        "title": "ClimaX: A foundation model for weather and climate"
+      },
+      {
+        "paperId": "1aa24de41a0a9207d0b97725d80741d162c78d7b",
+        "year": 2018,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Non-Parametric Outliers Detection in Multiple Time Series A Case Study: Power Grid Data Analysis"
+      },
+      {
+        "paperId": "d361425b18a9c2f257317ea50665871b2286f29d",
+        "year": 2026,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Invariant Feature Learning for Counterfactual Watch-time Prediction in Video Recommendation"
+      },
+      {
+        "paperId": "135540ec4b6e465046031edf224f4a139882a019",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 4,
+        "title": "Learning low-dimensional state embeddings and metastable clusters from time series data"
+      },
+      {
+        "paperId": "fdfa7dc73dc1fc6772d26f88c72e98b68d1f8498",
+        "year": 2018,
+        "venue": "ICLR",
+        "indeg": 45,
+        "title": "Parallelizing Linear Recurrent Neural Nets Over Sequence Length"
+      },
+      {
+        "paperId": "c04e8d1dc42e43b0154a21bbf52979f6434d7f75",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 0,
+        "title": "CoMRes: Semi-Supervised Time Series Forecasting Utilizing Consensus Promotion of Multi-Resolution"
+      },
+      {
+        "paperId": "7d0fb504fa780cdb5312afab79c00643dd5b9a02",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 9,
+        "title": "Toward a realistic model of speech processing in the brain with self-supervised learning"
+      },
+      {
+        "paperId": "c4e9ca295f59a80d4059ddaafa5534fa781f054d",
+        "year": 2022,
+        "venue": "ICLR",
+        "indeg": 2,
+        "title": "Neural Spectral Marked Point Processes"
+      },
+      {
+        "paperId": "3ab8286b0d07447bfb9a87980a8f8656f535da1a",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Adaptive Time Series Reasoning via Segment Selection"
+      },
+      {
+        "paperId": "e9dcc56fb6fd95d176eb8a3efa07c6bdeb512bde",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 3,
+        "title": "Direct Estimation of Differential Functional Graphical Models"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "449310e3538b08b43227d660227dfd2875c3c3c1",
+        "year": 2018,
+        "venue": "NeurIPS",
+        "indeg": 1012,
+        "title": "Neural Ordinary Differential Equations"
+      },
+      {
+        "paperId": "6f68e1bb253925d8431588555d3010419f322e04",
+        "year": 2020,
+        "venue": "ICML",
+        "indeg": 496,
+        "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention"
+      },
+      {
+        "paperId": "f9c990b1b5724e50e5632b94fdb7484ece8a6ce7",
+        "year": 2015,
+        "venue": "NeurIPS",
+        "indeg": 476,
+        "title": "Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting"
+      },
+      {
+        "paperId": "ac2618b2ce5cdcf86f9371bcca98bc5e37e46f51",
+        "year": 2022,
+        "venue": "ICLR",
+        "indeg": 470,
+        "title": "Efficiently Modeling Long Sequences with Structured State Spaces"
+      },
+      {
+        "paperId": "3f25e17eb717e5894e0404ea634451332f85d287",
+        "year": 2015,
+        "venue": "NeurIPS",
+        "indeg": 429,
+        "title": "Learning Structured Output Representation using Deep Conditional Generative Models"
+      },
+      {
+        "paperId": "5b9d8bcc46b766b47389c912a8e026f81b91b0d8",
+        "year": 2021,
+        "venue": "AAAI",
+        "indeg": 283,
+        "title": "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting"
+      },
+      {
+        "paperId": "585bf7bea8fa5267738bc465611d6f197e0f87dd",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 273,
+        "title": "Masked Autoregressive Flow for Density Estimation"
+      },
+      {
+        "paperId": "fc46ccb83dc121c33de7ab6bdedab7d970780b2f",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 228,
+        "title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting"
+      },
+      {
+        "paperId": "0c3b69b5247ef18fd5bab1109d87a04184ea8f4b",
+        "year": 2015,
+        "venue": "NeurIPS",
+        "indeg": 223,
+        "title": "A Recurrent Latent Variable Model for Sequential Data"
+      },
+      {
+        "paperId": "dad15404d372a23b4b3bf9a63b3124693df3c85e",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 218,
+        "title": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers"
+      }
+    ]
+  },
+  {
+    "cluster": 18,
+    "current_name": "optimization / gradient / convergence",
+    "size_all": 17595,
+    "n_corpus": 4668,
+    "year_median_all": 2017.0,
+    "year_median_corpus": 2022.0,
+    "keywords": [
+      "optimization",
+      "stochastic",
+      "gradient",
+      "convergence",
+      "descent",
+      "convex",
+      "optimal",
+      "distributed",
+      "problems",
+      "linear",
+      "bounds",
+      "submodular",
+      "sgd",
+      "accelerated",
+      "online",
+      "complexity",
+      "decentralized",
+      "bilevel"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "NeurIPS": 1751,
+      "ICML": 1372,
+      "AAAI": 583,
+      "JMLR": 461,
+      "ICLR": 420,
+      "CVPR": 42,
+      "ECCV": 26,
+      "ICCV": 13
+    },
+    "recent_years": {
+      "2017": 201,
+      "2018": 240,
+      "2019": 300,
+      "2020": 398,
+      "2021": 416,
+      "2022": 447,
+      "2023": 495,
+      "2024": 562,
+      "2025": 591,
+      "2026": 363
+    },
+    "nearest_10": [
+      {
+        "paperId": "4f2d5b6c957be1816ccdfb06aa19141de95b90c6",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Stochastic Smoothed Primal-Dual Algorithms for Nonconvex Optimization with Linear Inequality Constraints"
+      },
+      {
+        "paperId": "b5792a753a628797fc8ba1db13799a5cb3099cbd",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 5,
+        "title": "SGDA with shuffling: faster convergence for nonconvex-P\u0141 minimax optimization"
+      },
+      {
+        "paperId": "8830327b53f816d26193c56ce864231db8f5e475",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Optimal Extragradient-Based Algorithms for Stochastic Variational Inequalities with Separable Structure"
+      },
+      {
+        "paperId": "ce9efd1456e58b480afe821b3ae7b56f599748af",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 22,
+        "title": "Gradient-Free Methods for Deterministic and Stochastic Nonsmooth Nonconvex Optimization"
+      },
+      {
+        "paperId": "c4020d85eb25b3782c634cb36dd5d00c4300b43c",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 8,
+        "title": "Solving stochastic weak Minty variational inequalities without increasing batch size"
+      },
+      {
+        "paperId": "6f509e4bb090d7a00c0ff52f9f481d5acec58ecf",
+        "year": 2022,
+        "venue": "JMLR",
+        "indeg": 3,
+        "title": "Simple and Optimal Stochastic Gradient Methods for Nonsmooth Nonconvex Optimization"
+      },
+      {
+        "paperId": "24a7c65818f8cc0f1d08d499bae26ab450057c60",
+        "year": 2020,
+        "venue": "ICML",
+        "indeg": 5,
+        "title": "Lower Complexity Bounds for Finite-Sum Convex-Concave Minimax Optimization Problems"
+      },
+      {
+        "paperId": "4749264df9cd4be708efb6a5852f7264ba7dbd3b",
+        "year": 2022,
+        "venue": "ICML",
+        "indeg": 2,
+        "title": "UnderGrad: A Universal Black-Box Optimization Method with Almost Dimension-Free Convergence Rate Guarantees"
+      },
+      {
+        "paperId": "69325b0e5cb5a000aee6b34ccb73ec0bfb7e34a0",
+        "year": 2016,
+        "venue": "JMLR",
+        "indeg": 4,
+        "title": "Linear Convergence of Randomized Feasible Descent Methods Under the Weak Strong Convexity Assumption"
+      },
+      {
+        "paperId": "0baa8a43b6aa3b575dae240b505a8630935a7980",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 9,
+        "title": "Single-Call Stochastic Extragradient Methods for Structured Non-monotone Variational Inequalities: Improved Analysis under Weaker Conditions"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "7a402d0b56ccc8f861720587f51fb83e41ba6da2",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 17,
+        "title": "Robust Sub-Gaussian Principal Component Analysis and Width-Independent Schatten Packing"
+      },
+      {
+        "paperId": "0c295a111c79f63feef6242aeda6ca45c4aa0d22",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 16,
+        "title": "Complexity of Highly Parallel Non-Smooth Convex Optimization"
+      },
+      {
+        "paperId": "07fc9802717ef8371b7a64eda7997b7b25123764",
+        "year": 2025,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Deep Legendre Transform"
+      },
+      {
+        "paperId": "a68d81e903e0a5768b9fdfaf6c5400ecc3c95be3",
+        "year": 2023,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "LIMIP: Lifelong Learning to Solve Mixed Integer Programs"
+      },
+      {
+        "paperId": "18d948e4f84949c34db07dcb63f4a6ee36991e99",
+        "year": 2025,
+        "venue": "ICLR",
+        "indeg": 1,
+        "title": "Learning Neural Networks with Distribution Shift: Efficiently Certifiable Guarantees"
+      },
+      {
+        "paperId": "2502dc4523fe70b02857cb58174dda314eb0a8bf",
+        "year": 2021,
+        "venue": "ICLR",
+        "indeg": 4,
+        "title": "Linear Convergent Decentralized Optimization with Compression"
+      },
+      {
+        "paperId": "beab909bfecffa5bb198741f2510427d73d15372",
+        "year": 2023,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "Adaptive Constraint Partition based Optimization Framework for Large-scale Integer Linear Programming(Student Abstract)"
+      },
+      {
+        "paperId": "fd056a580b3491f681de87deec6f3a6a185247ff",
+        "year": 2026,
+        "venue": "ICML",
+        "indeg": 0,
+        "title": "Local Constrained Bayesian Optimization"
+      },
+      {
+        "paperId": "6ce552da31e2b179818d023ae0c94bab0272bedf",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 1,
+        "title": "Provably Efficient Neural GTD for Off-Policy Learning"
+      },
+      {
+        "paperId": "39a460660d4355f2be3458f2ad74bc8a8fe6871c",
+        "year": 2025,
+        "venue": "AAAI",
+        "indeg": 0,
+        "title": "DualOpt: A Dual Divide-and-Optimize Algorithm for the Large-scale Traveling Salesman Problem"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "413c1142de9d91804d6d11c67ff3fed59c9fc279",
+        "year": 2011,
+        "venue": "JMLR",
+        "indeg": 1008,
+        "title": "Adaptive Subgradient Methods for Online Learning and Stochastic Optimization"
+      },
+      {
+        "paperId": "43c05444fbc239321f6676f3cd539cac34fde7b8",
+        "year": 2013,
+        "venue": "NeurIPS",
+        "indeg": 540,
+        "title": "Accelerating Stochastic Gradient Descent using Predictive Variance Reduction"
+      },
+      {
+        "paperId": "fc7b1823bd8b59a590d0bc33bd7a145518fd71c5",
+        "year": 2020,
+        "venue": "ICML",
+        "indeg": 430,
+        "title": "SCAFFOLD: Stochastic Controlled Averaging for Federated Learning"
+      },
+      {
+        "paperId": "6b4ca249b3b28d3fee65f69714440c08d42cee64",
+        "year": 2018,
+        "venue": "ICML",
+        "indeg": 386,
+        "title": "Which Training Methods for GANs do actually Converge?"
+      },
+      {
+        "paperId": "4daec165c1f4aa1206b0d91c0b26f0287d1ef52d",
+        "year": 2014,
+        "venue": "NeurIPS",
+        "indeg": 349,
+        "title": "SAGA: A Fast Incremental Gradient Method With Support for Non-Strongly Convex Composite Objectives"
+      },
+      {
+        "paperId": "0f7c85357c366b314b5b55c400869a62fd23372c",
+        "year": 2016,
+        "venue": "ICML",
+        "indeg": 321,
+        "title": "Train faster, generalize better: Stability of stochastic gradient descent"
+      },
+      {
+        "paperId": "a2933c8d0e152264d1cd25ca8248b25d4b49038b",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 265,
+        "title": "Meta-Learning with Implicit Gradients"
+      },
+      {
+        "paperId": "c802ceb7a9ff904220c48ee44ae9b671be6d6379",
+        "year": 2020,
+        "venue": "ICLR",
+        "indeg": 241,
+        "title": "On the Convergence of FedAvg on Non-IID Data"
+      },
+      {
+        "paperId": "768f7353718c6d95f2d63f954f2236369a409135",
+        "year": 2016,
+        "venue": "NeurIPS",
+        "indeg": 240,
+        "title": "Stein Variational Gradient Descent: A General Purpose Bayesian Inference Algorithm"
+      },
+      {
+        "paperId": "961eabeaebd7035cd7668c9917fa9c39462e1113",
+        "year": 2013,
+        "venue": "ICML",
+        "indeg": 240,
+        "title": "Revisiting Frank-Wolfe: Projection-Free Sparse Convex Optimization"
+      }
+    ]
+  },
+  {
+    "cluster": 19,
+    "current_name": "domain / label / samples",
+    "size_all": 13616,
+    "n_corpus": 7628,
+    "year_median_all": 2022.0,
+    "year_median_corpus": 2023.0,
+    "keywords": [
+      "domain",
+      "adaptation",
+      "federated",
+      "label",
+      "distillation",
+      "classification",
+      "semi-supervised",
+      "few-shot",
+      "generalization",
+      "knowledge",
+      "active",
+      "continual",
+      "contrastive",
+      "unsupervised",
+      "transfer",
+      "noisy",
+      "distribution",
+      "feature"
+    ],
+    "bigram_keywords": [],
+    "top_venues": {
+      "NeurIPS": 1603,
+      "AAAI": 1584,
+      "ICML": 1199,
+      "CVPR": 1149,
+      "ICLR": 976,
+      "ICCV": 511,
+      "ECCV": 505,
+      "JMLR": 101
+    },
+    "recent_years": {
+      "2017": 138,
+      "2018": 212,
+      "2019": 377,
+      "2020": 579,
+      "2021": 805,
+      "2022": 904,
+      "2023": 1091,
+      "2024": 1200,
+      "2025": 1231,
+      "2026": 675
+    },
+    "nearest_10": [
+      {
+        "paperId": "7b939b22e815fd7e37835956b0e05d16fefe398b",
+        "year": 2022,
+        "venue": "ICLR",
+        "indeg": 6,
+        "title": "Federated Learning from Only Unlabeled Data with Class-Conditional-Sharing Clients"
+      },
+      {
+        "paperId": "fe9e90e23484cd7d0a6e34e0391a2206d37d999f",
+        "year": 2023,
+        "venue": "ICLR",
+        "indeg": 1,
+        "title": "Partial Label Unsupervised Domain Adaptation with Class-Prototype Alignment"
+      },
+      {
+        "paperId": "12fa75f90b0dcf254c33145fe08e7ce0f099066a",
+        "year": 2016,
+        "venue": "AAAI",
+        "indeg": 1,
+        "title": "Active Learning with Cross-Class Knowledge Transfer"
+      },
+      {
+        "paperId": "6a7a7d38bf5b0e770bacd436e47d99ce7dd5dfbd",
+        "year": 2022,
+        "venue": "ICML",
+        "indeg": 2,
+        "title": "Federated Learning with Positive and Unlabeled Data"
+      },
+      {
+        "paperId": "3bea214af54ba761ce2a2d0c5586d21acdf9b5d2",
+        "year": 2020,
+        "venue": "AAAI",
+        "indeg": 8,
+        "title": "Dual Relation Semi-Supervised Multi-Label Learning"
+      },
+      {
+        "paperId": "b5bc34dbb82ec8abffb360583c5d9c4f3674ea2d",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 17,
+        "title": "Iterative label cleaning for transductive and semi-supervised few-shot learning"
+      },
+      {
+        "paperId": "ea00bc6d6926a0be5d0e191e48c32dbf083e59b1",
+        "year": 2022,
+        "venue": "AAAI",
+        "indeg": 10,
+        "title": "Denoised Maximum Classifier Discrepancy for Source-Free Unsupervised Domain Adaptation"
+      },
+      {
+        "paperId": "886747cfbabdfa6b52beaf0a0bd003b7ec39c662",
+        "year": 2024,
+        "venue": "AAAI",
+        "indeg": 4,
+        "title": "Entropic Open-set Active Learning"
+      },
+      {
+        "paperId": "8c382d6c53a317d0011fd4affc6955186956ecc9",
+        "year": 2022,
+        "venue": "CVPR",
+        "indeg": 22,
+        "title": "Class-Aware Contrastive Semi-Supervised Learning"
+      },
+      {
+        "paperId": "92661b9a8d7f2e9a744bd95607ae7da7284504a5",
+        "year": 2017,
+        "venue": "AAAI",
+        "indeg": 2,
+        "title": "Active Learning with Cross-Class Similarity Transfer"
+      }
+    ],
+    "random_10": [
+      {
+        "paperId": "c844fb41b58227956271d84e03ccec46b595767c",
+        "year": 2021,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Efficient Generalization with Distributionally Robust Learning"
+      },
+      {
+        "paperId": "7e03e69e0e3f26ad2ed82dde7aaa234cc6c50925",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 3,
+        "title": "Winner-takes-all learners are geometry-aware conditional density estimators"
+      },
+      {
+        "paperId": "5ca30b7b10332d6d7da04c5b4eb29021ac55cfd5",
+        "year": 2021,
+        "venue": "ICCV",
+        "indeg": 6,
+        "title": "TkML-AP: Adversarial Attacks to Top-k Multi-Label Learning"
+      },
+      {
+        "paperId": "88445e976b1dd8b2c72c26785cd9f6037d9d4d83",
+        "year": 2024,
+        "venue": "ICML",
+        "indeg": 2,
+        "title": "Connect Later: Improving Fine-tuning for Robustness with Targeted Augmentations"
+      },
+      {
+        "paperId": "cdb398d716b77ed864efa5e1418f5e6abe15d6dd",
+        "year": 2022,
+        "venue": "NeurIPS",
+        "indeg": 11,
+        "title": "What Makes a \"Good\" Data Augmentation in Knowledge Distillation - A Statistical Perspective"
+      },
+      {
+        "paperId": "9549b8784c0a664fd406e8178d300308b2b17ea7",
+        "year": 2021,
+        "venue": "ICML",
+        "indeg": 14,
+        "title": "Asymmetric Loss Functions for Learning with Noisy Labels"
+      },
+      {
+        "paperId": "216d093cb2ad81bf55c21dbce2217f2b9032e67b",
+        "year": 2021,
+        "venue": "ICML",
+        "indeg": 180,
+        "title": "Just Train Twice: Improving Group Robustness without Training Group Information"
+      },
+      {
+        "paperId": "eb83f1f1cb85bc7f55d1e6dcb625bb33f3d31d06",
+        "year": 2025,
+        "venue": "ICML",
+        "indeg": 2,
+        "title": "Conformity Score Averaging for Classification"
+      },
+      {
+        "paperId": "ccff5545325aaf3868135ce6a70e11391f83d415",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 0,
+        "title": "Conformal Drug Property Prediction with Density Estimation under Covariate Shift"
+      },
+      {
+        "paperId": "cd9ba18ce7ef5a303d23e50c8fbbc282c29556fa",
+        "year": 2023,
+        "venue": "NeurIPS",
+        "indeg": 21,
+        "title": "Learning to Augment Distributions for Out-of-Distribution Detection"
+      }
+    ],
+    "most_cited_10": [
+      {
+        "paperId": "c889d6f98e6d79b89c3a6adf8a921f88fa6ba518",
+        "year": 2017,
+        "venue": "ICML",
+        "indeg": 1992,
+        "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks"
+      },
+      {
+        "paperId": "c269858a7bb34e8350f2442ccf37797856ae9bca",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 1261,
+        "title": "Prototypical Networks for Few-shot Learning"
+      },
+      {
+        "paperId": "2530cfc7764bda1330c48c0c8e2cd0e0c671d7e1",
+        "year": 2015,
+        "venue": "ICML",
+        "indeg": 885,
+        "title": "Unsupervised Domain Adaptation by Backpropagation"
+      },
+      {
+        "paperId": "345afa0e85cb2f5cb438ae44027499ff2c392409",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 793,
+        "title": "Adversarial Discriminative Domain Adaptation"
+      },
+      {
+        "paperId": "299847adf3ee558a760475ffa364facac3ebbb16",
+        "year": 2020,
+        "venue": "NeurIPS",
+        "indeg": 773,
+        "title": "FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence"
+      },
+      {
+        "paperId": "1703631a938b397ba7e858161ce16448f6046d6f",
+        "year": 2017,
+        "venue": "CVPR",
+        "indeg": 763,
+        "title": "iCaRL: Incremental Classifier and Representation Learning"
+      },
+      {
+        "paperId": "29c887794eed2ca9462638ff853e6fe1ab91d5d8",
+        "year": 2017,
+        "venue": "ICLR",
+        "indeg": 696,
+        "title": "Optimization as a Model for Few-Shot Learning"
+      },
+      {
+        "paperId": "7493389667058116dbc7e808987f129325ee60d7",
+        "year": 2017,
+        "venue": "NeurIPS",
+        "indeg": 659,
+        "title": "Mean teachers are better role models: Weight-averaged consistency targets improve semi-supervised deep learning results"
+      },
+      {
+        "paperId": "3217278e346fefbd34f0727321059c7ea5792612",
+        "year": 2019,
+        "venue": "ICCV",
+        "indeg": 610,
+        "title": "Moment Matching for Multi-Source Domain Adaptation"
+      },
+      {
+        "paperId": "c42816f497d663c681df20d48a6e66a5632600d8",
+        "year": 2019,
+        "venue": "NeurIPS",
+        "indeg": 564,
+        "title": "MixMatch: A Holistic Approach to Semi-Supervised Learning"
+      }
+    ]
+  }
+]

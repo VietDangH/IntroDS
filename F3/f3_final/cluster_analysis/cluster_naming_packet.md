@@ -1,0 +1,761 @@
+# Cluster Naming Packet
+
+## Cluster C0 (`causal / inference / distribution`)
+- Size: 31693 total | 6813 corpus | Median year (corpus): 2021.0
+- Top keywords (18): inference, causal, bayesian, estimation, gaussian, variational, sampling, processes, regression, graphical, markov, latent, random, diffusion, distributions, nonparametric, conditional, statistical
+- Top venues (corpus): {'NeurIPS': 2500, 'ICML': 1899, 'JMLR': 1046, 'AAAI': 737, 'ICLR': 526, 'CVPR': 50, 'ECCV': 40, 'ICCV': 15}
+- 10 Nearest to Centroid:
+  - [2019] (ICML, indeg=4) Fast and Flexible Inference of Joint Distributions from their Marginals
+  - [2016] (NeurIPS, indeg=4) Finite-Dimensional BFRY Priors and Variational Bayesian Inference for Power Law Models
+  - [2015] (NeurIPS, indeg=7) Learning Large-Scale Poisson DAG Models based on OverDispersion Scoring
+  - [2013] (NeurIPS, indeg=1) Flexible sampling of discrete data correlations without the marginal distributions
+  - [2020] (ICML, indeg=10) Full Law Identification in Graphical Models of Missing Data: Completeness Results
+  - [2021] (JMLR, indeg=0) A General Framework for Empirical Bayes Estimation in Discrete Linear Exponential Family
+  - [2022] (JMLR, indeg=0) Posterior Asymptotics for Boosted Hierarchical Dirichlet Process Mixtures
+  - [2024] (AAAI, indeg=1) Effectiveness of Constant Stepsize in Markovian LSA and Statistical Inference
+  - [2023] (JMLR, indeg=1) Gaussian Processes with Errors in Variables: Theory and Computation
+  - [2025] (ICLR, indeg=2) A Conditional Independence Test in the Presence of Discretization
+- 10 Random Corpus Papers:
+  - [2015] (AAAI, indeg=1) Predicting the Demographics of Twitter Users from Website Traffic Data
+  - [2024] (ICML, indeg=0) On the Error-Propagation of Inexact Hotelling's Deflation for Principal Component Analysis
+  - [2023] (NeurIPS, indeg=4) A Unified Framework for Uniform Signal Recovery in Nonlinear Generative Compressed Sensing
+  - [2019] (ICML, indeg=54) Automatic Posterior Transformation for Likelihood-Free Inference
+  - [2012] (JMLR, indeg=0) A topic modeling toolbox using belief propagation
+  - [2017] (AAAI, indeg=0) Scalable Nonparametric Tensor Analysis
+  - [2026] (ICML, indeg=0) Optimal structure learning and conditional independence testing
+  - [2020] (NeurIPS, indeg=29) VarGrad: A Low-Variance Gradient Estimator for Variational Inference
+  - [2012] (AAAI, indeg=0) Hierarchical Double Dirichlet Process Mixture of Gaussian Processes
+  - [2017] (ICML, indeg=3) Stochastic Gradient Monomial Gamma Sampler
+- 10 Most-Cited Corpus Papers:
+  - [2015] (ICML, indeg=2247) Deep Unsupervised Learning using Nonequilibrium Thermodynamics
+  - [2013] (NeurIPS, indeg=1280) Distributed Representations of Words and Phrases and their Compositionality
+  - [2021] (ICML, indeg=1156) Improved Denoising Diffusion Probabilistic Models
+  - [2015] (ICML, indeg=863) Variational Inference with Normalizing Flows
+  - [2017] (NeurIPS, indeg=667) A Unified Approach to Interpreting Model Predictions
+  - [2022] (NeurIPS, indeg=665) DPM-Solver: A Fast ODE Solver for Diffusion Probabilistic Model Sampling in Around 10 Steps
+  - [2011] (ICML, indeg=650) Bayesian Learning via Stochastic Gradient Langevin Dynamics
+  - [2023] (ICLR, indeg=584) Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow
+  - [2012] (NeurIPS, indeg=576) Practical Bayesian Optimization of Machine Learning Algorithms
+  - [2013] (JMLR, indeg=381) Stochastic variational inference
+
+## Cluster C1 (`reasoning / llms / language`)
+- Size: 23852 total | 6812 corpus | Median year (corpus): 2025.0
+- Top keywords (18): reasoning, language, agents, llms, large, planning, knowledge, search, generation, logic, multi-agent, evaluating, program, benchmarking, automated, verification, design, evaluation
+- Top venues (corpus): {'AAAI': 2568, 'ICML': 1417, 'NeurIPS': 1331, 'ICLR': 1274, 'CVPR': 83, 'ECCV': 79, 'JMLR': 41, 'ICCV': 19}
+- 10 Nearest to Centroid:
+  - [2026] (ICLR, indeg=0) THOR: Tool-Integrated Hierarchical Optimization via RL for Mathematical Reasoning
+  - [2025] (ICML, indeg=0) Reasoning-as-Logic-Units: Scaling Test-Time Reasoning in Large Language Models Through Logic Unit A…
+  - [2025] (ICML, indeg=10) ZebraLogic: On the Scaling Limits of LLMs for Logical Reasoning
+  - [2025] (ICML, indeg=1) RE-IMAGINE: Symbolic Benchmark Synthesis for Reasoning Evaluation
+  - [2026] (ICML, indeg=0) Reasoning Structure of Large Language Models
+  - [2026] (ICLR, indeg=0) RL Squeezes, SFT Expands: A Comparative Study of Reasoning LLMs
+  - [2025] (ICLR, indeg=2) Improving Reasoning Performance in Large Language Models via Representation Engineering
+  - [2025] (AAAI, indeg=0) Automating Thought of Search: A Journey Towards Soundness and Completeness (Student Abstract)
+  - [2026] (ICLR, indeg=0) PRISM-Physics: Causal DAG-Based Process Evaluation for Physics Reasoning
+  - [2025] (NeurIPS, indeg=0) Teaching Language Models to Reason with Tools
+- 10 Random Corpus Papers:
+  - [2026] (ICML, indeg=0) Better, Faster: Harnessing Self-Improvement in Large Reasoning Models
+  - [2023] (AAAI, indeg=4) Logical Satisfiability of Counterfactuals for Faithful Explanations in NLI
+  - [2024] (ICML, indeg=3) Position: An Inner Interpretability Framework for AI Inspired by Lessons from Cognitive Neuroscience
+  - [2024] (AAAI, indeg=0) Imitation of Life: A Search Engine for Biologically Inspired Design
+  - [2025] (AAAI, indeg=0) CoffeeBoost: Gradient Boosting Native Conformal Inference for Bayesian Optimization
+  - [2025] (NeurIPS, indeg=0) Language Models can Self-Improve at State-Value Estimation for Better Search
+  - [2026] (ICML, indeg=0) Rational Transductors
+  - [2019] (NeurIPS, indeg=69) Explanations can be manipulated and geometry is to blame
+  - [2026] (AAAI, indeg=0) Revisiting Conjunctive Query Entailment for 𝒮
+  - [2024] (ICML, indeg=7) How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis
+- 10 Most-Cited Corpus Papers:
+  - [2022] (NeurIPS, indeg=1694) Chain of Thought Prompting Elicits Reasoning in Large Language Models
+  - [2021] (NeurIPS, indeg=582) Measuring Mathematical Problem Solving With the MATH Dataset
+  - [2023] (ICLR, indeg=547) Self-Consistency Improves Chain of Thought Reasoning in Language Models
+  - [2020] (AAAI, indeg=474) PIQA: Reasoning about Physical Commonsense in Natural Language
+  - [2024] (CVPR, indeg=347) MMMU: A Massive Multi-Discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI
+  - [2015] (NeurIPS, indeg=338) Pointer Networks
+  - [2022] (NeurIPS, indeg=311) Locating and Editing Factual Associations in GPT
+  - [2024] (ICLR, indeg=311) Let's Verify Step by Step
+  - [2017] (NeurIPS, indeg=303) A simple neural network module for relational reasoning
+  - [2016] (NeurIPS, indeg=280) Interaction Networks for Learning about Objects, Relations and Physics
+
+## Cluster C2 (`video / temporal / motion`)
+- Size: 13157 total | 6256 corpus | Median year (corpus): 2023.0
+- Top keywords (18): video, action, temporal, motion, recognition, understanding, detection, segmentation, generation, audio-visual, object, tracking, event, human, localization, long, representation, grounding
+- Top venues (corpus): {'CVPR': 2267, 'ECCV': 995, 'ICCV': 963, 'AAAI': 841, 'NeurIPS': 602, 'ICLR': 367, 'ICML': 215, 'JMLR': 6}
+- 10 Nearest to Centroid:
+  - [2023] (CVPR, indeg=5) MOSO: Decomposing MOtion, Scene and Object for Video Prediction
+  - [2024] (ECCV, indeg=93) VideoMamba: State Space Model for Efficient Video Understanding
+  - [2022] (ICML, indeg=7) Time Is MattEr: Temporal Self-supervision for Video Transformers
+  - [2023] (CVPR, indeg=5) Streaming Video Model
+  - [2025] (ICCV, indeg=0) Learning Streaming Video Representation via Multitask Training
+  - [2024] (CVPR, indeg=3) Adapting Short-Term Transformers for Action Detection in Untrimmed Videos
+  - [2023] (CVPR, indeg=9) Modeling Video as Stochastic Processes for Fine-Grained Video Representation Learning
+  - [2022] (CVPR, indeg=30) Object-Region Video Transformers
+  - [2023] (ICCV, indeg=14) UniFormerV2: Unlocking the Potential of Image ViTs for Video Understanding
+  - [2025] (NeurIPS, indeg=0) UniTransfer: Video Concept Transfer via Progressive Spatio-Temporal Decomposition
+- 10 Random Corpus Papers:
+  - [2026] (ECCV, indeg=0) PhysAlign: Learning Physical Priors for Dynamical Event-Driven Video Generation via Representation …
+  - [2024] (NeurIPS, indeg=1) SyncVIS: Synchronized Video Instance Segmentation
+  - [2019] (CVPR, indeg=18) DMC-Net: Generating Discriminative Motion Cues for Fast Compressed Video Action Recognition
+  - [2020] (ICML, indeg=14) Learning Flat Latent Manifolds with VAEs
+  - [2022] (ECCV, indeg=9) Semi-Supervised Temporal Action Detection with Proposal-Free Masking
+  - [2017] (ICCV, indeg=120) Temporal Generative Adversarial Nets with Singular Value Clipping
+  - [2024] (ECCV, indeg=19) Large Motion Model for Unified Multi-Modal Motion Generation
+  - [2019] (ICCV, indeg=2) Instance-Level Future Motion Estimation in a Single Image Based on Ordinal Regression
+  - [2023] (ICCV, indeg=2) Lip2Vec: Efficient and Robust Visual Speech Recognition via Latent-to-Latent Visual to Audio Repres…
+  - [2022] (CVPR, indeg=14) Probabilistic Representations for Video Contrastive Learning
+- 10 Most-Cited Corpus Papers:
+  - [2017] (CVPR, indeg=1591) Quo Vadis, Action Recognition? A New Model and the Kinetics Dataset
+  - [2015] (ICCV, indeg=1002) Learning Spatiotemporal Features With 3D Convolutional Networks
+  - [2014] (NeurIPS, indeg=908) Two-Stream Convolutional Networks for Action Recognition in Videos
+  - [2019] (ICCV, indeg=758) SlowFast Networks for Video Recognition
+  - [2015] (CVPR, indeg=714) ActivityNet: A large-scale video benchmark for human activity understanding
+  - [2015] (CVPR, indeg=646) Long-Term Recurrent Convolutional Networks for Visual Recognition and Description
+  - [2016] (ECCV, indeg=638) Temporal Segment Networks: Towards Good Practices for Deep Action Recognition
+  - [2011] (ICCV, indeg=637) HMDB: A large video database for human motion recognition
+  - [2022] (NeurIPS, indeg=587) FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness
+  - [2016] (CVPR, indeg=541) A Benchmark Dataset and Evaluation Methodology for Video Object Segmentation
+
+## Cluster C3 (`gradient / optimization / generalization`)
+- Size: 19017 total | 6578 corpus | Median year (corpus): 2022.0
+- Top keywords (18): gradient, optimization, architecture, generalization, efficient, relu, descent, spiking, quantization, pruning, linear, search, sparse, compression, convolutional, weight, implicit, dynamics
+- Top venues (corpus): {'NeurIPS': 2111, 'ICML': 1551, 'ICLR': 1449, 'AAAI': 548, 'CVPR': 376, 'JMLR': 240, 'ECCV': 170, 'ICCV': 133}
+- 10 Nearest to Centroid:
+  - [2017] (ICML, indeg=231) Sharp Minima Can Generalize For Deep Nets
+  - [2022] (NeurIPS, indeg=4) Generalization Properties of NAS under Activation and Skip Connection Search
+  - [2024] (NeurIPS, indeg=0) A Layer-Wise Natural Gradient Optimizer for Training Deep Neural Networks
+  - [2024] (ICML, indeg=2) LPGD: A General Framework for Backpropagation through Embedded Optimization Layers
+  - [2023] (ICLR, indeg=7) Which Layer is Learning Faster? A Systematic Exploration of Layer-wise Convergence Rate for Deep Ne…
+  - [2020] (ICLR, indeg=82) The Break-Even Point on Optimization Trajectories of Deep Neural Networks
+  - [2024] (ICML, indeg=0) Bias of Stochastic Gradient Descent or the Architecture: Disentangling the Effects of Overparameter…
+  - [2026] (ICML, indeg=0) Balancing Learning Rates Across Layers: Exact Two-Step Dynamics and Optimal Scaling in Linear Neura…
+  - [2018] (ICML, indeg=9) Understanding Generalization and Optimization Performance of Deep CNNs
+  - [2022] (JMLR, indeg=39) Are All Layers Created Equal?
+- 10 Random Corpus Papers:
+  - [2025] (ICLR, indeg=0) Convex Formulations for Training Two-Layer ReLU Neural Networks
+  - [2024] (ICLR, indeg=7) Some Fundamental Aspects about Lipschitz Continuity of Neural Networks
+  - [2017] (NeurIPS, indeg=140) Overcoming Catastrophic Forgetting by Incremental Moment Matching
+  - [2026] (ICLR, indeg=0) A Law of Data Reconstruction for Random Features (And Beyond)
+  - [2024] (ICML, indeg=1) Density-Softmax: Efficient Test-time Model for Uncertainty Estimation and Robustness under Distribu…
+  - [2024] (NeurIPS, indeg=4) Improving Equivariant Model Training via Constraint Relaxation
+  - [2022] (NeurIPS, indeg=3) "Lossless" Compression of Deep Neural Networks: A High-dimensional Neural Tangent Kernel Approach
+  - [2019] (NeurIPS, indeg=5) Computing Linear Restrictions of Neural Networks
+  - [2025] (AAAI, indeg=0) Genomics Data Lossless Compression with (S, K)-Mer Encoding and Deep Neural Networks
+  - [2022] (ICML, indeg=7) Optimal Clipping and Magnitude-aware Differentiation for Improved Quantization-aware Training
+- 10 Most-Cited Corpus Papers:
+  - [2012] (NeurIPS, indeg=6422) ImageNet classification with deep convolutional neural networks
+  - [2014] (ICLR, indeg=5367) Auto-Encoding Variational Bayes
+  - [2019] (NeurIPS, indeg=5365) PyTorch: An Imperative Style, High-Performance Deep Learning Library
+  - [2019] (ICLR, indeg=4964) Decoupled Weight Decay Regularization
+  - [2014] (JMLR, indeg=2051) Dropout: a simple way to prevent neural networks from overfitting
+  - [2014] (ICLR, indeg=2026) Intriguing properties of neural networks
+  - [2017] (ICLR, indeg=1717) SGDR: Stochastic Gradient Descent with Warm Restarts
+  - [2017] (NeurIPS, indeg=1377) Neural Discrete Representation Learning
+  - [2018] (NeurIPS, indeg=1105) Neural Tangent Kernel: Convergence and Generalization in Neural Networks
+  - [2010] (ICML, indeg=1098) Rectified Linear Units Improve Restricted Boltzmann Machines
+
+## Cluster C4 (`graph / gnns / node`)
+- Size: 11568 total | 4813 corpus | Median year (corpus): 2023.0
+- Top keywords (18): graph, knowledge, prediction, representation, node, molecular, embedding, contrastive, gnns, convolutional, link, structure, dynamic, generation, message, heterogeneous, equivariant, passing
+- Top venues (corpus): {'AAAI': 1565, 'NeurIPS': 1186, 'ICML': 893, 'ICLR': 798, 'CVPR': 191, 'ICCV': 64, 'JMLR': 61, 'ECCV': 55}
+- 10 Nearest to Centroid:
+  - [2020] (NeurIPS, indeg=51) Iterative Deep Graph Learning for Graph Neural Networks: Better and Robust Node Embeddings
+  - [2021] (NeurIPS, indeg=2) AutoGEL: An Automated Graph Neural Network with Explicit Link Information
+  - [2022] (ICLR, indeg=37) Graph Condensation for Graph Neural Networks
+  - [2022] (AAAI, indeg=33) Graph Structure Learning with Variational Information Bottleneck
+  - [2023] (ICLR, indeg=18) Multi-task Self-supervised Graph Neural Networks Enable Stronger Task Generalization
+  - [2024] (ICLR, indeg=6) Graph Lottery Ticket Automated
+  - [2023] (AAAI, indeg=1) Deep Graph Structural Infomax
+  - [2024] (ICML, indeg=3) Enhancing Size Generalization in Graph Neural Networks through Disentangled Representation Learning
+  - [2019] (NeurIPS, indeg=89) Graph Transformer Networks
+  - [2022] (NeurIPS, indeg=84) Long Range Graph Benchmark
+- 10 Random Corpus Papers:
+  - [2026] (ICLR, indeg=0) Topology and geometry of the learning space of ReLU networks: connectivity and singularities
+  - [2020] (AAAI, indeg=10) Spatio-Temporal Graph Structure Learning for Traffic Forecasting
+  - [2024] (ICML, indeg=3) Multi-Track Message Passing: Tackling Oversmoothing and Oversquashing in Graph Learning via Prevent…
+  - [2024] (NeurIPS, indeg=1) FUG: Feature-Universal Graph Contrastive Pre-training for Graphs with Diverse Node Features
+  - [2019] (ICML, indeg=94) Relational Pooling for Graph Representations
+  - [2022] (ICLR, indeg=1) Learning to Schedule Learning rate with Graph Neural Networks
+  - [2024] (AAAI, indeg=0) Multi-Modal Discussion Transformer: Integrating Text, Images and Graph Transformers to Detect Hate …
+  - [2022] (AAAI, indeg=2) Learning to Walk with Dual Agents for Knowledge Graph Reasoning
+  - [2026] (AAAI, indeg=0) Beyond Fixed Depth: Adaptive Graph Neural Networks for Node Classification Under Varying Homophily
+  - [2023] (ICML, indeg=1) Projected Tensor Power Method for Hypergraph Community Recovery
+- 10 Most-Cited Corpus Papers:
+  - [2017] (ICLR, indeg=2855) Semi-Supervised Classification with Graph Convolutional Networks
+  - [2018] (ICLR, indeg=1927) Graph Attention Networks
+  - [2017] (NeurIPS, indeg=1337) Inductive Representation Learning on Large Graphs
+  - [2019] (ICLR, indeg=1212) How Powerful are Graph Neural Networks?
+  - [2017] (ICML, indeg=1129) Neural Message Passing for Quantum Chemistry
+  - [2016] (NeurIPS, indeg=832) Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering
+  - [2020] (NeurIPS, indeg=617) Open Graph Benchmark: Datasets for Machine Learning on Graphs
+  - [2017] (ICLR, indeg=611) The Concrete Distribution: A Continuous Relaxation of Discrete Random Variables
+  - [2014] (ICLR, indeg=497) Spectral Networks and Locally Connected Networks on Graphs
+  - [2018] (AAAI, indeg=433) Spatial Temporal Graph Convolutional Networks for Skeleton-Based Action Recognition
+
+## Cluster C5 (`segmentation / object / detection`)
+- Size: 14097 total | 6954 corpus | Median year (corpus): 2022.0
+- Top keywords (18): segmentation, object, detection, semantic, instance, image, weakly, supervised, few-shot, person, medical, domain, re-identification, open-vocabulary, tracking, localization, adaptive, adaptation
+- Top venues (corpus): {'CVPR': 2742, 'ICCV': 1212, 'AAAI': 1010, 'ECCV': 968, 'NeurIPS': 617, 'ICLR': 236, 'ICML': 165, 'JMLR': 4}
+- 10 Nearest to Centroid:
+  - [2023] (NeurIPS, indeg=36) Weakly-Supervised Concealed Object Segmentation with SAM-based Pseudo Labeling and Multi-scale Feat…
+  - [2021] (CVPR, indeg=42) Non-Salient Region Object Mining for Weakly Supervised Semantic Segmentation
+  - [2024] (ECCV, indeg=4) Open-Vocabulary Camouflaged Object Segmentation
+  - [2024] (ECCV, indeg=2) SOS: Segment Object System for Open-World Instance Segmentation With Object Priors
+  - [2024] (ICLR, indeg=6) The devil is in the object boundary: towards annotation-free instance segmentation using Foundation…
+  - [2026] (CVPR, indeg=0) The Missing Point in Vision Transformers for Universal Image Segmentation
+  - [2021] (CVPR, indeg=6) Toward Joint Thing-and-Stuff Mining for Weakly Supervised Panoptic Segmentation
+  - [2024] (CVPR, indeg=5) Frozen CLIP: A Strong Backbone for Weakly Supervised Semantic Segmentation
+  - [2021] (CVPR, indeg=8) Weakly-supervised Instance Segmentation via Class-agnostic Learning with Salient Images
+  - [2019] (CVPR, indeg=100) Semantic Projection Network for Zero- and Few-Label Semantic Segmentation
+- 10 Random Corpus Papers:
+  - [2024] (ECCV, indeg=6) ScribblePrompt: Fast and Flexible Interactive Segmentation for Any Biomedical Image
+  - [2023] (CVPR, indeg=2) Delving into Shape-aware Zero-shot Semantic Segmentation
+  - [2022] (CVPR, indeg=4) Sequential Voting with Relational Box Fields for Active Object Detection
+  - [2023] (ICCV, indeg=23) Towards Geospatial Foundation Models via Continual Pretraining
+  - [2023] (AAAI, indeg=16) High-resolution Iterative Feedback Network for Camouflaged Object Detection
+  - [2025] (ICCV, indeg=0) MOBIUS: Big-to-Mobile Universal Instance Segmentation via Multi-modal Bottleneck Fusion and Calibra…
+  - [2012] (CVPR, indeg=63) Discovering localized attributes for fine-grained recognition
+  - [2011] (CVPR, indeg=8) Finding the weakest link in person detectors
+  - [2026] (AAAI, indeg=0) IQGS: Instance Query-based Gaussian Segmentation
+  - [2024] (CVPR, indeg=3) Vanishing-Point-Guided Video Semantic Segmentation of Driving Scenes
+- 10 Most-Cited Corpus Papers:
+  - [2014] (ECCV, indeg=7597) Microsoft COCO: Common Objects in Context
+  - [2015] (NeurIPS, indeg=4626) Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks
+  - [2017] (ICCV, indeg=2599) Focal Loss for Dense Object Detection
+  - [2020] (ECCV, indeg=2575) End-to-End Object Detection with Transformers
+  - [2016] (CVPR, indeg=2128) The Cityscapes Dataset for Semantic Urban Scene Understanding
+  - [2023] (ICCV, indeg=1929) Segment Anything
+  - [2014] (CVPR, indeg=1702) Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation
+  - [2018] (CVPR, indeg=1486) MobileNetV2: Inverted Residuals and Linear Bottlenecks
+  - [2016] (ECCV, indeg=1469) SSD: Single Shot MultiBox Detector
+  - [2016] (CVPR, indeg=1420) You Only Look Once: Unified, Real-Time Object Detection
+
+## Cluster C6 (`reinforcement / policy / reward`)
+- Size: 13129 total | 6589 corpus | Median year (corpus): 2023.0
+- Top keywords (18): reinforcement, policy, offline, multi-agent, exploration, optimization, reward, control, model-based, policies, efficient, value, imitation, mdps, online, games, safe, decision
+- Top venues (corpus): {'NeurIPS': 2036, 'ICML': 1789, 'ICLR': 1325, 'AAAI': 1188, 'JMLR': 166, 'CVPR': 49, 'ECCV': 25, 'ICCV': 11}
+- 10 Nearest to Centroid:
+  - [2025] (ICML, indeg=2) The Courage to Stop: Overcoming Sunk Cost Fallacy in Deep Reinforcement Learning
+  - [2019] (NeurIPS, indeg=2) Regularized Anderson Acceleration for Off-Policy Deep Reinforcement Learning
+  - [2018] (ICLR, indeg=30) Truncated Horizon Policy Search: Combining Reinforcement Learning & Imitation Learning
+  - [2025] (NeurIPS, indeg=1) Towards Principled Unsupervised Multi-Agent Reinforcement Learning
+  - [2022] (ICML, indeg=15) A Simple Reward-free Approach to Constrained Reinforcement Learning
+  - [2024] (ICML, indeg=1) Bayesian Design Principles for Offline-to-Online Reinforcement Learning
+  - [2022] (NeurIPS, indeg=25) A Policy-Guided Imitation Approach for Offline Reinforcement Learning
+  - [2022] (NeurIPS, indeg=6) Influencing Long-Term Behavior in Multiagent Reinforcement Learning
+  - [2022] (NeurIPS, indeg=8) Redeeming Intrinsic Rewards via Constrained Optimization
+  - [2021] (NeurIPS, indeg=41) Online and Offline Reinforcement Learning by Planning with a Learned Model
+- 10 Random Corpus Papers:
+  - [2022] (AAAI, indeg=13) Sample-Efficient Reinforcement Learning via Conservative Model-Based Actor-Critic
+  - [2025] (NeurIPS, indeg=0) Learning Memory-Enhanced Improvement Heuristics for Flexible Job Shop Scheduling
+  - [2026] (ICML, indeg=0) Refined Analysis of Entropy-Regularized Actor-Critic
+  - [2023] (NeurIPS, indeg=1) AlberDICE: Addressing Out-Of-Distribution Joint Actions in Offline Multi-Agent RL via Alternating S…
+  - [2023] (AAAI, indeg=6) Learning Control Policies for Stochastic Systems with Reach-avoid Guarantees
+  - [2023] (ICLR, indeg=0) Backstepping Temporal Difference Learning
+  - [2026] (ICLR, indeg=0) In-Context Compositional Q-Learning for Offline Reinforcement Learning
+  - [2025] (NeurIPS, indeg=0) Provably Efficient RL under Episode-Wise Safety in Constrained MDPs with Linear Function Approximat…
+  - [2014] (ICML, indeg=7) Online Stochastic Optimization under Correlated Bandit Feedback
+  - [2024] (NeurIPS, indeg=1) Parseval Regularization for Continual Reinforcement Learning
+- 10 Most-Cited Corpus Papers:
+  - [2018] (ICML, indeg=1330) Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor
+  - [2016] (ICLR, indeg=1118) Continuous control with deep reinforcement learning
+  - [2015] (ICML, indeg=1012) Trust Region Policy Optimization
+  - [2016] (ICML, indeg=906) Asynchronous Methods for Deep Reinforcement Learning
+  - [2018] (ICML, indeg=710) Addressing Function Approximation Error in Actor-Critic Methods
+  - [2017] (NeurIPS, indeg=653) Deep Reinforcement Learning from Human Preferences
+  - [2016] (ICLR, indeg=562) High-Dimensional Continuous Control Using Generalized Advantage Estimation
+  - [2020] (NeurIPS, indeg=540) Conservative Q-Learning for Offline Reinforcement Learning
+  - [2016] (NeurIPS, indeg=531) Generative Adversarial Imitation Learning
+  - [2017] (NeurIPS, indeg=528) Gradient Episodic Memory for Continual Learning
+
+## Cluster C7 (`image / vision / feature`)
+- Size: 16644 total | 5936 corpus | Median year (corpus): 2021.0
+- Top keywords (18): recognition, vision, image, visual, convolutional, detection, feature, transformers, attention, object, classification, face, representation, efficient, re-identification, self-supervised, facial, person
+- Top venues (corpus): {'CVPR': 1883, 'NeurIPS': 848, 'ICCV': 790, 'AAAI': 779, 'ECCV': 740, 'ICLR': 520, 'ICML': 356, 'JMLR': 20}
+- 10 Nearest to Centroid:
+  - [2021] (ICCV, indeg=51) Conformer: Local Features Coupling Global Representations for Visual Recognition
+  - [2021] (ICCV, indeg=52) Visformer: The Vision-friendly Transformer
+  - [2021] (NeurIPS, indeg=16) Dual-stream Network for Visual Recognition
+  - [2022] (AAAI, indeg=22) Less is More: Pay Less Attention in Vision Transformers
+  - [2016] (CVPR, indeg=11) Scene Recognition with CNNs: Objects, Scales and Dataset Bias
+  - [2023] (CVPR, indeg=131) InternImage: Exploring Large-Scale Vision Foundation Models with Deformable Convolutions
+  - [2021] (ICCV, indeg=142) Rethinking Spatial Dimensions of Vision Transformers
+  - [2021] (ICCV, indeg=221) CrossViT: Cross-Attention Multi-Scale Vision Transformer for Image Classification
+  - [2022] (CVPR, indeg=105) CMT: Convolutional Neural Networks Meet Vision Transformers
+  - [2021] (NeurIPS, indeg=20) ResT: An Efficient Transformer for Visual Recognition
+- 10 Random Corpus Papers:
+  - [2025] (NeurIPS, indeg=0) Learning to cluster neuronal function
+  - [2010] (CVPR, indeg=28) Exploring features in a Bayesian framework for material recognition
+  - [2025] (CVPR, indeg=2) Fish-Vista: A Multi-Purpose Dataset for Understanding & Identification of Traits from Images
+  - [2020] (ICLR, indeg=106) On the Relationship between Self-Attention and Convolutional Layers
+  - [2021] (ICCV, indeg=16) Vi2CLR: Video and Image for Visual Contrastive Learning of Representation
+  - [2023] (ICLR, indeg=6) Progressively Compressed Auto-Encoder for Self-supervised Representation Learning
+  - [2022] (CVPR, indeg=4) Online Convolutional Reparameterization
+  - [2025] (NeurIPS, indeg=0) BiggerGait: Unlocking Gait Recognition with Layer-wise Representations from Large Vision Models
+  - [2017] (CVPR, indeg=4) Learning and Refining of Privileged Information-Based RNNs for Action Recognition from Depth Sequen…
+  - [2024] (ICLR, indeg=1) The Effect of Intrinsic Dataset Properties on Generalization: Unraveling Learning Differences Betwe…
+- 10 Most-Cited Corpus Papers:
+  - [2016] (CVPR, indeg=20013) Deep Residual Learning for Image Recognition
+  - [2021] (ICLR, indeg=7409) An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale
+  - [2015] (ICLR, indeg=7329) Very Deep Convolutional Networks for Large-Scale Image Recognition
+  - [2015] (ICML, indeg=4008) Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift
+  - [2018] (CVPR, indeg=3552) The Unreasonable Effectiveness of Deep Features as a Perceptual Metric
+  - [2020] (ICML, indeg=3512) A Simple Framework for Contrastive Learning of Visual Representations
+  - [2021] (ICCV, indeg=3354) Swin Transformer: Hierarchical Vision Transformer using Shifted Windows
+  - [2020] (CVPR, indeg=2896) Momentum Contrast for Unsupervised Visual Representation Learning
+  - [2015] (CVPR, indeg=2773) Fully Convolutional Networks for Semantic Segmentation
+  - [2017] (CVPR, indeg=2508) Densely Connected Convolutional Networks
+
+## Cluster C8 (`image / reconstruction / rendering`)
+- Size: 17643 total | 6834 corpus | Median year (corpus): 2023.0
+- Top keywords (18): image, super-resolution, restoration, reconstruction, splatting, gaussian, diffusion, stereo, rendering, imaging, video, deblurring, radiance, fields, synthesis, single, depth, light
+- Top venues (corpus): {'CVPR': 2655, 'ECCV': 1118, 'ICCV': 1091, 'AAAI': 824, 'NeurIPS': 623, 'ICLR': 278, 'ICML': 238, 'JMLR': 7}
+- 10 Nearest to Centroid:
+  - [2025] (CVPR, indeg=0) Exploiting Deblurring Networks for Radiance Fields
+  - [2021] (ICCV, indeg=13) Ultra-High-Definition Image HDR Reconstruction via Collaborative Bilateral Learning
+  - [2018] (CVPR, indeg=21) Image Correction via Deep Reciprocating HDR Transformation
+  - [2025] (NeurIPS, indeg=0) Dynamic Gaussian Splatting from Defocused and Motion-blurred Monocular Videos
+  - [2023] (ICCV, indeg=7) Diffuse3D: Wide-Angle 3D Photography via Bilateral Diffusion
+  - [2026] (CVPR, indeg=0) Physically Inspired Gaussian Splatting for HDR Novel View Synthesis
+  - [2020] (CVPR, indeg=20) Joint Demosaicing and Denoising With Self Guidance
+  - [2022] (CVPR, indeg=72) Deblur-NeRF: Neural Radiance Fields from Blurry Images
+  - [2023] (CVPR, indeg=34) BAD-NeRF: Bundle Adjusted Deblur Neural Radiance Fields
+  - [2023] (CVPR, indeg=22) DP-NeRF: Deblurred Neural Radiance Field with Physical Scene Priors
+- 10 Random Corpus Papers:
+  - [2023] (ICCV, indeg=7) Factorized Inverse Path Tracing for Efficient and Accurate Material-Lighting Estimation
+  - [2012] (CVPR, indeg=12) From pixels to physics: Probabilistic color de-rendering
+  - [2023] (ICCV, indeg=28) Forward Flow for Novel View Synthesis of Dynamic Scenes
+  - [2025] (CVPR, indeg=6) VideoGigaGAN: Towards Detail-rich Video Super-Resolution
+  - [2021] (CVPR, indeg=20) PPR10K: A Large-Scale Portrait Photo Retouching Dataset with Human-Region Mask and Group-Level Cons…
+  - [2025] (CVPR, indeg=1) S3-Face: SSS-Compliant Facial Reflectance Estimation via Diffusion Priors
+  - [2026] (CVPR, indeg=0) What Makes Good Synthetic Training Data for Zero-Shot Stereo Matching?
+  - [2025] (AAAI, indeg=0) Multi-axis Prompt and Multi-dimension Fusion Network for All-in-one Weather-degraded Image Restorat…
+  - [2024] (AAAI, indeg=21) LDMVFI: Video Frame Interpolation with Latent Diffusion Models
+  - [2026] (AAAI, indeg=0) IE-SRGS: An Internal-External Knowledge Fusion Framework for High-Fidelity 3D Gaussian Splatting Su…
+- 10 Most-Cited Corpus Papers:
+  - [2016] (ECCV, indeg=1575) Perceptual Losses for Real-Time Style Transfer and Super-Resolution
+  - [2017] (CVPR, indeg=977) Photo-Realistic Single Image Super-Resolution Using a Generative Adversarial Network
+  - [2021] (ICCV, indeg=811) Mip-NeRF: A Multiscale Representation for Anti-Aliasing Neural Radiance Fields
+  - [2022] (CVPR, indeg=747) Mip-NeRF 360: Unbounded Anti-Aliased Neural Radiance Fields
+  - [2021] (CVPR, indeg=727) pixelNeRF: Neural Radiance Fields from One or Few Images
+  - [2021] (NeurIPS, indeg=681) NeuS: Learning Neural Implicit Surfaces by Volume Rendering for Multi-view Reconstruction
+  - [2016] (ECCV, indeg=656) Pixelwise View Selection for Unstructured Multi-View Stereo
+  - [2022] (CVPR, indeg=634) Plenoxels: Radiance Fields without Neural Networks
+  - [2021] (CVPR, indeg=602) D-NeRF: Neural Radiance Fields for Dynamic Scenes
+  - [2022] (ECCV, indeg=553) TensoRF: Tensorial Radiance Fields
+
+## Cluster C9 (`adversarial / attacks / robustness`)
+- Size: 11007 total | 4388 corpus | Median year (corpus): 2023.0
+- Top keywords (18): adversarial, attacks, robustness, federated, backdoor, detection, face, generative, privacy, defense, examples, poisoning, private, black-box, certified, diffusion, gans, improving
+- Top venues (corpus): {'NeurIPS': 924, 'AAAI': 825, 'ICML': 735, 'ICLR': 667, 'CVPR': 613, 'ICCV': 293, 'ECCV': 284, 'JMLR': 47}
+- 10 Nearest to Centroid:
+  - [2024] (ECCV, indeg=0) Catastrophic Overfitting: A Potential Blessing in Disguise
+  - [2019] (NeurIPS, indeg=45) Cross-Domain Transferability of Adversarial Perturbations
+  - [2023] (CVPR, indeg=10) Randomized Adversarial Training via Taylor Expansion
+  - [2019] (NeurIPS, indeg=33) Learning to Confuse: Generating Training Time Adversarial Data with Auto-Encoder
+  - [2023] (NeurIPS, indeg=16) Shared Adversarial Unlearning: Backdoor Mitigation by Unlearning Shared Adversarial Examples
+  - [2023] (ICLR, indeg=9) Is Adversarial Training Really a Silver Bullet for Mitigating Data Poisoning?
+  - [2018] (ECCV, indeg=59) Transferable Adversarial Perturbations
+  - [2021] (ICCV, indeg=34) Learnable Boundary Guided Adversarial Training
+  - [2022] (AAAI, indeg=7) Learning Universal Adversarial Perturbation by Adversarial Example
+  - [2019] (NeurIPS, indeg=101) Certified Adversarial Robustness with Additive Noise
+- 10 Random Corpus Papers:
+  - [2021] (NeurIPS, indeg=81) Anti-Backdoor Learning: Training Clean Models on Poisoned Data
+  - [2020] (ECCV, indeg=4) Adversarial Ranking Attack and Defense
+  - [2021] (NeurIPS, indeg=22) Gradient Driven Rewards to Guarantee Fairness in Collaborative Machine Learning
+  - [2022] (NeurIPS, indeg=0) Learning to Generate Inversion-Resistant Model Explanations
+  - [2018] (ICLR, indeg=248) Certifying Some Distributional Robustness with Principled Adversarial Training
+  - [2024] (AAAI, indeg=0) COPD-FlowNet: Elevating Non-invasive COPD Diagnosis with CFD Simulations (Student Abstract)
+  - [2022] (AAAI, indeg=8) Privacy-Preserving Face Recognition in the Frequency Domain
+  - [2020] (AAAI, indeg=0) Actionable Ethics through Neural Learning
+  - [2024] (ICLR, indeg=63) Stochastic Controlled Averaging for Federated Learning with Communication Compression
+  - [2024] (ICML, indeg=8) ViP: A Differentially Private Foundation Model for Computer Vision
+- 10 Most-Cited Corpus Papers:
+  - [2014] (NeurIPS, indeg=4520) Generative Adversarial Nets
+  - [2015] (ICLR, indeg=2425) Explaining and Harnessing Adversarial Examples
+  - [2018] (ICLR, indeg=2104) Towards Deep Learning Models Resistant to Adversarial Attacks
+  - [2018] (ICLR, indeg=1848) mixup: Beyond Empirical Risk Minimization
+  - [2016] (NeurIPS, indeg=1439) Improved Techniques for Training GANs
+  - [2016] (JMLR, indeg=1169) Domain-Adversarial Training of Neural Networks
+  - [2017] (NeurIPS, indeg=1070) Improved Training of Wasserstein GANs
+  - [2017] (ICML, indeg=1038) Wasserstein Generative Adversarial Networks
+  - [2019] (ICLR, indeg=1010) Benchmarking Neural Network Robustness to Common Corruptions and Perturbations
+  - [2018] (ICLR, indeg=974) Spectral Normalization for Generative Adversarial Networks
+
+## Cluster C10 (`clustering / kernel / matrix`)
+- Size: 49363 total | 6630 corpus | Median year (corpus): 2016.0
+- Top keywords (18): clustering, kernel, classification, sparse, matrix, regression, feature, subspace, robust, selection, fast, linear, low-rank, random, spectral, manifold, efficient, recognition
+- Top venues (corpus): {'NeurIPS': 1599, 'ICML': 1242, 'AAAI': 871, 'CVPR': 857, 'JMLR': 851, 'ECCV': 615, 'ICCV': 310, 'ICLR': 285}
+- 10 Nearest to Centroid:
+  - [2017] (JMLR, indeg=2) Robust Discriminative Clustering with Sparse Regularizers
+  - [2015] (ICCV, indeg=2) A Supervised Low-Rank Method for Learning Invariant Subspaces
+  - [2011] (AAAI, indeg=11) Convex Sparse Coding, Subspace Learning, and Semi-Supervised Extensions
+  - [2014] (AAAI, indeg=1) Pairwise-Covariance Linear Discriminant Analysis
+  - [2019] (JMLR, indeg=11) Scalable Kernel K-Means Clustering with Nystrom Approximation: Relative-Error Bounds
+  - [2011] (CVPR, indeg=36) A closed form solution to robust subspace estimation and clustering
+  - [2014] (NeurIPS, indeg=1) On a Theory of Nonparametric Pairwise Similarity for Clustering: Connecting Clustering to Classific…
+  - [2014] (NeurIPS, indeg=11) Spectral k-Support Norm Regularization
+  - [2023] (ICML, indeg=3) Random Matrix Analysis to Balance between Supervised and Unsupervised Learning under the Low Densit…
+  - [2010] (NeurIPS, indeg=0) Sufficient Conditions for Generating Group Level Sparsity in a Robust Minimax Framework
+- 10 Random Corpus Papers:
+  - [2012] (NeurIPS, indeg=14) Iterative Thresholding Algorithm for Sparse Inverse Covariance Estimation
+  - [2015] (AAAI, indeg=14) Generalized Singular Value Thresholding
+  - [2020] (AAAI, indeg=2) Stochastically Robust Personalized Ranking for LSH Recommendation Retrieval
+  - [2017] (ICML, indeg=0) An Efficient, Sparsity-Preserving, Online Algorithm for Low-Rank Approximation
+  - [2012] (ECCV, indeg=3) Visual Tracking via Adaptive Tracker Selection with Multiple Features
+  - [2017] (CVPR, indeg=7) Template Matching with Deformable Diversity Similarity
+  - [2024] (NeurIPS, indeg=2) The Multimodal Universe: Enabling Large-Scale Machine Learning with 100 TB of Astronomical Scientif…
+  - [2017] (CVPR, indeg=40) Product Manifold Filter: Non-rigid Shape Correspondence via Kernel Density Estimation in the Produc…
+  - [2026] (ICML, indeg=0) Simple Algorithms for Bad Triangle Transversals with Applications to Correlation Clustering
+  - [2015] (AAAI, indeg=15) Low-Rank Multi-View Learning in Matrix Completion for Multi-Label Image Classification
+- 10 Most-Cited Corpus Papers:
+  - [2015] (ICLR, indeg=13880) Adam: A Method for Stochastic Optimization
+  - [2011] (JMLR, indeg=1447) Scikit-learn: Machine Learning in Python
+  - [2013] (NeurIPS, indeg=905) Sinkhorn Distances: Lightspeed Computation of Optimal Transport
+  - [2012] (JMLR, indeg=822) A Kernel Two-Sample Test
+  - [2014] (ECCV, indeg=735) Food-101 - Mining Discriminative Components with Random Forests
+  - [2011] (CVPR, indeg=529) Unbiased look at dataset bias
+  - [2014] (ECCV, indeg=365) Edge Boxes: Locating Object Proposals from Edges
+  - [2013] (ICML, indeg=337) Domain Generalization via Invariant Feature Representation
+  - [2010] (ECCV, indeg=322) ClassCut for Unsupervised Class Segmentation
+  - [2012] (CVPR, indeg=313) Geodesic flow kernel for unsupervised domain adaptation
+
+## Cluster C11 (`motion / navigation / planning`)
+- Size: 14470 total | 4857 corpus | Median year (corpus): 2024.0
+- Top keywords (18): navigation, driving, manipulation, planning, autonomous, world, motion, embodied, trajectory, prediction, robotic, reinforcement, reasoning, human, visual, control, vision-language-action, policy
+- Top venues (corpus): {'CVPR': 956, 'NeurIPS': 885, 'AAAI': 811, 'ICLR': 721, 'ICML': 573, 'ECCV': 504, 'ICCV': 400, 'JMLR': 7}
+- 10 Nearest to Centroid:
+  - [2026] (ICML, indeg=0) TIC-VLA: A Think-in-Control Vision-Language-Action Model for Robot Navigation in Dynamic Environmen…
+  - [2025] (ICCV, indeg=3) IRASim: A Fine-Grained World Model for Robot Manipulation
+  - [2026] (ECCV, indeg=0) VLA-R1: Enhancing Reasoning in Vision-Language-Action Models
+  - [2025] (ICCV, indeg=0) Training-Free Generation of Temporally Consistent Rewards from VLMs
+  - [2026] (ICLR, indeg=0) Sparse Imagination for Efficient Visual World Model Planning
+  - [2026] (ECCV, indeg=0) Towards Spatial Trace with Reasoning in Vision-Language Models for Robotics
+  - [2025] (ICLR, indeg=19) TraceVLA: Visual Trace Prompting Enhances Spatial-Temporal Awareness for Generalist Robotic Policies
+  - [2026] (ICLR, indeg=0) Translating Flow to Policy via Hindsight Online Imitation
+  - [2025] (CVPR, indeg=1) Reasoning in visual navigation of end-to-end trained agents: a dynamical systems approach
+  - [2026] (ECCV, indeg=0) Pondering the Way: Spatial-perceiving World Action Model for Embodied Navigation
+- 10 Random Corpus Papers:
+  - [2016] (ICML, indeg=138) Guided Cost Learning: Deep Inverse Optimal Control via Policy Optimization
+  - [2026] (ICML, indeg=0) From Noise to Intent: Anchoring Generative VLA Policies with Residual Bridges
+  - [2025] (ICCV, indeg=3) Uniocc: a Unified Benchmark for Occupancy Forecasting and Prediction in Autonomous Driving
+  - [2025] (ICCV, indeg=3) Beyond the Destination: A Novel Benchmark for Exploration-Aware Embodied Question Answering
+  - [2025] (NeurIPS, indeg=0) 4D-VLA: Spatiotemporal Vision-Language-Action Pretraining with Cross-Scene Calibration
+  - [2018] (NeurIPS, indeg=23) Learning to Play with Intrinsically-Motivated Self-Aware Agents
+  - [2026] (ICML, indeg=0) SpikeVLA: Vision-Language-Action Models with Spiking Neural Networks
+  - [2013] (NeurIPS, indeg=0) Message Passing Inference with Chemical Reaction Networks
+  - [2026] (CVPR, indeg=0) Opening the Sim-to-Real Door for Humanoid Pixel-to-Action Policy Transfer
+  - [2024] (AAAI, indeg=0) Learning Representations for Robust Human-Robot Interaction
+- 10 Most-Cited Corpus Papers:
+  - [2017] (ICML, indeg=515) Curiosity-driven Exploration by Self-supervised Prediction
+  - [2020] (ICLR, indeg=433) Dream to Control: Learning Behaviors by Latent Imagination
+  - [2019] (ICCV, indeg=432) Habitat: A Platform for Embodied AI Research
+  - [2019] (ICML, indeg=419) Learning Latent Dynamics for Planning from Pixels
+  - [2016] (JMLR, indeg=385) End-to-End Training of Deep Visuomotor Policies
+  - [2018] (CVPR, indeg=354) Vision-and-Language Navigation: Interpreting Visually-Grounded Navigation Instructions in Real Envi…
+  - [2016] (NeurIPS, indeg=345) Unifying Count-Based Exploration and Intrinsic Motivation
+  - [2020] (ICML, indeg=337) CURL: Contrastive Unsupervised Representations for Reinforcement Learning
+  - [2020] (ECCV, indeg=321) Lift, Splat, Shoot: Encoding Images From Arbitrary Camera Rigs by Implicitly Unprojecting to 3D
+  - [2016] (CVPR, indeg=313) Social LSTM: Human Trajectory Prediction in Crowded Spaces
+
+## Cluster C12 (`regret / online / fairness`)
+- Size: 22465 total | 6256 corpus | Median year (corpus): 2022.0
+- Top keywords (18): bandits, games, online, fairness, regret, optimal, contextual, linear, private, multi-armed, feedback, optimization, social, decision, stochastic, strategic, design, bounds
+- Top venues (corpus): {'AAAI': 2179, 'NeurIPS': 2029, 'ICML': 1460, 'ICLR': 341, 'JMLR': 222, 'ECCV': 17, 'CVPR': 6, 'ICCV': 2}
+- 10 Nearest to Centroid:
+  - [2022] (ICML, indeg=2) Optimal and Efficient Dynamic Regret Algorithms for Non-Stationary Dueling Bandits
+  - [2026] (ICML, indeg=0) Optimal Design for Multinomial Logit Model with Applications to Best Assortment Identification
+  - [2018] (NeurIPS, indeg=2) Bandit Learning with Positive Externalities
+  - [2024] (NeurIPS, indeg=0) Optimizing the coalition gain in Online Auctions with Greedy Structured Bandits
+  - [2017] (AAAI, indeg=1) Weighted Bandits or: How Bandits Learn Distorted Values That Are Not Expected
+  - [2015] (NeurIPS, indeg=56) Explore no more: Improved high-probability regret bounds for non-stochastic bandits
+  - [2016] (ICML, indeg=31) Conservative Bandits
+  - [2021] (NeurIPS, indeg=3) A Closer Look at the Worst-case Behavior of Multi-armed Bandit Algorithms
+  - [2022] (NeurIPS, indeg=2) The price of unfairness in linear bandits with biased feedback
+  - [2022] (NeurIPS, indeg=0) Trading Off Resource Budgets for Improved Regret Bounds
+- 10 Random Corpus Papers:
+  - [2026] (AAAI, indeg=0) A Causal Framework to Measure and Mitigate Non-binary Treatment Discrimination
+  - [2026] (AAAI, indeg=0) Fair Algorithms with Probing for Multi-Agent Multi-Armed Bandits
+  - [2019] (NeurIPS, indeg=6) Surrogate Objectives for Batch Policy Optimization in One-step Decision Making
+  - [2017] (AAAI, indeg=25) Preference Elicitation For Participatory Budgeting
+  - [2019] (AAAI, indeg=1) Randomized Strategies for Robust Combinatorial Optimization
+  - [2023] (AAAI, indeg=1) Utility Maximizer or Value Maximizer: Mechanism Design for Mixed Bidders in Online Advertising
+  - [2013] (NeurIPS, indeg=15) A Stability-based Validation Procedure for Differentially Private Machine Learning
+  - [2020] (NeurIPS, indeg=7) Optimal Algorithms for Stochastic Multi-Armed Bandits with Heavy Tailed Rewards
+  - [2024] (NeurIPS, indeg=3) Optimal Clustering with Bandit Feedback
+  - [2018] (NeurIPS, indeg=1) Bounded-Loss Private Prediction Markets
+- 10 Most-Cited Corpus Papers:
+  - [2011] (NeurIPS, indeg=556) Improved Algorithms for Linear Stochastic Bandits
+  - [2016] (NeurIPS, indeg=540) Equality of Opportunity in Supervised Learning
+  - [2010] (JMLR, indeg=444) Near-optimal Regret Bounds for Reinforcement Learning
+  - [2011] (NeurIPS, indeg=201) An Empirical Evaluation of Thompson Sampling
+  - [2017] (NeurIPS, indeg=200) Counterfactual Fairness
+  - [2013] (ICML, indeg=193) Thompson Sampling for Contextual Bandits with Linear Payoffs
+  - [2018] (ICML, indeg=192) A Reductions Approach to Fair Classification
+  - [2024] (ICML, indeg=165) Model Alignment as Prospect Theoretic Optimization
+  - [2018] (ICML, indeg=154) Fairness Without Demographics in Repeated Loss Minimization
+  - [2014] (ICML, indeg=151) Taming the Monster: A Fast and Simple Algorithm for Contextual Bandits
+
+## Cluster C13 (`point / pose / estimation`)
+- Size: 23762 total | 9787 corpus | Median year (corpus): 2022.0
+- Top keywords (18): point, pose, estimation, reconstruction, cloud, object, shape, depth, monocular, human, scene, detection, tracking, surface, registration, multi-view, camera, single
+- Top venues (corpus): {'CVPR': 4132, 'ICCV': 1788, 'ECCV': 1756, 'AAAI': 835, 'NeurIPS': 780, 'ICLR': 299, 'ICML': 191, 'JMLR': 6}
+- 10 Nearest to Centroid:
+  - [2026] (CVPR, indeg=0) GGPT: Geometry Grounded Point Transformer
+  - [2018] (ECCV, indeg=12) Efficient Dense Point Cloud Object Reconstruction Using Deformation Vector Fields
+  - [2022] (CVPR, indeg=21) Coupled Iterative Refinement for 6D Multi-Object Pose Estimation
+  - [2025] (ICCV, indeg=0) HAMSt3R: Human-Aware Multi-View Stereo 3D Reconstruction
+  - [2022] (ECCV, indeg=4) DProST: Dynamic Projective Spatial Transformer Network for 6D Pose Estimation
+  - [2026] (AAAI, indeg=0) FoundationSLAM: Unleashing the Power of Depth Foundation Models for End-to-End Dense Visual SLAM
+  - [2026] (CVPR, indeg=0) AMB3R: Accurate Feed-forward Metric-scale 3D Reconstruction with Backend
+  - [2022] (CVPR, indeg=4) Uni6D: A Unified CNN Framework without Projection Breakdown for 6D Pose Estimation
+  - [2022] (ECCV, indeg=1) GeoRefine: Self-Supervised Online Depth Refinement for Accurate Dense Mapping
+  - [2025] (CVPR, indeg=39) MoGe: Unlocking Accurate Monocular Geometry Estimation for Open-Domain Images with Optimal Training…
+- 10 Random Corpus Papers:
+  - [2018] (ECCV, indeg=4) Simultaneous 3D Reconstruction for Water Surface and Underwater Scene
+  - [2021] (CVPR, indeg=57) On Self-Contact and Human Pose
+  - [2016] (ECCV, indeg=115) Multi-view 3D Models from Single Images with a Convolutional Network
+  - [2022] (ECCV, indeg=6) Learning Phase Mask for Privacy-Preserving Passive Depth Estimation
+  - [2024] (ECCV, indeg=9) WHAC: World-grounded Humans and Cameras
+  - [2023] (CVPR, indeg=1) DA Wand: Distortion-Aware Selection Using Neural Mesh Parameterization
+  - [2025] (AAAI, indeg=0) GSDiff: Synthesizing Vector Floorplans via Geometry-enhanced Structural Graph Generation
+  - [2011] (ICCV, indeg=7) Building large urban environments from unstructured point data
+  - [2016] (ECCV, indeg=1) Similarity Registration Problems for 2D/3D Ultrasound Calibration
+  - [2025] (CVPR, indeg=7) DEFOM-Stereo: Depth Foundation Model Based Stereo Matching
+- 10 Most-Cited Corpus Papers:
+  - [2017] (CVPR, indeg=2235) PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation
+  - [2012] (CVPR, indeg=1773) Are we ready for autonomous driving? The KITTI vision benchmark suite
+  - [2017] (NeurIPS, indeg=1691) PointNet++: Deep Hierarchical Feature Learning on Point Sets in a Metric Space
+  - [2016] (CVPR, indeg=1497) Structure-from-Motion Revisited
+  - [2017] (CVPR, indeg=1449) ScanNet: Richly-Annotated 3D Reconstructions of Indoor Scenes
+  - [2019] (CVPR, indeg=1308) DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation
+  - [2020] (CVPR, indeg=1287) nuScenes: A Multimodal Dataset for Autonomous Driving
+  - [2012] (ECCV, indeg=1128) Indoor Segmentation and Support Inference from RGBD Images
+  - [2019] (CVPR, indeg=1125) Occupancy Networks: Learning 3D Reconstruction in Function Space
+  - [2015] (CVPR, indeg=1042) 3D ShapeNets: A Deep Representation for Volumetric Shapes
+
+## Cluster C14 (`language / llms / large`)
+- Size: 31986 total | 9779 corpus | Median year (corpus): 2025.0
+- Top keywords (18): language, large, llms, text, generation, attention, fine-tuning, translation, knowledge, alignment, efficient, reasoning, speech, multimodal, preference, optimization, decoding, modeling
+- Top venues (corpus): {'AAAI': 2706, 'ICLR': 2464, 'NeurIPS': 2183, 'ICML': 2091, 'CVPR': 140, 'ECCV': 92, 'ICCV': 59, 'JMLR': 44}
+- 10 Nearest to Centroid:
+  - [2024] (ICLR, indeg=4) Supervised Knowledge Makes Large Language Models Better In-context Learners
+  - [2024] (ICLR, indeg=18) ARGS: Alignment as Reward-Guided Search
+  - [2024] (ICLR, indeg=272) Efficient Streaming Language Models with Attention Sinks
+  - [2026] (ICLR, indeg=0) ResT: Reshaping Token-Level Policy Gradients for Tool-Use Large Language Models
+  - [2023] (NeurIPS, indeg=4) Guiding Large Language Models via Directional Stimulus Prompting
+  - [2025] (ICLR, indeg=4) A Closer Look at Machine Unlearning for Large Language Models
+  - [2021] (ICLR, indeg=9) On Learning Universal Representations Across Languages
+  - [2025] (AAAI, indeg=0) Interweaving Memories of a Siamese Large Language Model
+  - [2025] (ICML, indeg=0) Improving Model Alignment Through Collective Intelligence of Open-Source Models
+  - [2025] (ICLR, indeg=9) Your Weak LLM is Secretly a Strong Teacher for Alignment
+- 10 Random Corpus Papers:
+  - [2018] (NeurIPS, indeg=5) Generative Neural Machine Translation
+  - [2018] (NeurIPS, indeg=55) Relational recurrent neural networks
+  - [2026] (ICML, indeg=0) Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment
+  - [2025] (ICLR, indeg=21) Correcting the Mythos of KL-Regularization: Direct Alignment without Overoptimization via Chi-Squar…
+  - [2024] (NeurIPS, indeg=3) VeLoRA: Memory Efficient Training using Rank-1 Sub-Token Projections
+  - [2024] (AAAI, indeg=0) Revitalizing Bahnaric Language through Neural Machine Translation: Challenges, Strategies, and Prom…
+  - [2026] (AAAI, indeg=0) SCIR: A Self-Correcting Iterative Refinement Framework for Enhanced Information Extraction Based on…
+  - [2019] (ICLR, indeg=4) Multilingual Neural Machine Translation With Soft Decoupled Encoding
+  - [2026] (ICML, indeg=0) Language Generation with Replay: A Learning-Theoretic View of Model Collapse
+  - [2025] (AAAI, indeg=0) LLM Agents Can Be Choice-Supportive Biased Evaluators: An Empirical Study
+- 10 Most-Cited Corpus Papers:
+  - [2017] (NeurIPS, indeg=11978) Attention is All you Need
+  - [2020] (NeurIPS, indeg=5238) Language Models are Few-Shot Learners
+  - [2020] (JMLR, indeg=2397) Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+  - [2022] (NeurIPS, indeg=2080) Training language models to follow instructions with human feedback
+  - [2022] (ICLR, indeg=2078) LoRA: Low-Rank Adaptation of Large Language Models
+  - [2015] (ICLR, indeg=1616) Neural Machine Translation by Jointly Learning to Align and Translate
+  - [2014] (NeurIPS, indeg=1253) Sequence to Sequence Learning with Neural Networks
+  - [2017] (ICLR, indeg=1184) Categorical Reparameterization with Gumbel-Softmax
+  - [2023] (NeurIPS, indeg=1039) Direct Preference Optimization: Your Language Model is Secretly a Reward Model
+  - [2023] (JMLR, indeg=969) PaLM: Scaling Language Modeling with Pathways
+
+## Cluster C15 (`visual / image / multimodal`)
+- Size: 13067 total | 7069 corpus | Median year (corpus): 2024.0
+- Top keywords (18): visual, vision-language, multimodal, image, large, reasoning, understanding, retrieval, question, captioning, answering, text, prompt, zero-shot, vision language, multi-modal, grounding, cross-modal
+- Top venues (corpus): {'CVPR': 1971, 'AAAI': 1128, 'NeurIPS': 1050, 'ICLR': 786, 'ICCV': 782, 'ECCV': 761, 'ICML': 585, 'JMLR': 6}
+- 10 Nearest to Centroid:
+  - [2023] (ICLR, indeg=2) Visually-Augmented Language Modeling
+  - [2025] (CVPR, indeg=2) Marten: Visual Question Answering with Mask Generation for Multi-modal Document Understanding
+  - [2022] (NeurIPS, indeg=55) Coarse-to-Fine Vision-Language Pre-training with Fusion in the Backbone
+  - [2025] (AAAI, indeg=0) Exploring the Better Multimodal Synergy Strategy for Vision-Language Models
+  - [2025] (CVPR, indeg=1) SmartCLIP: Modular Vision-language Alignment with Identification Guarantees
+  - [2021] (CVPR, indeg=85) Seeing Out of tHe bOx: End-to-End Pre-training for Vision-Language Representation Learning
+  - [2019] (NeurIPS, indeg=9) Aligning Visual Regions and Textual Concepts for Semantic-Grounded Image Representations
+  - [2024] (ICLR, indeg=0) COSA: Concatenated Sample Pretrained Vision-Language Foundation Model
+  - [2025] (ICCV, indeg=0) Interpretable Zero-Shot Learning with Locally-Aligned Vision-Language Model
+  - [2022] (ICLR, indeg=114) How Much Can CLIP Benefit Vision-and-Language Tasks?
+- 10 Random Corpus Papers:
+  - [2026] (ICML, indeg=0) Seeing is Understanding: Unlocking Causal Attention into Modality-Mutual Attention for Multimodal L…
+  - [2026] (CVPR, indeg=0) GeoTikzBridge: Advancing Multimodal Code Generation for Geometric Perception and Reasoning
+  - [2025] (AAAI, indeg=0) GCD: Advancing Vision-Language Models for Incremental Object Detection via Global Alignment and Cor…
+  - [2025] (CVPR, indeg=0) PACT: Pruning and Clustering-Based Token Reduction for Faster Visual Language Models
+  - [2021] (ICCV, indeg=9) Telling the What while Pointing to the Where: Multimodal Queries for Image Retrieval
+  - [2025] (NeurIPS, indeg=0) HMVLM: Human Motion-Vision-Language Model via MoE LoRA
+  - [2025] (AAAI, indeg=1) Attention-driven GUI Grounding: Leveraging Pretrained Multimodal Large Language Models without Fine…
+  - [2024] (NeurIPS, indeg=5) Instruction-Guided Visual Masking
+  - [2026] (ECCV, indeg=0) ARGENT: Adaptive Hierarchical Image-Text Representations
+  - [2025] (ICCV, indeg=0) Enhancing Mamba Decoder with Bidirectional Interaction in Multi-Task Dense Prediction
+- 10 Most-Cited Corpus Papers:
+  - [2021] (ICML, indeg=8407) Learning Transferable Visual Models From Natural Language Supervision
+  - [2023] (NeurIPS, indeg=1889) Visual Instruction Tuning
+  - [2023] (ICML, indeg=1669) BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Mod…
+  - [2017] (ICCV, indeg=1558) Grad-CAM: Visual Explanations From Deep Networks via Gradient-Based Localization
+  - [2022] (NeurIPS, indeg=1477) LAION-5B: An open large-scale dataset for training next generation image-text models
+  - [2021] (ICML, indeg=1331) Scaling Up Visual and Vision-Language Representation Learning With Noisy Text Supervision
+  - [2022] (NeurIPS, indeg=1242) Flamingo: a Visual Language Model for Few-Shot Learning
+  - [2022] (ICML, indeg=1241) BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Gener…
+  - [2015] (ICML, indeg=1135) Show, Attend and Tell: Neural Image Caption Generation with Visual Attention
+  - [2015] (ICCV, indeg=1078) VQA: Visual Question Answering
+
+## Cluster C16 (`generation / diffusion / image`)
+- Size: 14036 total | 7770 corpus | Median year (corpus): 2024.0
+- Top keywords (18): generation, diffusion, image, synthesis, editing, generative, style, video, latent, controllable, autoregressive, human, transfer, visual, face, scene, high-fidelity, guidance
+- Top venues (corpus): {'CVPR': 2447, 'ECCV': 1034, 'NeurIPS': 993, 'ICCV': 974, 'ICLR': 914, 'AAAI': 766, 'ICML': 635, 'JMLR': 7}
+- 10 Nearest to Centroid:
+  - [2026] (CVPR, indeg=0) MatPedia: A Universal Generative Foundation for High-Fidelity Material Synthesis
+  - [2024] (AAAI, indeg=2) Diverse and Stable 2D Diffusion Guided Text to 3D Generation with Noise Recalibration
+  - [2023] (ICML, indeg=118) Composer: Creative and Controllable Image Synthesis with Composable Conditions
+  - [2024] (ECCV, indeg=0) ST-LDM: A Universal Framework for Text-Grounded Object Generation in Real Images
+  - [2024] (CVPR, indeg=0) EfficientDreamer: High-Fidelity and Stable 3D Creation via Orthogonal-view Diffusion Priors
+  - [2024] (CVPR, indeg=12) LeftRefill: Filling Right Canvas based on Left Reference through Generalized Text-to-Image Diffusio…
+  - [2024] (CVPR, indeg=25) A Unified Approach for Text-and Image-Guided 4D Scene Generation
+  - [2025] (CVPR, indeg=0) Training-free Dense-Aligned Diffusion Guidance for Modular Conditional Image Synthesis
+  - [2024] (ECCV, indeg=2) ByteEdit: Boost, Comply and Accelerate Generative Image Editing
+  - [2024] (CVPR, indeg=20) GenTron: Diffusion Transformers for Image and Video Generation
+- 10 Random Corpus Papers:
+  - [2018] (CVPR, indeg=37) Modeling Facial Geometry Using Compositional VAEs
+  - [2025] (ICML, indeg=18) An analytic theory of creativity in convolutional diffusion models
+  - [2020] (AAAI, indeg=18) Distilling portable Generative Adversarial Networks for Image Translation
+  - [2022] (ECCV, indeg=43) Semantic-Aware Implicit Neural Audio-Driven Video Portrait Generation
+  - [2026] (ECCV, indeg=0) StoryBlender: Inter-Shot Consistent and Editable 3D Storyboard with Spatial-temporal Dynamics
+  - [2025] (NeurIPS, indeg=1) Diffusion Classifiers Understand Compositionality, but Conditions Apply
+  - [2026] (ICLR, indeg=0) Aligning Visual Foundation Encoders to Tokenizers for Diffusion Models
+  - [2026] (AAAI, indeg=0) StyleFM: Frequency Manipulation Empowered by Recursive Attention on Diffusion Models for Arbitrary …
+  - [2022] (CVPR, indeg=107) I M Avatar: Implicit Morphable Head Avatars from Videos
+  - [2017] (ICCV, indeg=53) Adversarial Inverse Graphics Networks: Learning 2D-to-3D Lifting and Image-to-Image Translation fro…
+- 10 Most-Cited Corpus Papers:
+  - [2022] (CVPR, indeg=5552) High-Resolution Image Synthesis with Latent Diffusion Models
+  - [2020] (NeurIPS, indeg=5294) Denoising Diffusion Probabilistic Models
+  - [2017] (NeurIPS, indeg=3544) GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium
+  - [2021] (ICLR, indeg=2807) Denoising Diffusion Implicit Models
+  - [2021] (NeurIPS, indeg=2455) Diffusion Models Beat GANs on Image Synthesis
+  - [2021] (ICLR, indeg=2437) Score-Based Generative Modeling through Stochastic Differential Equations
+  - [2019] (CVPR, indeg=2376) A Style-Based Generator Architecture for Generative Adversarial Networks
+  - [2022] (NeurIPS, indeg=2317) Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding
+  - [2017] (CVPR, indeg=2060) Image-to-Image Translation with Conditional Adversarial Networks
+  - [2023] (ICCV, indeg=1761) Adding Conditional Control to Text-to-Image Diffusion Models
+
+## Cluster C17 (`time / series / forecasting`)
+- Size: 20136 total | 4438 corpus | Median year (corpus): 2023.0
+- Top keywords (18): series, time, forecasting, dynamics, temporal, recurrent, modeling, multivariate, prediction, dynamical, latent, processes, diffusion, spiking, representation, equations, brain, foundation
+- Top venues (corpus): {'NeurIPS': 1349, 'AAAI': 1024, 'ICML': 867, 'ICLR': 781, 'CVPR': 144, 'ECCV': 111, 'JMLR': 105, 'ICCV': 57}
+- 10 Nearest to Centroid:
+  - [2023] (NeurIPS, indeg=12) ContiFormer: Continuous-Time Transformer for Irregular Time Series Modeling
+  - [2025] (ICML, indeg=0) Slimming the Fat-Tail: Morphing-Flow for Adaptive Time Series Modeling
+  - [2023] (ICLR, indeg=5) Koopman Neural Operator Forecaster for Time-series with Temporal Distributional Shifts
+  - [2026] (ICML, indeg=0) PESD-TSF: A Period-Aware and Explicit Structured Decomposition Framework for Long-Term Time Series …
+  - [2026] (ICML, indeg=0) From Observations to States: Latent Time Series Forecasting
+  - [2025] (ICLR, indeg=1) KooNPro: A Variance-Aware Koopman Probabilistic Model Enhanced by Neural Process for Time Series Fo…
+  - [2021] (AAAI, indeg=0) Synergetic Learning of Heterogeneous Temporal Sequences for Multi-Horizon Probabilistic Forecasting
+  - [2023] (NeurIPS, indeg=0) Neural Lad: A Neural Latent Dynamics Framework for Times Series Modeling
+  - [2025] (NeurIPS, indeg=0) Adaptive Time Encoding for Irregular Multivariate Time-Series Classification
+  - [2025] (ICML, indeg=0) LETS Forecast: Learning Embedology for Time Series Forecasting
+- 10 Random Corpus Papers:
+  - [2023] (ICML, indeg=44) ClimaX: A foundation model for weather and climate
+  - [2018] (AAAI, indeg=0) Non-Parametric Outliers Detection in Multiple Time Series A Case Study: Power Grid Data Analysis
+  - [2026] (AAAI, indeg=0) Invariant Feature Learning for Counterfactual Watch-time Prediction in Video Recommendation
+  - [2019] (NeurIPS, indeg=4) Learning low-dimensional state embeddings and metastable clusters from time series data
+  - [2018] (ICLR, indeg=45) Parallelizing Linear Recurrent Neural Nets Over Sequence Length
+  - [2025] (ICLR, indeg=0) CoMRes: Semi-Supervised Time Series Forecasting Utilizing Consensus Promotion of Multi-Resolution
+  - [2022] (NeurIPS, indeg=9) Toward a realistic model of speech processing in the brain with self-supervised learning
+  - [2022] (ICLR, indeg=2) Neural Spectral Marked Point Processes
+  - [2026] (ICML, indeg=0) Adaptive Time Series Reasoning via Segment Selection
+  - [2019] (NeurIPS, indeg=3) Direct Estimation of Differential Functional Graphical Models
+- 10 Most-Cited Corpus Papers:
+  - [2018] (NeurIPS, indeg=1012) Neural Ordinary Differential Equations
+  - [2020] (ICML, indeg=496) Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention
+  - [2015] (NeurIPS, indeg=476) Convolutional LSTM Network: A Machine Learning Approach for Precipitation Nowcasting
+  - [2022] (ICLR, indeg=470) Efficiently Modeling Long Sequences with Structured State Spaces
+  - [2015] (NeurIPS, indeg=429) Learning Structured Output Representation using Deep Conditional Generative Models
+  - [2021] (AAAI, indeg=283) Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting
+  - [2017] (NeurIPS, indeg=273) Masked Autoregressive Flow for Density Estimation
+  - [2021] (NeurIPS, indeg=228) Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting
+  - [2015] (NeurIPS, indeg=223) A Recurrent Latent Variable Model for Sequential Data
+  - [2023] (ICLR, indeg=218) A Time Series is Worth 64 Words: Long-term Forecasting with Transformers
+
+## Cluster C18 (`optimization / gradient / convergence`)
+- Size: 17595 total | 4668 corpus | Median year (corpus): 2022.0
+- Top keywords (18): optimization, stochastic, gradient, convergence, descent, convex, optimal, distributed, problems, linear, bounds, submodular, sgd, accelerated, online, complexity, decentralized, bilevel
+- Top venues (corpus): {'NeurIPS': 1751, 'ICML': 1372, 'AAAI': 583, 'JMLR': 461, 'ICLR': 420, 'CVPR': 42, 'ECCV': 26, 'ICCV': 13}
+- 10 Nearest to Centroid:
+  - [2025] (ICML, indeg=0) Stochastic Smoothed Primal-Dual Algorithms for Nonconvex Optimization with Linear Inequality Constr…
+  - [2023] (ICLR, indeg=5) SGDA with shuffling: faster convergence for nonconvex-PŁ minimax optimization
+  - [2023] (NeurIPS, indeg=0) Optimal Extragradient-Based Algorithms for Stochastic Variational Inequalities with Separable Struc…
+  - [2022] (NeurIPS, indeg=22) Gradient-Free Methods for Deterministic and Stochastic Nonsmooth Nonconvex Optimization
+  - [2023] (ICLR, indeg=8) Solving stochastic weak Minty variational inequalities without increasing batch size
+  - [2022] (JMLR, indeg=3) Simple and Optimal Stochastic Gradient Methods for Nonsmooth Nonconvex Optimization
+  - [2020] (ICML, indeg=5) Lower Complexity Bounds for Finite-Sum Convex-Concave Minimax Optimization Problems
+  - [2022] (ICML, indeg=2) UnderGrad: A Universal Black-Box Optimization Method with Almost Dimension-Free Convergence Rate Gu…
+  - [2016] (JMLR, indeg=4) Linear Convergence of Randomized Feasible Descent Methods Under the Weak Strong Convexity Assumption
+  - [2023] (NeurIPS, indeg=9) Single-Call Stochastic Extragradient Methods for Structured Non-monotone Variational Inequalities: …
+- 10 Random Corpus Papers:
+  - [2020] (NeurIPS, indeg=17) Robust Sub-Gaussian Principal Component Analysis and Width-Independent Schatten Packing
+  - [2019] (NeurIPS, indeg=16) Complexity of Highly Parallel Non-Smooth Convex Optimization
+  - [2025] (NeurIPS, indeg=0) Deep Legendre Transform
+  - [2023] (AAAI, indeg=0) LIMIP: Lifelong Learning to Solve Mixed Integer Programs
+  - [2025] (ICLR, indeg=1) Learning Neural Networks with Distribution Shift: Efficiently Certifiable Guarantees
+  - [2021] (ICLR, indeg=4) Linear Convergent Decentralized Optimization with Compression
+  - [2023] (AAAI, indeg=0) Adaptive Constraint Partition based Optimization Framework for Large-scale Integer Linear Programmi…
+  - [2026] (ICML, indeg=0) Local Constrained Bayesian Optimization
+  - [2020] (NeurIPS, indeg=1) Provably Efficient Neural GTD for Off-Policy Learning
+  - [2025] (AAAI, indeg=0) DualOpt: A Dual Divide-and-Optimize Algorithm for the Large-scale Traveling Salesman Problem
+- 10 Most-Cited Corpus Papers:
+  - [2011] (JMLR, indeg=1008) Adaptive Subgradient Methods for Online Learning and Stochastic Optimization
+  - [2013] (NeurIPS, indeg=540) Accelerating Stochastic Gradient Descent using Predictive Variance Reduction
+  - [2020] (ICML, indeg=430) SCAFFOLD: Stochastic Controlled Averaging for Federated Learning
+  - [2018] (ICML, indeg=386) Which Training Methods for GANs do actually Converge?
+  - [2014] (NeurIPS, indeg=349) SAGA: A Fast Incremental Gradient Method With Support for Non-Strongly Convex Composite Objectives
+  - [2016] (ICML, indeg=321) Train faster, generalize better: Stability of stochastic gradient descent
+  - [2019] (NeurIPS, indeg=265) Meta-Learning with Implicit Gradients
+  - [2020] (ICLR, indeg=241) On the Convergence of FedAvg on Non-IID Data
+  - [2016] (NeurIPS, indeg=240) Stein Variational Gradient Descent: A General Purpose Bayesian Inference Algorithm
+  - [2013] (ICML, indeg=240) Revisiting Frank-Wolfe: Projection-Free Sparse Convex Optimization
+
+## Cluster C19 (`domain / label / samples`)
+- Size: 13616 total | 7628 corpus | Median year (corpus): 2023.0
+- Top keywords (18): domain, adaptation, federated, label, distillation, classification, semi-supervised, few-shot, generalization, knowledge, active, continual, contrastive, unsupervised, transfer, noisy, distribution, feature
+- Top venues (corpus): {'NeurIPS': 1603, 'AAAI': 1584, 'ICML': 1199, 'CVPR': 1149, 'ICLR': 976, 'ICCV': 511, 'ECCV': 505, 'JMLR': 101}
+- 10 Nearest to Centroid:
+  - [2022] (ICLR, indeg=6) Federated Learning from Only Unlabeled Data with Class-Conditional-Sharing Clients
+  - [2023] (ICLR, indeg=1) Partial Label Unsupervised Domain Adaptation with Class-Prototype Alignment
+  - [2016] (AAAI, indeg=1) Active Learning with Cross-Class Knowledge Transfer
+  - [2022] (ICML, indeg=2) Federated Learning with Positive and Unlabeled Data
+  - [2020] (AAAI, indeg=8) Dual Relation Semi-Supervised Multi-Label Learning
+  - [2021] (ICCV, indeg=17) Iterative label cleaning for transductive and semi-supervised few-shot learning
+  - [2022] (AAAI, indeg=10) Denoised Maximum Classifier Discrepancy for Source-Free Unsupervised Domain Adaptation
+  - [2024] (AAAI, indeg=4) Entropic Open-set Active Learning
+  - [2022] (CVPR, indeg=22) Class-Aware Contrastive Semi-Supervised Learning
+  - [2017] (AAAI, indeg=2) Active Learning with Cross-Class Similarity Transfer
+- 10 Random Corpus Papers:
+  - [2021] (NeurIPS, indeg=0) Efficient Generalization with Distributionally Robust Learning
+  - [2024] (ICML, indeg=3) Winner-takes-all learners are geometry-aware conditional density estimators
+  - [2021] (ICCV, indeg=6) TkML-AP: Adversarial Attacks to Top-k Multi-Label Learning
+  - [2024] (ICML, indeg=2) Connect Later: Improving Fine-tuning for Robustness with Targeted Augmentations
+  - [2022] (NeurIPS, indeg=11) What Makes a "Good" Data Augmentation in Knowledge Distillation - A Statistical Perspective
+  - [2021] (ICML, indeg=14) Asymmetric Loss Functions for Learning with Noisy Labels
+  - [2021] (ICML, indeg=180) Just Train Twice: Improving Group Robustness without Training Group Information
+  - [2025] (ICML, indeg=2) Conformity Score Averaging for Classification
+  - [2023] (NeurIPS, indeg=0) Conformal Drug Property Prediction with Density Estimation under Covariate Shift
+  - [2023] (NeurIPS, indeg=21) Learning to Augment Distributions for Out-of-Distribution Detection
+- 10 Most-Cited Corpus Papers:
+  - [2017] (ICML, indeg=1992) Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks
+  - [2017] (NeurIPS, indeg=1261) Prototypical Networks for Few-shot Learning
+  - [2015] (ICML, indeg=885) Unsupervised Domain Adaptation by Backpropagation
+  - [2017] (CVPR, indeg=793) Adversarial Discriminative Domain Adaptation
+  - [2020] (NeurIPS, indeg=773) FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence
+  - [2017] (CVPR, indeg=763) iCaRL: Incremental Classifier and Representation Learning
+  - [2017] (ICLR, indeg=696) Optimization as a Model for Few-Shot Learning
+  - [2017] (NeurIPS, indeg=659) Mean teachers are better role models: Weight-averaged consistency targets improve semi-supervised d…
+  - [2019] (ICCV, indeg=610) Moment Matching for Multi-Source Domain Adaptation
+  - [2019] (NeurIPS, indeg=564) MixMatch: A Holistic Approach to Semi-Supervised Learning
