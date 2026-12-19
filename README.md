@@ -224,9 +224,23 @@ Key paired comparisons (`Δ = F3 - baseline`, Holm-adjusted within tier):
 - **`S_seminal_cohort` matches strong citation baselines** on Tier 1 (`Δ vs indeg = -0.52 pct-pts`, `p_Holm = 1`; `Δ vs pagerank = +0.21`, `p_Holm = 1`) and Tier 3 (`Δ vs indeg = +0.001 AUC`, `p_Holm = 1`; `Δ vs pagerank = -0.001 AUC`, `p_Holm = 1`; ITT `Δ = -0.002` / `-0.004`), while modestly trailing `indeg` on Tier 2 (`Δ = -1.94 pct-pts`, `p_Holm = 0.034`).
 - **`S_seminal` and `S_window` trail `indeg`/`pagerank`** significantly on Tier 3 (`Δ ≈ -0.014` to `-0.019 AUC`, `p_Holm = 0.007`), and `S_window` loses substantial ground on Tier 1 ToT papers (`Δ = -9.93` vs `indeg`, `-3.70` vs `indeg_W`).
 
-### 4.2 Key Takeaways & Known Limitations
+### 4.2 Blind Manual / LLM-as-Judge Edge Audit (`n = 210`)
+
+A genuinely blind audit (conducted via **LLM-as-judge** with zero access to `edge_audit_key.csv` prior to freezing `f3_final/edge_audit_sample_filled.csv`; spot-checking a human subset is recommended if inter-annotator Cohen's kappa is desired) yields the following per-tier distributions:
+
+| Tier | Total | Unsure | Decided | `uses` | `extends` | `compare` | `background` | Positive Rate (`uses + extends`) [95% Wilson CI] | Non-Background (`uses + extends + compare`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| **`strong`** | `70` | `0` | `70` | `5` (`7.1%`) | **`9` (`12.9%`)** | **`44` (`62.9%`)** | `12` (`17.1%`) | **`20.0%`** `[12.3%, 30.8%]` | **`82.9%`** |
+| **`mid`** | `70` | `0` | `70` | `6` (`8.6%`) | `5` (`7.1%`) | `26` (`37.1%`) | `33` (`47.1%`) | `15.7%` `[9.0%, 26.0%]` | `52.9%` |
+| **`weak`** | `70` | `2` | `68` | `7` (`10.3%`) | **`0` (`0.0%`)** | `10` (`14.7%`) | `51` (`75.0%`) | `10.3%` `[5.1%, 19.8%]` | `25.0%` |
+
+Two-sided Fisher's exact tests (`f3_final/audit_results.json`):
+- **Primary (`uses + extends` vs. `compare + background`)**: `strong vs weak` OR = `2.18`, `p = 0.155`; `strong vs mid` OR = `1.34`, `p = 0.660`; `mid vs weak` OR = `1.62`, `p = 0.450` (consistent monotonic trend, not statistically significant at `α = 0.05` with `n = 70`/tier).
+- **Exploratory sub-label insight**: `extends` drops sharply from `12.9%` (`strong`) → `7.1%` (`mid`) → `0.0%` (`weak`, `p = 0.003`), and `non-background` rises from `25.0%` (`weak`) → `52.9%` (`mid`) → `82.9%` (`strong`, OR = `14.5`, `p = 6.3e-12`). However, `s1`/`s2` heavily capture **same-task methodological siblings** (`compare` = `62.9%` of `strong`), whereas cross-domain utility tools (`uses`, e.g., *Adam, ResNet, CLIP, CIDEr*) often exhibit lower topical/coupling overlap and fall into `mid`/`weak`.
+
+### 4.3 Key Takeaways & Known Limitations
 - **Complementary yet competing signals**: `A_authority` and `F_foundation` are only moderately correlated (`Spearman = 0.562`), but inside `F_foundation`, `breadth_disp` is negatively correlated with `desc_core` (`-0.237`) and uncorrelated with `indeg` (`-0.011`). Equal weighting dilutes narrow/specialist Best Paper winners compared to raw citation volume.
 - **Cohort normalization works**: `S_seminal_cohort` eliminates global age bias (`rho(year) = +0.001`), surfaces `289` `cohort_star` papers obscured by raw citation counts, and outperforms `S_seminal` on Tier 3 by `+0.018 AUC`. However, discrete ties in `longevity` cap recent years' maximum average-rank percentiles when `S_seminal_cohort` is sorted globally.
 - **Fixed-window citation inflation**: Rapid ML/AI publication growth causes `S_window` to favor newer papers (`rho(year) = +0.108`; Top-100 median year `2018`, only `1%` pre-2015), penalizing 2010–2016 Test-of-Time classics.
 - **Signal coverage & lexical bottleneck**: `outside_papers` lack outgoing reference lists, leaving `s2` unavailable on `52.9%` of `G_flow` edges and `44.24%` of edges with `< 2` signals. The `len >= 6` unigram filter in `s3` excludes iconic 3–5 character acronyms (e.g., *GAN, VAE, Adam, BERT, GPT, CLIP, NeRF, YOLO, GCN, ViT, SAM, LoRA, PPO*), contributing to `s3` being positive on only `1.7%` of all `G_flow` edges.
-- **Pending manual validations**: Final human cluster names (`final_name`), the 210-edge blind audit (`edge_audit_sample.csv`), cluster naming accuracy (`cluster_naming_validation.csv`), and manual gold match checks (`gold_match_verification_sample.csv`) remain to be completed and scored.
+- **Validation status**: All 20 cluster `final_name` labels (`f3_final/f3_clusters.csv`), the 120/120 gold match verification sample (`gold_match_verification_sample.csv`), and the 210-edge blind LLM-as-judge audit (`edge_audit_sample_filled.csv` -> `audit_results.json`) are populated. Optional human follow-ups include spot-checking a subset of the 210 edges for Cohen's kappa and scoring `cluster_naming_validation.csv`.

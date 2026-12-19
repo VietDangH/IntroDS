@@ -29,6 +29,8 @@ breadth_nclusters 43484   5.4598   5.0000   10.0000   18.0000    20.0000   -0.12
  S_seminal_cohort 43484   0.5028   0.4922    0.7747    0.9155     0.9940    0.0014
          S_window 21972   0.5000   0.4962    0.7684    0.9002     0.9454    0.1083
 
+> **Note (cached snapshot warning):** Prior to the fix in `scripts/export_report_tables.py`, the `*_W` rows (`indeg_W`, `strong_indeg_W`, `longevity_W`, `breadth_W`, `desc_core_W`, `n=43484`) were computed over the global eligible pool including 2021–2023 papers with incomplete 5-year windows. Do **not** cite `rho_year` from those five cached rows (e.g., `longevity_W = -0.6078`). Only `S_window` (`n=21972`, `rho_year = +0.1083`) is evaluated on the valid window-eligible pool.
+
 ## Spearman Matrix (7 Core Metrics)
                indeg  pagerank  hits_auth   kcore  breadth_disp  longevity  desc_core
 indeg         1.0000    0.9335     0.8131  0.5384       -0.0113     0.4746     0.6505

@@ -48,17 +48,19 @@ def export_tables(scores_path, clusters_path, out_dir, make_plots=False):
         "S_seminal_cohort",
         "S_window",
     ]
-    yr_elig = pd.to_numeric(df.loc[elig, "year"], errors="coerce").to_numpy()
+    window_cols = {"indeg_W", "strong_indeg_W", "longevity_W", "breadth_W", "desc_core_W", "S_window"}
     mrows = []
     for col in metric_cols:
         if col not in df.columns:
             continue
-        vals = pd.to_numeric(df.loc[elig, col], errors="coerce").to_numpy()
+        mask_col = elig_w if col in window_cols else elig
+        yr_col = pd.to_numeric(df.loc[mask_col, "year"], errors="coerce").to_numpy()
+        vals = pd.to_numeric(df.loc[mask_col, col], errors="coerce").to_numpy()
         ok = np.isfinite(vals)
         v = vals[ok]
         if len(v) == 0:
             continue
-        rho_yr = float(spearmanr(yr_elig[ok], v)[0]) if np.isfinite(yr_elig[ok]).sum() > 3 else np.nan
+        rho_yr = float(spearmanr(yr_col[ok], v)[0]) if np.isfinite(yr_col[ok]).sum() > 3 else np.nan
         q = np.percentile(v, [50, 90, 99])
         mrows.append(
             {
