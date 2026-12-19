@@ -1,0 +1,75 @@
+{
+  "n_rows": 210,
+  "strata": {
+    "strong": {
+      "n_total": 70,
+      "n_unsure": 0,
+      "n_decided": 70,
+      "n_pos": 14,
+      "n_neg": 56,
+      "pos_rate": 0.2,
+      "wilson_ci95": [
+        0.12304739248362952,
+        0.30816644496253065
+      ],
+      "label_counts": {
+        "compare": 44,
+        "background": 12,
+        "extends": 9,
+        "uses": 5
+      }
+    },
+    "mid": {
+      "n_total": 70,
+      "n_unsure": 0,
+      "n_decided": 70,
+      "n_pos": 11,
+      "n_neg": 59,
+      "pos_rate": 0.15714285714285714,
+      "wilson_ci95": [
+        0.09007620559861788,
+        0.2598824657684222
+      ],
+      "label_counts": {
+        "background": 33,
+        "compare": 26,
+        "uses": 6,
+        "extends": 5
+      }
+    },
+    "weak": {
+      "n_total": 70,
+      "n_unsure": 2,
+      "n_decided": 68,
+      "n_pos": 7,
+      "n_neg": 61,
+      "pos_rate": 0.10294117647058823,
+      "wilson_ci95": [
+        0.05076577178992908,
+        0.19757911309365633
+      ],
+      "label_counts": {
+        "background": 51,
+        "compare": 10,
+        "uses": 7,
+        "unsure": 2
+      }
+    }
+  },
+  "fisher_tests": {
+    "strong_vs_weak": {
+      "odds_ratio": 2.1785714285714284,
+      "p_value": 0.1549534115815828
+    },
+    "strong_vs_mid": {
+      "odds_ratio": 1.3409090909090908,
+      "p_value": 0.6596050745872319
+    },
+    "mid_vs_weak": {
+      "odds_ratio": 1.6246973365617434,
+      "p_value": 0.4501001429804453
+    }
+  },
+  "cohen_kappa": null,
+  "note": "Unweighted overall Precision/Recall/F1 omitted intentionally because sampling is stratified equally (strong/mid/weak)."
+}
