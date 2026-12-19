@@ -1,6 +1,13 @@
-numpy>=1.23
-pandas>=2.0
-scipy>=1.10
-scikit-learn>=1.3
+# Core dependencies for F3 (Explainable Foundational Paper Ranking)
+# Tested with Python 3.11 / 3.12
+numpy>=1.23,<3
+pandas>=2.0,<3
+scipy>=1.10,<2
+scikit-learn>=1.3,<2
+
+# Pretrained scientific document embeddings (default backend: allenai-specter)
+# Optional only if running with --embed_backend tfidf or reusing --cluster_state / --recluster_from
 sentence-transformers>=2.2
-matplotlib>=3.7
+
+# Optional: figure generation via scripts/export_report_tables.py --plots
+matplotlib>=3.7,<4
