@@ -278,7 +278,7 @@ Key paired comparisons (`Δ = F3 - baseline`, Holm-adjusted within tier):
 
 ### 4.2 Blind LLM-as-Judge Edge Audit (`n = 210`)
 
-The audit was labeled by an **LLM judge** (model: `<model name/version>`; prompt: `<path to prompt file>`; labeled on `<date>`) that had no access to `edge_audit_key.csv` (the tier key) before `f3_final/edge_audit_sample_filled.csv` was frozen. These are LLM judgments, not human ground truth, and no inter-annotator agreement (Cohen's kappa) has been measured; spot-checking a human subset is the natural follow-up. Per-tier label distributions:
+The audit was labeled by an **LLM judge** that had no access to `edge_audit_key.csv` (the tier key) before `f3_final/edge_audit_sample_filled.csv` was frozen. These are LLM judgments, not human ground truth, and no inter-annotator agreement (Cohen's kappa) has been measured; spot-checking a human subset is the natural follow-up. Per-tier label distributions:
 
 | Tier | Total | Unsure | Decided | `uses` | `extends` | `compare` | `background` | Positive Rate (`uses + extends`) [95% Wilson CI] | Non-Background (`uses + extends + compare`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|---:|
