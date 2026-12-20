@@ -37,6 +37,14 @@ Combined graph universe: **408,596 nodes** (`130,855` corpus + `277,741` outside
 - Reduce to **128 dimensions via PCA**, apply **L2 normalization**, and fit **KMeans (`k = 20`, `seed = 42`) exclusively on in-corpus papers with abstract length ≥ 50 characters (`128,797` papers)**.
 - Assign the remaining `263,506` nodes that have usable text (`2,058` title-only corpus papers + `261,448` outside nodes) to their nearest centroid. The other `16,293` outside nodes have text shorter than 10 characters, get no embedding, and receive no cluster (`cluster = -1`).
 - Run quality (2025 snapshot): corpus-only cosine silhouette = `0.0989` (overall = `0.0818`), 5-seed corpus ARI mean = `0.8774` (min = `0.7454`).
+- k-sensitivity (`scripts/analyze_clusters.py`, `f3_final/cluster_analysis/k_sensitivity.json`): compared k = 20 and k = 40 on the corpus-only fit.
+
+  | k | Silhouette (corpus) | Davies–Bouldin | Cohort coverage (`year × cluster`) | `year_only` fallback | cohort `rho(year)` |
+  |---:|---:|---:|---:|---:|---:|
+  | 20 | `0.0965` | `3.06` | `97.8%` (`42,513`) | `971` | `≈ 0` |
+  | 40 | `0.0913` | `2.95` | `95.1%` (`41,374`) | `2,110` | `-0.007` |
+
+Both settings give similar cluster quality, but k = 40 leaves more papers in cohorts smaller than `min_cohort = 30`, so more of them fall back to `year_only`. We therefore keep k = 20. This sensitivity run is a separate execution, so its k = 20 row differs slightly from the final-run numbers reported above (silhouette `0.0989`, coverage `98.3%`, `758` `year_only` papers); the final-run numbers are the ones used for all scores and evaluation tables in this README.
 
 #### Step B — Three-Signal Edge Triangulation on `G_flow`
 For each directed edge `cited -> citing` in `G_flow`, three complementary inheritance signals are evaluated:
