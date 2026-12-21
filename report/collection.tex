@@ -1,20 +1,57 @@
 \chapter{Data preparation}
-\section{Building a collection of papers and their references}
-We began with the publication lists of seven conferences (NeurIPS, ICML, ICLR, AAAI, CVPR, ICCV and ECCV) and one journal (JMLR). We obtained these lists from Paper Copilot, DBLP, JMLR and the Computer Vision Foundation. They contain 130,855 papers published from 2010 through part of 2026. We call these papers our \emph{core collection}. Each task starts from this collection and applies its own rules for including papers.
+\section{Collecting papers and their references}
+Our \emph{core collection} contains 130,855 papers from seven conferences and the \emph{Journal of Machine Learning Research} (JMLR). We obtained the publication lists from Paper Copilot, DBLP, the Computer Vision Foundation and the journal's website. We then used paper identifiers to retrieve titles, abstracts and reference lists, mainly from Semantic Scholar and OpenAlex. Table~\ref{tab:venues} summarizes the coverage for each venue.
 
-We used paper identifiers to attach the titles, abstracts, years and bibliographies, mainly from Semantic Scholar and OpenAlex. Each entry in a bibliography tells us which earlier paper the authors cited. We counted an earlier paper once per bibliography and excluded links from a paper to itself. We lack abstracts for 1,856 papers and have empty bibliographies for 14,454. We can still tell when another paper cites one of them.
+\tableblock{tab:venues}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+\textbf{Venue} & \textbf{Years} & \textbf{Papers} & \shortstack[r]{\textbf{With an}\\\textbf{abstract}} & \shortstack[r]{\textbf{With}\\\textbf{references}} & \shortstack[r]{\textbf{Median}\\\textbf{references}}\\
+\midrule
+NeurIPS & 2010--2025 & 27,000 & 26,979 & 22,133 & 47\\
+ICML    & 2010--2026 & 19,473 & 19,431 & 16,483 & 44\\
+ICLR    & 2013--2026 & 15,427 & 15,426 & 12,794 & 50\\
+CVPR    & 2010--2026 & 22,753 & 22,753 & 22,193 & 51\\
+ICCV    & 2011--2025 &  9,487 &  9,485 &  9,445 & 51\\
+ECCV    & 2010--2026 &  9,895 &  8,111 &  9,851 & 47\\
+AAAI    & 2010--2026 & 23,372 & 23,368 & 20,653 & 32\\
+JMLR    & 2010--2026 &  3,448 &  3,446 &  2,849 & 45\\
+\midrule
+\textbf{All venues} & 2010--2026 & \textbf{130,855} & \textbf{128,999} & \textbf{116,401} & \textbf{45}\\
+\bottomrule
+\end{tabular*}}{Core papers by venue. ICCV and ECCV alternate years. The 2026 lists are incomplete. The last column gives the median number of references per paper among papers with at least one recorded reference.}
 
-\plate[.89]{corpus}{Citations between papers in the core collection. Rows describe the papers that made the citations. Columns describe the papers they cited. \textbf{a)} Papers grouped by year. \textbf{b)} Papers grouped by venue. A darker cell means a larger share of the row's citations. A black square marks the largest share. \textbf{c,d)} The percentages in the two outlined rows.}{fig:corpus}
+\FloatBarrier
+We found abstracts for 98.6\% of core papers and at least one reference for 89.0\%. These gaps affect the tasks differently. Of the 1,856 papers without an abstract, 1,784 appeared at ECCV. A text search can find these papers only by their titles. For the 14,454 papers with empty reference lists, we can count citations they receive but cannot follow their references to earlier work.
 
-\sublead{How the year affects a citation count.} The bibliographies contain 5,519,091 citations. Both papers belong to the core collection for 2,474,686 of these citations. Figure~\ref{fig:corpus} shows where those citations go. To compare years with different publication volumes, we divide each entry by its row total. For example, papers published in 2025 made 444,154 citations to core papers. Of these, 95,662 went to papers from 2024. This gives the peak of $95{,}662/444{,}154=21.5\%$ in panel c.
+\sublead{From reference lists to citations.} We counted each source once per reference list and excluded citations from a paper to itself. This gave us 5,519,091 citations. Table~\ref{tab:destinations} groups them by the papers they point to. If three core papers cite the same source, we count one cited paper and three citations.
 
-\sublead{How the choice of venues affects a citation count.} Among citations to core papers, 41.5\% of those from CVPR, 42.4\% of those from ICCV and 41.6\% of those from ECCV went to CVPR papers. All three are computer vision conferences. Leaving out one of them would remove a substantial source of citations to work in that field. Our counts describe influence within the collection.
+\tableblock{tab:destinations}{
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\textbf{Group} & \textbf{Papers} & \textbf{Cited papers} & \textbf{Citations} & \textbf{Share}\\
+\midrule
+Core papers                  & 130,855 &  99,123 & 2,474,686 & 44.84\%\\
+Outside, cited at least twice & 277,741 & 277,741 & 2,686,964 & 48.68\%\\
+Outside, cited once           & 357,441 & 357,441 &   357,441 &  6.48\%\\
+\midrule
+\textbf{Total} & \textbf{766,037} & \textbf{734,305} & \textbf{5,519,091} & \textbf{100.00\%}\\
+\bottomrule
+\end{tabular*}}{Citations from core papers. We call a source an \emph{outside paper} if it does not appear on our publication lists. The last column gives each group's share of all citations.}
+
+\FloatBarrier
+Of the 130,855 core papers, 99,123 received citations from other core papers. The remaining 31,732 may still have citations from outside the collection.
+
+\plate[.89]{corpus}{Rows represent citing papers and columns represent cited papers, grouped by \textbf{a)} year and \textbf{b)} venue. Darker cells show larger shares. A square marks each row's largest share. Panels \textbf{c)} and \textbf{d)} show the shares in the two outlined rows.}{fig:corpus}
+
+\sublead{Comparing years.} Figure~\ref{fig:corpus} shows the 2,474,686 citations between core papers. Some years have many more papers than others. To compare their citation patterns, we divide the count in each cell by the total for its row. For example, papers published in 2025 made 444,154 citations to core papers. Of these, 95,662 went to papers from 2024. This gives the peak of $95{,}662/444{,}154=21.5\%$ in panel c.
+
+\sublead{Comparing venues.} The outlined row in panel b shows where CVPR papers direct their citations within the collection. They give 41.5\% to other CVPR papers. ICCV and ECCV give similar shares to CVPR (42.4\% and 41.6\%). Leaving out either conference would remove many citations to CVPR papers.
 
 \FloatBarrier
 \section{Expanding the search for draft references}
-For draft recommendations (Task~2), we expand the collection to include sources published outside the eight venues. Consider the 39 references in \emph{Attention Is All You Need}. Of those, 17 appeared in the eight venues, including \emph{Sequence to Sequence Learning with Neural Networks}. The other 22 appeared elsewhere. Even if a search of the core collection found all 17, it would recover only $17/39=43.6\%$ of this bibliography.
+More than half of all citations (55.16\%) point outside the core collection (\tab{destinations}). For draft recommendations (Task~2), we therefore expand the search to include outside papers. Consider the 39 references in \emph{Attention Is All You Need}. Of those, 17 belong to the core collection, including \emph{Sequence to Sequence Learning with Neural Networks}. Even if a search of the core collection found all 17, it would recover only $17/39=43.6\%$ of this bibliography.
 
-The $5{,}519{,}091-2{,}474{,}686=3{,}044{,}405$ citations outside the core collection point to 635,182 different papers. We had records for all 277,741 papers cited at least twice. Of these, 260,217 had a usable year, an identifier and enough text to search. We can suggest these papers as references. Only core papers have bibliographies in our data, so we cannot follow an outside paper's own references.
+The 3,044,405 citations outside the core collection point to 635,182 different papers. We collected metadata for the 277,741 cited by at least two core papers. Of these, 260,217 had a usable year, an identifier and enough text to search. We can suggest these papers as references. Only core papers have bibliographies in our data, so we cannot follow an outside paper's own references.
 
 \plate[.91]{editions}{Two versions of the same paper. \textbf{a)} The 2019 and 2020 versions have the same title and abstract. Only the 2020 version cites C. \textbf{b)} We keep the earlier identifier. D's two citations now point to the same paper, so we count them once. \textbf{c)} The year on each link tells us when a search can first use it.}{fig:editions}
 
