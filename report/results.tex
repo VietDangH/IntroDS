@@ -1,47 +1,63 @@
-\chapter{Results}
+\chapter{Results}\label{chap:results}
 \section{Ranking papers by influence}
-For Task~1, we used Test-of-Time awards to assess how well each ranking identifies lasting contributions. We matched 47 winners to papers in the collection by title, venue and year. One did not meet the conditions in \tab{eligible}. This left 46 winners among the 43,408 papers we ranked.
+We used Test-of-Time awards to check which ranking brings papers with lasting influence to the top. We matched 47 award winners to core papers by identifier. One had fewer than five citations by the end of 2025. This left 46 winners among the 43,484 eligible papers.
 
-\sublead{Citation count and PageRank.} We sorted the 43,408 papers once by citation count and once by PageRank. We then marked the same 46 winners on both lists and counted how many a reader would find by stopping at the same position on each list.
+\sublead{How many winners would a reader find?} We sorted the same papers by each measure and counted the winners in the first 100 and the first 500 positions. In \fig{graphresults}a, read across the first row for citation count. A reader who stopped at 100 papers would find 19 winners. Reading on to 500 would bring the total to 29. The second row shows the same comparison for PageRank. It placed 21 winners in the first 100 and 32 in the first 500.
 
-At 100 papers, the reader would find 19 winners by citation count and 21 by PageRank. At 500 papers, the reader would find 29 by citation count and 36 by PageRank. The advantage of PageRank grew from two winners at the first cutoff to seven at the second.
+\plate[.94]{graph_results}{\textbf{a)} Each row ranks the same 43,484 papers. The first 500 include the first 100. \textbf{b)} The dots show the mean percentile of the 46 winners and the bars show 95\% bootstrap intervals. \textbf{c)} Each point measures the correlation between the score and publication year. Negative values mean older papers tend to score higher. The five-year score uses the 21,972 papers with enough follow-up and citations.}{fig:graphresults}
 
-\plate{graph_results}{\textbf{a)} Each row is a separate ranking of the same papers. The circle counts award winners among the first 100 papers. The square counts winners among the first 500, including those already counted at 100. \textbf{b)} Each point gives the mean percentile of the 46 winners. \textbf{c)} Negative correlations indicate a tendency to favor older papers. The five-year score covers 21,941 papers and the other scores cover 43,408.}{fig:graphresults}
+\FloatBarrier
+\Needspace{5\baselineskip}
+\sublead{The fraction of winners found.} Dividing by 46 gives \emph{recall}. At 500 papers the recall was $29/46=63.0\%$ for citation count and $32/46=69.6\%$ for PageRank. Our global score combined seven measures and placed 25 winners in the first 500, giving $25/46=54.3\%$ recall. PageRank found the most winners at both cutoffs.
 
-\sublead{The fraction of winners found.} Dividing by the 46 winners gives \emph{recall}. At 500 papers, citation count achieves $29/46=63.0\%$ recall and PageRank achieves $36/46=78.3\%$. We also tried combining eight measures of influence. The global score placed 31 winners in its first 500 papers, two more than citation count and five fewer than PageRank.
+\sublead{Looking beyond the cutoff.} A paper in position 501 and one in last place both contribute zero to recall at 500. To include their positions, we calculated the percentile of every winner. A percentile of 99 places a paper in the top 1\%. The mean was 98.26 for citation count, 98.89 for PageRank and 98.34 for the global score. To estimate how much the mean depends on the particular winners, we sampled 46 winners with replacement 2,000 times. The bars in \fig{graphresults}b span the middle 95\% of the resulting means.
 
-\sublead{Looking beyond the cutoff.} A winner just outside the top 500 and one in last place both contribute zero to recall at 500. We therefore also looked at the percentile of every winner. The mean was 98.25 for citation count, 99.18 for PageRank and 98.82 for the global score. A percentile of 99 puts a paper in the top 1\%.
+Older papers have had more time to accumulate citations. They have also had time to qualify for Test-of-Time awards. PageRank tends to favor earlier papers ($\rho=-0.388$ with publication year), so we next ask how well these measures distinguish papers published in the same year.
 
-To draw the intervals in \fig{graphresults}b, we sampled 46 winners with replacement, so the same winner could appear more than once. We calculated the mean percentile for each of 2,000 such samples. The bars cover the middle 95\% of these means.
+\stepheading{Papers published in the same year}
+\sublead{Awards at publication.} We matched 123 papers that received a conference award or an honorable mention, including Best Paper and student awards. Of these, 119 met the global eligibility criteria. For each recognized paper we measured its percentile among eligible papers published in the same year. For the cohort score, we further grouped papers by topic where the groups were large enough.
 
-One reason PageRank may do well here is that it tends to favor older papers ($\rho=-0.606$ with publication year). Test-of-Time awards also recognize older work. To separate this effect from differences among papers of the same age, we next compare papers published in the same year.
+\sublead{Talks and posters.} A second comparison uses conference presentation decisions. We group oral, spotlight and highlight presentations together as talks. We pair every talk with every poster from the same conference and year. A ranking earns one point if the talk comes first, half a point for a tie and zero if the poster comes first.
 
-\stepheading{Holding publication year fixed}
-A paper that places high among all papers may have had many more years to attract citations than its competitors. We made two comparisons in which the papers being compared appeared in the same year. The first uses award winners. The second uses the type of presentation each conference selected.
+\plate[.87]{auc}{\textbf{a)} Scores for three talks and four posters. \textbf{b)} U ranks above J and ties with K, earning 1.5 points. \textbf{c)} As we lower the cutoff, the axes track the fractions of posters and talks that qualify. On the diagonal, these fractions are equal.}{fig:auc}
 
-\sublead{Best Paper awards.} We found 92 Best Paper or Outstanding Paper winners with five full years of follow-up. For each winner we calculated its percentile among eligible papers published that year. For the cohort score, we also matched on topic when the group was large enough. We summarize the 92 percentiles by their median.
-
-\sublead{Talks and posters.} For a larger comparison, we grouped oral, spotlight and highlight presentations together as talks. We paired each talk with every poster at the same conference in the same year. A ranking earns one point if the talk comes first, half for a tie and zero if the poster comes first.
-
-\plate{auc}{Three talks and four posters. \textbf{a)} U and K have the same score. \textbf{b)} U ranks above J and ties with K, earning 1.5 points. Each row compares a talk with all four posters. \textbf{c)} We gradually lower the score needed to enter the list. The axes show the fractions of posters and talks that qualify. On the diagonal, the same fraction of each group qualifies.}{fig:auc}
-
+\FloatBarrier
 The three talks earn $1.5+3+3=7.5$ points across $3\times4=12$ pairs. Dividing gives $7.5/12=0.625$. This equals the shaded area under the receiver operating characteristic curve (AUC) in \fig{auc}c. Putting every talk before every poster gives an area of one. A random ordering gives 0.5 on average.
+
+We matched 12,979 papers to presentation records. Of the 10,062 that qualified, 1,936 were talks and 8,126 were posters. The papers came from 11 conference and year combinations between 2018 and 2021. We calculated the AUC for each group and averaged the results, weighting each group by its number of papers.
 
 \tableblock{tab:tiers}{
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-\textbf{Measure} & \textbf{Best Paper median percentile} & \textbf{Presentation AUC [95\% interval]}\\
+\textbf{Ranking} & \textbf{Median award percentile} & \textbf{Presentation AUC [95\% interval]}\\
 \midrule
-Citation count & 80.24 & 0.5893 [0.5665, 0.6128]\\
-PageRank & 84.28 & 0.6091 [0.5877, 0.6313]\\
-Global score & 81.04 & 0.5921 [0.5680, 0.6161]\\
-Cohort score & 83.11 & 0.6077 [0.5831, 0.6293]\\
-Five-year score & 79.62 & 0.5827 [0.5579, 0.6081]\\
+Citation count & 84.45 & 0.583 [0.568, 0.598]\\
+PageRank & 84.61 & 0.585 [0.569, 0.600]\\
+Global score & 82.47 & 0.567 [0.552, 0.583]\\
+Cohort score & 82.76 & 0.585 [0.569, 0.600]\\
 \bottomrule
-\end{tabular*}}{We compared 7,566 papers in nine groups, each from one conference in one year between 2018 and 2020. We averaged the nine AUCs with equal weight. The intervals come from 1,000 bootstrap samples, drawing talks and posters separately within each group.}
+\end{tabular*}}{The middle column summarizes the percentiles of 119 recognized papers. The right column compares talks and posters among 10,062 papers. We resampled talks and posters separately within each conference and year to estimate the intervals.}
 
-The median winner reached the 80th percentile by citation count and the 84th by PageRank. In the second comparison, citation count earned 58.9\% of the possible points and PageRank earned 60.9\%. The cohort score earned 60.8\%, almost the same as PageRank, with much less tendency to favor older papers ($\rho=-0.002$ in \fig{graphresults}c).
+\FloatBarrier
+The median award recipient ranked near the 85th percentile by citation count and PageRank (\tab{tiers}). In the presentation comparison, PageRank and the cohort score both earned about 58.5\% of the possible points. The cohort score improved on the global score, but a conference's choice of presentation format remains difficult to infer from later citations.
 
+\sublead{Giving papers the same follow-up time.} Requiring five years of follow-up and at least five citations in those years leaves 21,972 papers, including 92 award recipients and 7,569 papers with presentation records. Within this smaller set, the median percentile for award recipients was 81.53 under PageRank and 73.93 under the five-year score. Their presentation AUCs were 0.581 and 0.567, respectively. The fixed period gives papers the same time to accumulate citations, but later cohorts still have more potential citing papers.
+
+\sublead{Checking the effect of the five-citation rule.} The main comparison excludes 2,917 papers with too few citations. We repeated the test with all 12,979 papers. We put papers without a combined score last and kept their actual citation counts and PageRank values. In this check each talk--poster pair within a conference and year has equal weight. PageRank earned 59.1\% of the points, citation count 58.9\%, the cohort score 58.7\% and the global score 57.6\%.
+
+\clearpage
+\stepheading{What a strong link tells us}
+The global score rewards papers that reach many later papers through strong links. A strong link might connect two competing approaches to the same problem. In that case the authors could compare their method with the earlier one without using it. We examined how often the evidence in a title and abstract supports each interpretation.
+
+We sampled 70 links at random from each of the strong, intermediate and weak groups, requiring both abstracts to exceed 200 characters. A language model received the titles and up to 700 characters from each abstract, with the scores and group labels withheld. It classified each pair as use, extension, comparison, background or uncertain. These judgments describe what can be inferred from the abstracts. The full text could describe the citation differently.
+
+\plate{audit}{\textbf{a)} The five labels for each sample of 70 links. Two weak links had uncertain labels. \textbf{b)} Each point gives the percentage of decided pairs labeled as use or extension. The bars show 95\% Wilson intervals for those percentages.}{fig:audit}
+
+The model classified 14 of 70 strong links as use or extension (20.0\%), compared with 11 of 70 intermediate links (15.7\%) and 7 of 68 decided weak links (10.3\%). The difference between strong and weak links was uncertain in this sample (two-sided Fisher's exact test, $p=0.155$).
+
+The largest group among the strong links was comparison, with 44 of 70 pairs. Two methods can share vocabulary and references because they solve the same problem. We therefore interpret reach as the spread of closely related work. To measure direct reuse, we would need to examine the passages where the authors discuss the cited paper.
+
+\clearpage
 \section{Recommending references for a draft}
 For Task~2, we evaluate retrieval and ranking separately against each draft's hidden bibliography. Retrieval finds up to 200 candidates. Ranking selects up to ten suggestions. If the author cannot find a reference in the first ten, we need to know whether the search missed it or the ranking placed it too low. We use the same example to measure both steps.
 
@@ -173,10 +189,9 @@ Citation-only ranking & 1.036 & 1.186 & 8.9\% & 15.6\% & \textbf{48.8\%}\\
 
 Our method achieved the highest averages for matches, hits, recall and breadth on both benchmarks. It covered 30.6\% of eligible sections on the TaxoBench-CS test set and 26.3\% on the full TaxoBench dataset. Among the baselines, hybrid retrieval achieved the highest recall on both benchmarks, while citation-only ranking produced the most matches.
 
-\plate{topic_results}{\textbf{a)} Average number of sections with a separate paper on each list. \textbf{b)} Each point shows how many more matches our method found per list than the indicated alternative. Zero means no difference. The bars span the middle 95\% of 10,000 bootstrap samples of survey families. Each sample uses the same families for all rankings.}{fig:topicresults}
-
-\FloatBarrier
 \sublead{The effect of shared topics.} Across the 71 scorable surveys in TaxoBench, the family-averaged gain over hybrid retrieval was $1.726-0.908=0.818$ matches per list. For the \emph{reduced} TaxoBench set, we excluded families linked to any TaxoBench-CS survey by either similarity threshold. We then removed references shared with TaxoBench-CS and scored the same lists again. Of 26 remaining surveys, 24 had eligible references, giving 24 families and 232 survey--paper pairs. Six families gained matches, 17 tied and one lost matches. The mean gain fell to 0.208 and the 95\% interval $[0.000,0.417]$ includes zero.
+
+\plate{topic_results}{\textbf{a)} Average number of sections with a separate paper on each list. \textbf{b)} Each point shows how many more matches our method found per list than the indicated alternative. Zero means no difference. The bars span the middle 95\% of 10,000 bootstrap samples of survey families. Each sample uses the same families for all rankings.}{fig:topicresults}
 
 \chapter{Conclusion}
 The same citation serves a different purpose in each task. It contributes to a paper's standing in the field in Task~1. In Task~2, it can lead an author from a similar paper to a possible source. In Task~3, it can help a reader discover an influential paper that ranked low on text similarity.
@@ -184,7 +199,7 @@ The same citation serves a different purpose in each task. It contributes to a p
 \emph{Attention Is All You Need} illustrates the difference between the two recommendation tasks. To suggest sources for its authors, a draft search would need to look beyond the eight venues, which contain only 17 of its 39 references. For a student exploring \sample{Attention Transformer}, the paper itself is a candidate. Counting citations moved it from 699th to 11th, bringing it into the reading list.
 
 \section{Ranking papers by influence}
-For a reader looking for work with lasting influence, following chains of references was more useful than counting direct citations alone. We compared the first 500 papers in each ranking against the same 46 Test-of-Time winners. Citation count found 29 winners. PageRank found 36, seven more for the same number of papers examined. Combining all eight measures found 31, so the additional measures did not improve on PageRank in this test.
+For identifying work with lasting recognition, PageRank gave the best results in our collection. Among the first 500 papers, citation count found 29 of the 46 Test-of-Time winners, PageRank found 32 and the combined global score found 25. A strong citation link often connected two methods that the authors compared. Counting papers reached through these links can therefore reward attention from competing approaches as well as direct use of a method.
 
 The choice of method also depends on whether we care about lasting influence or early attention. The 2015 papers received more citations on average by the end of 2025, but the 2019 papers received more during their first five years. To compare how quickly other researchers took up the work, we would count the same five years after publication for both groups.
 

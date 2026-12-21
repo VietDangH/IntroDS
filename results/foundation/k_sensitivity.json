@@ -1,0 +1,22 @@
+[
+  {
+    "k_requested": 20,
+    "k_final": 20,
+    "silhouette_corpus": 0.0964583083987236,
+    "davies_bouldin_corpus": 3.055315067022676,
+    "pct_year_x_cluster": 97.76699475669211,
+    "n_year_x_cluster": 42513,
+    "n_year_only": 971,
+    "cohort_rho_year": 5.516509059387344e-05
+  },
+  {
+    "k_requested": 40,
+    "k_final": 40,
+    "silhouette_corpus": 0.09125207364559174,
+    "davies_bouldin_corpus": 2.951496238078383,
+    "pct_year_x_cluster": 95.1476405114525,
+    "n_year_x_cluster": 41374,
+    "n_year_only": 2110,
+    "cohort_rho_year": -0.006676778336035045
+  }
+]

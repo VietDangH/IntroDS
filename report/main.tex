@@ -2,10 +2,10 @@
 \input{metadata}
 \input{report-style}
 \begin{document}
-\opening{We study three distinct tasks in scientific paper ranking. Each uses the same starting collection of 130,855 papers from eight machine learning venues, but each serves a different reader and has its own evaluation.
+\opening{We use 130,855 papers from eight machine learning venues to identify influential work, suggest references to authors and help readers explore a topic.
 
 \abstracttask{1}{Ranking papers by influence}
-Which papers have had a lasting influence on the field? We ranked 43,408 papers that were at least two years old and had received at least five citations by the end of 2025. We compared direct citation counts with PageRank, which also accounts for chains of citations. Of the 46 eligible Test-of-Time award winners, PageRank placed 36 in the top 500, compared with 29 for citation count.
+Which papers have had a lasting influence on the field? We ranked the 43,484 papers that were at least two years old and had received at least five citations by the end of 2025. Of these, 46 had won Test-of-Time awards. We checked how many of these winners a reader would find in the top 500 papers under each ranking. Counting direct citations put 29 winners in the top 500. PageRank also follows chains of references and brought 32 winners into the top 500. Our combined score takes into account how widely and for how long researchers cited a paper. Its top 500 included 25 winners.
 
 \abstracttask{2}{Recommending references for a draft}
 Which sources should an author consider citing? Given a draft's title, abstract and year, we find similar papers and follow their references to retrieve up to 200 candidates. We combine evidence from those bibliographies with a learned ranking model to suggest up to ten sources. To evaluate the search, we hid the bibliographies of published papers. The search recovered 37.39\% of eligible references on average. Among test drafts with at least one recovered reference, an average of 20.86\% of the recovered references appeared in the top ten.
@@ -27,7 +27,7 @@ Each question defines a separate ranking task. A paper can rank highly for its l
 \toprule
 \textbf{Task} & \textbf{Input} & \textbf{Output} & \textbf{Evaluation}\\
 \midrule
-\textbf{1.} Influence ranking & Citation network through 2025 & A ranking of 43,408 eligible papers & How many award winners rank near the top?\\[5pt]
+\textbf{1.} Influence ranking & Citation network through 2025 & A ranking of 43,484 eligible papers & How many award winners rank near the top?\\[5pt]
 \textbf{2.} Draft references & A draft's title, abstract and year & Up to ten suggested references & Which sources in the hidden bibliography do we recover?\\[5pt]
 \textbf{3.} Topic reading list & A short topic phrase & One ranked list of 15 papers & How many survey references and subtopics does the list cover?\\
 \bottomrule
@@ -57,7 +57,7 @@ Chen et al.~\cite{chen} applied PageRank~\cite{pagerank} to the citation network
 
 Xu et al.~\cite{xu} compared 17 measures of influence using citation records from the American Physical Society, the INSPIRE high-energy physics database and the US Patent Office. They measured how highly each method ranked papers and patents that experts had identified as milestones. The age distribution of those milestones affected which measures appeared strongest. After adjusting for age, PageRank and LeaderRank performed best across the three datasets.
 
-Our first task applies this approach to machine learning. We use Test-of-Time awards as an external measure of recognition and compare winners with other papers published in the same year.
+We use Test-of-Time awards to check which rankings identify lasting contributions to machine learning. We also compare papers from the same year and study their first five years of citations. These comparisons let us distinguish a paper's early reception from the attention it attracted over a longer period.
 
 \section{Recommending references for a draft}
 Strohman et al.~\cite{strohman} used the Rexa collection, which contained about 965,000 paper records and full text for roughly 106,000. Given a manuscript, they retrieved the 100 most similar papers and added their references. They used text similarity and paths through the citation graph to rank candidates, then checked how highly the manuscript's actual references ranked.

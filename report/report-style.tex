@@ -10,6 +10,9 @@
     BoldItalicFont=lmroman10-bolditalic.otf,Ligatures=TeX]
 \fi
 \usepackage{microtype,titlesec,indentfirst}
+\titleformat{\chapter}[display]{\normalfont\bfseries\raggedright}
+  {\Large\chaptername\ \thechapter}{6pt}{\huge}
+\titlespacing*{\chapter}{0pt}{6pt}{20pt}
 \titleformat*{\section}{\normalfont\Large\bfseries\raggedright}
 \titleformat*{\subsection}{\normalfont\large\bfseries\raggedright}
 \usepackage[margin=25mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
@@ -42,7 +45,7 @@
 \renewcommand{\bibfont}{\normalfont\interlinepenalty=10000\relax}
 \setlength{\bibsep}{7pt plus 1pt minus 1pt}
 \newcommand{\sample}[1]{\emph{#1}}
-\newcommand{\stepheading}[1]{\Needspace{5\baselineskip}\subsection*{#1}}
+\newcommand{\stepheading}[1]{\FloatBarrier\Needspace{6\baselineskip}\subsection*{#1}}
 \newcommand{\sublead}[1]{\par\smallskip\indent\textbf{#1}\enspace\ignorespaces}
 
 \newcommand{\abstracttask}[2]{%

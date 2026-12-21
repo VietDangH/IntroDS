@@ -1,10 +1,17 @@
 {
   "cutoff": 2025,
-  "nodes": 111992,
-  "edges": 2098555,
+  "nodes": 408596,
+  "matched": 5161650,
+  "excluded_after_cutoff": 724149,
+  "n_g_cite": 4437501,
+  "n_missing_year": 124129,
+  "n_reverse_year": 16173,
+  "n_time_consistent": 4297199,
+  "n_same_year_cycle": 11928,
+  "n_g_flow": 4285271,
   "eligible": 43484,
+  "window": 21972,
   "award_ids": 47,
-  "award_ids_in_snapshot": 47,
   "eligible_awards": 46,
   "citations": {
     "year_rho": -0.15932,
@@ -12,8 +19,8 @@
     "hits_at_500": 29
   },
   "pagerank": {
-    "year_rho": -0.60591,
+    "year_rho": -0.38839,
     "hits_at_100": 21,
-    "hits_at_500": 36
+    "hits_at_500": 32
   }
 }

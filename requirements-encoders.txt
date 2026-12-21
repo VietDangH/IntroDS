@@ -1,5 +1,5 @@
 -r requirements.txt
-# MiniLM for topics and optional BGE enrichment for drafts
+# SPECTER for influence ranking, MiniLM for topics and optional BGE enrichment for drafts
 torch>=2.6,<3
 transformers==4.57.6
 huggingface-hub==0.36.2

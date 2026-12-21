@@ -47,14 +47,18 @@ def test_cohort_comparison():
 
 def test_award_comparison():
     """Each row reports winners in the first 100 and 500 of the same ranking."""
-    study = result("studies")["foundation"]
-    n = study["award_n"]
-    assert n == 46
-    methods = ["Citations", "PageRank", "Authority", "Foundation", "Global"]
-    rates = np.array([study["award_recall"][method] for method in methods])
+    survey = result("foundation/gold_eval_results")["global_pool"]["tier1"]
+    snapshot = result("snapshot_check")
+    n = survey["n_gold"]
+    assert n == snapshot["eligible_awards"] == 46
+    assert survey["n_pool"] == snapshot["eligible"] == 43484
+    methods = ["indeg", "pagerank", "A_authority", "F_foundation", "S_seminal"]
+    rates = np.array([[survey["metrics"][m][k] for k in ("recall_100", "recall_500")] for m in methods])
     winners = np.rint(n * rates).astype(int)
-    np.testing.assert_allclose(winners / n, rates, atol=.0005)
-    np.testing.assert_array_equal(winners[:2], [[19, 29], [21, 36]])
+    np.testing.assert_allclose(winners / n, rates)
+    np.testing.assert_array_equal(winners, [[19, 29], [21, 32], [20, 24], [16, 26], [17, 25]])
+    for i, key in enumerate(("citations", "pagerank")):
+        assert winners[i].tolist() == [snapshot[key][f"hits_at_{k}"] for k in (100, 500)]
     assert np.all(winners[:, 0] <= winners[:, 1])
 
     root = ET.parse(FIGURES / "graph_results.svg")
@@ -100,17 +104,13 @@ def test_subtopic_reassignment():
 def test_five_paper_network():
     from scipy.sparse import csr_matrix
 
-    from f3.utils.graph_utils import (
-        compute_hits_authority_csr,
-        compute_kcore_undirected,
-        compute_pagerank_csr,
-    )
+    from f3.metrics import hits, core_numbers, pagerank
 
     links = {"BA", "CA", "DB", "DC", "EB", "ED"}
     graph = csr_matrix([[int(i + j in links) for j in "ABCDE"] for i in "ABCDE"])
     # A has no outgoing links. Its share returns to all five papers.
-    first = compute_pagerank_csr(graph, max_iter=1)
-    settled = compute_pagerank_csr(graph)
+    first = pagerank(graph, max_iter=1)
+    settled = pagerank(graph)
     np.testing.assert_allclose(first, [.404, .234, .149, .149, .064], atol=1e-6)
     np.testing.assert_allclose(settled, [.403, .200, .158, .140, .099], atol=.0005)
     svg = (FIGURES / "pagerank.svg").read_text(encoding="utf8")
@@ -121,10 +121,10 @@ def test_five_paper_network():
     assert labels[:5] == [f"{value:.3f}" for value in settled]
 
     # The HITS diagram omits the common normalization after each multiplication.
-    authority, _ = compute_hits_authority_csr(graph, max_iter=2)
+    authority, _ = hits(graph, max_iter=2)
     displayed = np.array([4, 6, 3, 3, 0])
     np.testing.assert_allclose(authority, displayed / np.linalg.norm(displayed), atol=1e-6)
-    np.testing.assert_array_equal(compute_kcore_undirected(5, *graph.nonzero()), [2] * 5)
+    np.testing.assert_array_equal(core_numbers((graph + graph.T).tocsr()), [2] * 5)
 
 
 def test_anchor_votes():
@@ -141,11 +141,11 @@ def test_anchor_votes():
 def test_presentation_auc_and_draft_gain():
     from sklearn.metrics import dcg_score, ndcg_score
 
-    from scripts.eval_f3_ground_truth import _fast_auc
+    from scripts.eval_f3_ground_truth import fast_auc
 
     talks = np.array([.54, .70, .84])
     posters = np.array([.38, .54, .63, .92])
-    auc = _fast_auc(talks, posters)
+    auc = fast_auc(talks, posters)
     assert auc == 7.5 / 12
     assert f"{auc:.3f}" in (FIGURES / "auc.svg").read_text(encoding="utf8")
 
@@ -164,7 +164,7 @@ def test_presentation_auc_and_draft_gain():
 
 def test_report_figure_pairs():
     source = "\n".join(p.read_text(encoding="utf8") for p in REPORT.glob("*.tex"))
-    names = re.findall(r"\\plate\{([\w_]+)\}", source)
+    names = re.findall(r"\\plate(?:\[[^]]+\])?\{([\w_]+)\}", source)
     assert names and len(names) == len(set(names))
     for suffix in ("pdf", "svg"):
         assert set(names) == {p.stem for p in FIGURES.glob(f"*.{suffix}")}

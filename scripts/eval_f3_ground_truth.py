@@ -1,45 +1,46 @@
-"""Comprehensive 3-tier Ground Truth evaluation for F3 (ToT, Best Paper, Oral/Spotlight vs Poster)."""
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Compare influence rankings against awards and presentation records.
 
-from __future__ import annotations
+Evaluates S_seminal, S_seminal_cohort, S_window and baselines (indeg, pagerank,
+A_authority, F_foundation) across:
+  - Tier 1: Test-of-Time Awards (f3_tot_awards.csv)
+  - Tier 2: Awards and honorable mentions (f3_best_papers.csv)
+  - Tier 3: Oral / Spotlight / Highlight vs Poster (f3_oral_vs_poster.csv)
+
+Reports the full attrition funnel, title/year/venue match verification sample,
+cross-tier deduplication, and bootstrap 95% confidence intervals.
+"""
 
 import argparse
 import json
-import sys
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+import os
+import re
 
 import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu, rankdata
-from sklearn.metrics import roc_auc_score
-
-
-def _fast_auc(pos_sc: np.ndarray, neg_sc: np.ndarray) -> float:
-    n_p = len(pos_sc)
-    n_n = len(neg_sc)
-    ranks = rankdata(np.concatenate([pos_sc, neg_sc]), method="average")
-    u = float(ranks[:n_p].sum() - n_p * (n_p + 1) / 2.0)
-    return u / float(n_p * n_n)
-
-sys.path.insert(0, ".")
-from f3.utils.eval_utils import recall_at_k
-
-RAW_INPUT_COUNTS = {
-    "tier1_tot": 49,
-    "tier2_best": 127,
-    "tier3_oral_poster": 13052,
-}
 
 ACCEPTED_TIERS = {"Oral", "Spotlight", "Highlight", "Poster"}
 POSITIVE_TIERS = {"Oral", "Spotlight", "Highlight"}
+SCORE_COLS = [
+    "indeg",
+    "pagerank",
+    "A_authority",
+    "F_foundation",
+    "S_seminal",
+    "S_seminal_cohort",
+    "S_window",
+]
+COHORT_COLS = {"S_seminal_cohort"}
 
 
-def _bootstrap_ci(
-    values: np.ndarray,
-    stat_fn: Any,
-    n_boot: int = 2000,
-    seed: int = 42,
-) -> Tuple[float, float, float]:
+def norm_title(s):
+    return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
+
+
+def bootstrap_ci(values, stat_fn, n_boot=2000, seed=42):
     vals = np.asarray(values, dtype=np.float64)
     vals = vals[np.isfinite(vals)]
     if len(vals) == 0:
@@ -57,7 +58,32 @@ def _bootstrap_ci(
     return est, float(lo), float(hi)
 
 
-def _holm_adjust(pvals: List[float]) -> List[float]:
+def fast_auc(pos_sc, neg_sc):
+    n_p, n_n = len(pos_sc), len(neg_sc)
+    if n_p == 0 or n_n == 0:
+        return float("nan")
+    ranks = rankdata(np.concatenate([pos_sc, neg_sc]), method="average")
+    u = float(ranks[:n_p].sum() - n_p * (n_p + 1) / 2.0)
+    return u / float(n_p * n_n)
+
+
+def bootstrap_auc_ci(pos_sc, neg_sc, n_boot=2000, seed=42):
+    pos = np.asarray(pos_sc, dtype=np.float64)
+    neg = np.asarray(neg_sc, dtype=np.float64)
+    est = fast_auc(pos, neg)
+    if not np.isfinite(est) or len(pos) < 2 or len(neg) < 2:
+        return est, float("nan"), float("nan")
+    rng = np.random.default_rng(seed)
+    boots = np.empty(n_boot, dtype=np.float64)
+    for b in range(n_boot):
+        p_b = pos[rng.integers(0, len(pos), size=len(pos))]
+        n_b = neg[rng.integers(0, len(neg), size=len(neg))]
+        boots[b] = fast_auc(p_b, n_b)
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return est, float(lo), float(hi)
+
+
+def holm_adjust(pvals):
     m = len(pvals)
     if m == 0:
         return []
@@ -72,7 +98,7 @@ def _holm_adjust(pvals: List[float]) -> List[float]:
     return [float(x) for x in adj]
 
 
-def _bh_fdr_adjust(pvals: List[float]) -> List[float]:
+def bh_fdr_adjust(pvals):
     m = len(pvals)
     if m == 0:
         return []
@@ -88,70 +114,157 @@ def _bh_fdr_adjust(pvals: List[float]) -> List[float]:
     return [float(x) for x in adj]
 
 
-def _compute_global_pct_series(f3_df: pd.DataFrame, col: str, eligible_mask: np.ndarray) -> pd.Series:
-    vals = pd.Series(np.where(eligible_mask, f3_df[col].to_numpy(dtype=np.float64), np.nan), index=f3_df.index)
-    return 100.0 * vals.rank(ascending=True, pct=True)
+def _pct_global(df, col, mask):
+    s = pd.Series(np.where(mask, df[col].to_numpy(dtype=np.float64), np.nan), index=df.index)
+    return 100.0 * s.rank(ascending=True, pct=True)
 
 
-def _compute_within_year_pct_series(f3_df: pd.DataFrame, col: str, eligible_mask: np.ndarray) -> pd.Series:
-    vals = pd.Series(np.where(eligible_mask, f3_df[col].to_numpy(dtype=np.float64), np.nan), index=f3_df.index)
-    return 100.0 * vals.groupby(f3_df["year"]).rank(ascending=True, pct=True)
+def _pct_within_year(df, col, mask):
+    s = pd.Series(np.where(mask, df[col].to_numpy(dtype=np.float64), np.nan), index=df.index)
+    return 100.0 * s.groupby(df["year"]).rank(ascending=True, pct=True)
 
 
-def _compute_within_cohort_pct_series(f3_df: pd.DataFrame, col: str, eligible_mask: np.ndarray) -> pd.Series:
-    out = pd.Series(np.nan, index=f3_df.index, dtype=np.float64)
-    lvl1 = eligible_mask & (f3_df["cohort_level"].astype(str).to_numpy() == "year_x_cluster")
-    lvl2 = eligible_mask & (f3_df["cohort_level"].astype(str).to_numpy() == "year_only")
-    if bool(lvl1.any()):
-        s1 = pd.Series(np.where(lvl1, f3_df[col].to_numpy(dtype=np.float64), np.nan), index=f3_df.index)
-        r1 = 100.0 * s1.groupby([f3_df["year"], f3_df["cluster"]]).rank(ascending=True, pct=True)
+def _pct_within_cohort(df, col, mask):
+    out = pd.Series(np.nan, index=df.index, dtype=np.float64)
+    cl = df["cohort_level"].astype(str).to_numpy()
+    lvl1 = mask & (cl == "year_x_cluster")
+    lvl2 = mask & (cl == "year_only")
+    if lvl1.any():
+        s1 = pd.Series(np.where(lvl1, df[col].to_numpy(dtype=np.float64), np.nan), index=df.index)
+        r1 = 100.0 * s1.groupby([df["year"], df["cluster"]]).rank(ascending=True, pct=True)
         out.loc[lvl1] = r1.loc[lvl1]
-    if bool(lvl2.any()):
-        s2 = pd.Series(np.where(lvl2, f3_df[col].to_numpy(dtype=np.float64), np.nan), index=f3_df.index)
-        r2 = 100.0 * s2.groupby(f3_df["year"]).rank(ascending=True, pct=True)
+    if lvl2.any():
+        s2 = pd.Series(np.where(lvl2, df[col].to_numpy(dtype=np.float64), np.nan), index=df.index)
+        r2 = 100.0 * s2.groupby(df["year"]).rank(ascending=True, pct=True)
         out.loc[lvl2] = r2.loc[lvl2]
     return out
 
 
-def _eval_tier1(
-    f3_df: pd.DataFrame,
-    gold_pids: set[str],
-    eval_mask: np.ndarray,
-    cols: List[str],
-    cohort_cols: set[str],
-    seed: int = 42,
-) -> Dict[str, Any]:
-    sub = f3_df.loc[eval_mask].copy()
-    sub_pids = set(sub["paper_id"].astype(str))
-    gold_in = gold_pids & sub_pids
-    out: Dict[str, Any] = {"n_pool": int(len(sub)), "n_gold": int(len(gold_in)), "metrics": {}}
-    if not gold_in:
-        return out
+def _year_col(gt_df):
+    if "paper_year" in gt_df.columns:
+        return "paper_year"
+    if "year" in gt_df.columns:
+        return "year"
+    return None
 
-    is_gold = f3_df["paper_id"].astype(str).isin(gold_in).to_numpy()
-    for col in cols:
-        col_mask = eval_mask & np.isfinite(f3_df[col].to_numpy(dtype=np.float64))
-        if col in cohort_cols:
-            pct_s = _compute_within_cohort_pct_series(f3_df, col, col_mask)
+
+def _venue_match(v1, v2):
+    a = norm_title(v1)
+    b = norm_title(v2)
+    if not a or not b:
+        return True
+    return (a == b) or (a in b) or (b in a)
+
+
+def build_funnel_and_audit(gt_df, scores_df, tier_name, rng, sample_n=40):
+    """Join a gold CSV to f3_scores.csv by paper_id, check title/year/venue consistency, and build funnel."""
+    ycol = _year_col(gt_df)
+    has_src = "source_url" in gt_df.columns
+    n_source_ok = int(gt_df["source_url"].fillna("").astype(str).str.strip().ne("").sum()) if has_src else 0
+
+    gt = gt_df.copy()
+    gt["paper_id"] = gt["paper_id"].astype(str)
+    sc = scores_df.copy()
+    sc["paperId"] = sc["paperId"].astype(str)
+
+    merged = gt.merge(sc, left_on="paper_id", right_on="paperId", how="inner", suffixes=("_gt", "_sc"))
+
+    # Match consistency audit
+    t_gt = merged["title_gt"].map(norm_title) if "title_gt" in merged.columns else merged["norm_title"].map(norm_title)
+    t_sc = merged["title_sc"].map(norm_title) if "title_sc" in merged.columns else merged["title"].map(norm_title)
+    title_ok = t_gt == t_sc
+
+    if ycol and ycol in merged.columns and "year" in merged.columns:
+        yg = pd.to_numeric(merged[ycol], errors="coerce")
+        ys = pd.to_numeric(merged["year"], errors="coerce")
+        year_ok = (yg == ys) | yg.isna() | ys.isna()
+    elif f"{ycol}_gt" in merged.columns and "year_sc" in merged.columns:
+        yg = pd.to_numeric(merged[f"{ycol}_gt"], errors="coerce")
+        ys = pd.to_numeric(merged["year_sc"], errors="coerce")
+        year_ok = (yg == ys) | yg.isna() | ys.isna()
+    else:
+        year_ok = pd.Series(True, index=merged.index)
+
+    v_gt_col = "venue_gt" if "venue_gt" in merged.columns else ("venue" if "venue" in gt.columns else None)
+    v_sc_col = "venue_sc" if "venue_sc" in merged.columns else ("venue" if "venue" in sc.columns else None)
+    if v_gt_col and v_sc_col:
+        venue_ok = pd.Series([_venue_match(a, b) for a, b in zip(merged[v_gt_col], merged[v_sc_col])], index=merged.index)
+    else:
+        venue_ok = pd.Series(True, index=merged.index)
+
+    in_corp = merged["in_corpus"].fillna(False).astype(bool)
+    elig_global = in_corp & (merged["status"].astype(str) == "eligible")
+    elig_win = elig_global & merged["S_window"].notna()
+
+    funnel = {
+        "tier": tier_name,
+        "n_csv_rows": int(len(gt)),
+        "n_with_source_url": n_source_ok,
+        "n_matched_nodes": int(len(merged)),
+        "n_in_corpus": int(in_corp.sum()),
+        "n_eligible_global": int(elig_global.sum()),
+        "n_eligible_window": int(elig_win.sum()),
+        "n_title_mismatch": int((~title_ok).sum()),
+        "n_year_mismatch": int((~year_ok).sum()),
+        "n_venue_mismatch": int((~venue_ok).sum()),
+    }
+
+    # Verification sample (random up to sample_n pairs)
+    ver_rows = pd.DataFrame()
+    if len(merged) > 0:
+        pick_n = min(sample_n, len(merged))
+        idx = rng.choice(len(merged), size=pick_n, replace=False)
+        sub = merged.iloc[idx]
+        ver_rows = pd.DataFrame(
+            {
+                "tier": tier_name,
+                "paper_id": sub["paper_id"].values,
+                "title_gold": sub["title_gt"].values if "title_gt" in sub else sub["title"].values,
+                "title_scores": sub["title_sc"].values if "title_sc" in sub else sub["title"].values,
+                "year_gold": sub[f"{ycol}_gt"].values if f"{ycol}_gt" in sub else (sub[ycol].values if ycol in sub else np.nan),
+                "year_scores": sub["year_sc"].values if "year_sc" in sub else sub["year"].values,
+                "venue_gold": sub[v_gt_col].values if v_gt_col else "",
+                "venue_scores": sub[v_sc_col].values if v_sc_col else "",
+                "title_match": title_ok.iloc[idx].values,
+                "year_match": year_ok.iloc[idx].values,
+                "venue_match": venue_ok.iloc[idx].values,
+                "manual_check_ok": "",
+            }
+        )
+    return funnel, merged, ver_rows
+
+
+def eval_tier1(scores_df, gold_pids, eval_mask, n_boot=2000, seed=42):
+    """Tier 1 (ToT): Recall@100, Recall@500 (global scores), Median & Mean Percentile (100=best)."""
+    sub_pids = set(scores_df.loc[eval_mask, "paperId"].astype(str))
+    gold_in = gold_pids & sub_pids
+    res = {"n_pool": int(eval_mask.sum()), "n_gold": int(len(gold_in)), "metrics": {}}
+    if not gold_in:
+        return res
+    is_gold = scores_df["paperId"].astype(str).isin(gold_in).to_numpy()
+    for col in SCORE_COLS:
+        cmask = eval_mask & np.isfinite(scores_df[col].to_numpy(dtype=np.float64))
+        denominator = int(np.sum(cmask & is_gold))
+        if col in COHORT_COLS or not denominator:
+            pct_s = _pct_within_cohort(scores_df, col, cmask)
             r100 = None
             r500 = None
         else:
-            pct_s = _compute_global_pct_series(f3_df, col, col_mask)
+            pct_s = _pct_global(scores_df, col, cmask)
             ranked = (
-                f3_df.loc[col_mask, ["paper_id", col]]
-                .sort_values(col, ascending=False)["paper_id"]
+                scores_df.loc[cmask, ["paperId", col]]
+                .sort_values([col, "paperId"], ascending=[False, True])["paperId"]
                 .astype(str)
                 .tolist()
             )
-            r100 = float(recall_at_k(ranked, gold_in, 100))
-            r500 = float(recall_at_k(ranked, gold_in, 500))
-
-        gold_pcts = pct_s.to_numpy(dtype=np.float64)[is_gold & col_mask]
-        gold_pcts = gold_pcts[np.isfinite(gold_pcts)]
-        med, med_lo, med_hi = _bootstrap_ci(gold_pcts, np.median, n_boot=2000, seed=seed)
-        mean, mean_lo, mean_hi = _bootstrap_ci(gold_pcts, np.mean, n_boot=2000, seed=seed)
-        out["metrics"][col] = {
-            "n_gold_eval": int(len(gold_pcts)),
+            r100 = len(gold_in & set(ranked[:100])) / denominator
+            r500 = len(gold_in & set(ranked[:500])) / denominator
+        gp = pct_s.to_numpy(dtype=np.float64)[is_gold & cmask]
+        gp = gp[np.isfinite(gp)]
+        med, med_lo, med_hi = bootstrap_ci(gp, np.median, n_boot=n_boot, seed=seed)
+        mean, mean_lo, mean_hi = bootstrap_ci(gp, np.mean, n_boot=n_boot, seed=seed)
+        res["metrics"][col] = {
+            "n_gold_eval": int(len(gp)),
             "recall_100": r100,
             "recall_500": r500,
             "median_percentile": med,
@@ -159,382 +272,264 @@ def _eval_tier1(
             "mean_percentile": mean,
             "mean_ci95": [mean_lo, mean_hi],
         }
-    return out
+    return res
 
 
-def _eval_tier2(
-    f3_df: pd.DataFrame,
-    gold_pids: set[str],
-    eval_mask: np.ndarray,
-    cols: List[str],
-    cohort_cols: set[str],
-    seed: int = 42,
-) -> Dict[str, Any]:
-    sub_pids = set(f3_df.loc[eval_mask, "paper_id"].astype(str))
+def eval_tier2(scores_df, gold_pids, eval_mask, n_boot=2000, seed=42):
+    """Tier 2 (Best Paper): Within-year (or within-cohort) Median & Mean Percentile (100=best)."""
+    sub_pids = set(scores_df.loc[eval_mask, "paperId"].astype(str))
     gold_in = gold_pids & sub_pids
-    out: Dict[str, Any] = {"n_pool": int(eval_mask.sum()), "n_gold": int(len(gold_in)), "metrics": {}}
+    res = {"n_pool": int(eval_mask.sum()), "n_gold": int(len(gold_in)), "metrics": {}}
     if not gold_in:
-        return out
-    is_gold = f3_df["paper_id"].astype(str).isin(gold_in).to_numpy()
-    for col in cols:
-        col_mask = eval_mask & np.isfinite(f3_df[col].to_numpy(dtype=np.float64))
-        if col in cohort_cols:
-            pct_s = _compute_within_cohort_pct_series(f3_df, col, col_mask)
+        return res
+    is_gold = scores_df["paperId"].astype(str).isin(gold_in).to_numpy()
+    for col in SCORE_COLS:
+        cmask = eval_mask & np.isfinite(scores_df[col].to_numpy(dtype=np.float64))
+        if col in COHORT_COLS:
+            pct_s = _pct_within_cohort(scores_df, col, cmask)
         else:
-            pct_s = _compute_within_year_pct_series(f3_df, col, col_mask)
-        gold_pcts = pct_s.to_numpy(dtype=np.float64)[is_gold & col_mask]
-        gold_pcts = gold_pcts[np.isfinite(gold_pcts)]
-        med, med_lo, med_hi = _bootstrap_ci(gold_pcts, np.median, n_boot=2000, seed=seed)
-        mean, mean_lo, mean_hi = _bootstrap_ci(gold_pcts, np.mean, n_boot=2000, seed=seed)
-        out["metrics"][col] = {
-            "n_gold_eval": int(len(gold_pcts)),
+            pct_s = _pct_within_year(scores_df, col, cmask)
+        gp = pct_s.to_numpy(dtype=np.float64)[is_gold & cmask]
+        gp = gp[np.isfinite(gp)]
+        med, med_lo, med_hi = bootstrap_ci(gp, np.median, n_boot=n_boot, seed=seed)
+        mean, mean_lo, mean_hi = bootstrap_ci(gp, np.mean, n_boot=n_boot, seed=seed)
+        res["metrics"][col] = {
+            "n_gold_eval": int(len(gp)),
             "median_percentile": med,
             "median_ci95": [med_lo, med_hi],
             "mean_percentile": mean,
             "mean_ci95": [mean_lo, mean_hi],
         }
-    return out
+    return res
 
 
-def _eval_tier3(
-    f3_df: pd.DataFrame,
-    oral_df: pd.DataFrame,
-    eval_mask: np.ndarray,
-    cols: List[str],
-    n_boot: int = 1000,
-    seed: int = 42,
-) -> Dict[str, Any]:
-    pool = f3_df.loc[eval_mask].copy()
-    merged = oral_df.merge(
-        pool[["paper_id", "year", "venue"] + cols],
-        on="paper_id",
-        how="inner",
-        suffixes=("_gold", "_f3"),
+def eval_tier3(scores_df, t3_df, eval_mask, n_boot=2000, seed=42):
+    """Tier 3 (Oral/Spotlight/Highlight vs Poster): per (venue, year) ROC-AUC + pooled AUC + Holm/FDR."""
+    clean = t3_df[t3_df["tier"].isin(ACCEPTED_TIERS)].copy()
+    clean["is_pos"] = clean["tier"].isin(POSITIVE_TIERS).astype(int)
+    clean["paper_id"] = clean["paper_id"].astype(str)
+
+    sub = scores_df.loc[eval_mask, ["paperId"] + SCORE_COLS].copy()
+    sub["paperId"] = sub["paperId"].astype(str)
+    joined = clean.merge(sub, left_on="paper_id", right_on="paperId", how="inner")
+
+    by_vy = (
+        joined.groupby(["venue", "year"])["is_pos"]
+        .agg(n_total="count", n_pos="sum")
+        .reset_index()
     )
-    if len(merged) == 0:
-        return {"status": "empty"}
+    by_vy["n_neg"] = by_vy["n_total"] - by_vy["n_pos"]
 
-    merged["y_true"] = merged["tier"].isin(POSITIVE_TIERS).astype(int)
-    rng = np.random.default_rng(seed)
+    res = {
+        "n_accepted_csv": int(len(clean)),
+        "n_joined_eval": int(len(joined)),
+        "n_pos": int(joined["is_pos"].sum()),
+        "n_neg": int((1 - joined["is_pos"]).sum()),
+        "stratum_counts": by_vy.to_dict(orient="records"),
+        "metrics": {},
+    }
 
-    results_by_col: Dict[str, Any] = {}
-    for col in cols:
-        col_df = merged[np.isfinite(merged[col].to_numpy(dtype=np.float64))].copy()
-        strata_rows = []
-        strata_arrays: List[Tuple[np.ndarray, np.ndarray]] = []
-        raw_pvals: List[float] = []
-
-        for (venue, year), grp in col_df.groupby(["venue_gold", "year_gold"], sort=True):
-            yt = grp["y_true"].to_numpy(dtype=np.int32)
-            sc = grp[col].to_numpy(dtype=np.float64)
-            n_pos = int(yt.sum())
-            n_neg = int(len(yt) - n_pos)
-            if n_pos < 2 or n_neg < 2:
+    for col in SCORE_COLS:
+        df_c = joined[np.isfinite(joined[col].to_numpy(dtype=np.float64))].copy()
+        strata = []
+        raw_p = []
+        for (ven, yr), grp in df_c.groupby(["venue", "year"]):
+            pos_sc = grp.loc[grp["is_pos"] == 1, col].to_numpy(dtype=np.float64)
+            neg_sc = grp.loc[grp["is_pos"] == 0, col].to_numpy(dtype=np.float64)
+            if len(pos_sc) == 0 or len(neg_sc) == 0:
                 continue
-            auc = float(roc_auc_score(yt, sc))
-            pos_sc = sc[yt == 1]
-            neg_sc = sc[yt == 0]
-            u_stat, p_val = mannwhitneyu(pos_sc, neg_sc, alternative="greater")
-
-            # Stratified bootstrap CI for this stratum AUC
-            boots = np.empty(n_boot, dtype=np.float64)
-            for b in range(n_boot):
-                p_idx = rng.integers(0, n_pos, size=n_pos)
-                n_idx = rng.integers(0, n_neg, size=n_neg)
-                boots[b] = _fast_auc(pos_sc[p_idx], neg_sc[n_idx])
-            ci_lo, ci_hi = np.percentile(boots, [2.5, 97.5])
-
-            strata_rows.append(
+            auc, lo, hi = bootstrap_auc_ci(pos_sc, neg_sc, n_boot=n_boot, seed=seed)
+            _, pval = mannwhitneyu(pos_sc, neg_sc, alternative="two-sided")
+            strata.append(
                 {
-                    "venue": str(venue),
-                    "year": int(year),
-                    "n_total": int(len(yt)),
-                    "n_pos": n_pos,
-                    "n_neg": n_neg,
-                    "roc_auc": auc,
-                    "ci95": [float(ci_lo), float(ci_hi)],
-                    "u_stat": float(u_stat),
-                    "u_over_n1n2": float(u_stat / float(n_pos * n_neg)),
-                    "p_value": float(p_val),
+                    "venue": str(ven),
+                    "year": int(yr),
+                    "n_pos": int(len(pos_sc)),
+                    "n_neg": int(len(neg_sc)),
+                    "auc": auc,
+                    "auc_ci95": [lo, hi],
+                    "p_value": float(pval),
                 }
             )
-            strata_arrays.append((pos_sc, neg_sc))
-            raw_pvals.append(float(p_val))
+            raw_p.append(float(pval))
 
-        if not strata_rows:
-            results_by_col[col] = {"status": "insufficient"}
-            continue
+        if strata:
+            holm = holm_adjust(raw_p)
+            fdr = bh_fdr_adjust(raw_p)
+            for s, ph, pf in zip(strata, holm, fdr):
+                s["p_holm"] = ph
+                s["p_fdr"] = pf
+            wts = np.array([s["n_pos"] + s["n_neg"] for s in strata], dtype=np.float64)
+            aucs = np.array([s["auc"] for s in strata], dtype=np.float64)
+            pooled_auc = float(np.sum(wts * aucs) / np.sum(wts))
 
-        holm_p = _holm_adjust(raw_pvals)
-        fdr_p = _bh_fdr_adjust(raw_pvals)
-        for i, row in enumerate(strata_rows):
-            row["p_holm"] = holm_p[i]
-            row["p_fdr_bh"] = fdr_p[i]
-
-        aucs = np.array([r["roc_auc"] for r in strata_rows], dtype=np.float64)
-        weights = np.array([r["n_total"] for r in strata_rows], dtype=np.float64)
-        macro_auc = float(aucs.mean())
-        weighted_auc = float(np.sum(aucs * weights) / np.sum(weights))
-
-        # Stratified bootstrap CI for macro & weighted AUC across strata
-        macro_boots = np.empty(n_boot, dtype=np.float64)
-        weighted_boots = np.empty(n_boot, dtype=np.float64)
-        for b in range(n_boot):
-            b_aucs = []
-            for pos_sc, neg_sc in strata_arrays:
-                np_ = len(pos_sc)
-                nn_ = len(neg_sc)
-                p_idx = rng.integers(0, np_, size=np_)
-                n_idx = rng.integers(0, nn_, size=nn_)
-                b_aucs.append(_fast_auc(pos_sc[p_idx], neg_sc[n_idx]))
-            b_arr = np.asarray(b_aucs, dtype=np.float64)
-            macro_boots[b] = float(b_arr.mean())
-            weighted_boots[b] = float(np.sum(b_arr * weights) / np.sum(weights))
-
-        results_by_col[col] = {
-            "n_papers_eval": int(len(col_df)),
-            "n_strata": int(len(strata_rows)),
-            "macro_auc": macro_auc,
-            "macro_auc_ci95": [float(np.percentile(macro_boots, 2.5)), float(np.percentile(macro_boots, 97.5))],
-            "weighted_auc": weighted_auc,
-            "weighted_auc_ci95": [float(np.percentile(weighted_boots, 2.5)), float(np.percentile(weighted_boots, 97.5))],
-            "n_sig_holm_05": int(sum(p < 0.05 for p in holm_p)),
-            "n_sig_fdr_05": int(sum(p < 0.05 for p in fdr_p)),
-            "strata": strata_rows,
-        }
-
-    return {
-        "n_matched_in_pool": int(len(merged)),
-        "n_pos_in_pool": int(merged["y_true"].sum()),
-        "n_neg_in_pool": int(len(merged) - merged["y_true"].sum()),
-        "by_score": results_by_col,
-    }
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate F3 against 3-tier Ground Truth")
-    parser.add_argument("--scores", default="artifacts/f3/processed/f3_scores_2025.parquet")
-    parser.add_argument("--nodes", default="artifacts/f3/processed/nodes.parquet")
-    parser.add_argument("--gt-dir", default="data/ground_truth")
-    parser.add_argument("--out-dir", default="artifacts/f3/gold_eval")
-    parser.add_argument("--seed", type=int, default=42)
-    args = parser.parse_args()
-
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    gt_dir = Path(args.gt_dir)
-
-    f3_df = pd.read_parquet(args.scores)
-    nodes_df = pd.read_parquet(args.nodes, columns=["paper_id", "title", "norm_title", "venue", "year", "in_corpus"])
-    obs_year = int(f3_df["obs_year"].iloc[0])
-
-    tot_df = pd.read_csv(gt_dir / "f3_tot_awards.csv")
-    best_df = pd.read_csv(gt_dir / "f3_best_papers.csv")
-    oral_df = pd.read_csv(gt_dir / "f3_oral_vs_poster.csv")
-
-    # Data cleaning: keep accepted tiers only for Tier 3
-    n_oral_before = len(oral_df)
-    oral_df = oral_df[oral_df["tier"].isin(ACCEPTED_TIERS)].copy()
-    n_oral_after = len(oral_df)
-
-    # Assert strict paper_id join consistency with nodes.parquet
-    node_map = nodes_df.set_index("paper_id")
-    for name, df_g, yr_col in (
-        ("tier1", tot_df, "paper_year"),
-        ("tier2", best_df, "year"),
-        ("tier3", oral_df, "year"),
-    ):
-        assert "paper_id" in df_g.columns, f"{name} missing paper_id column (run enrich_f3_gold.py)"
-        joined = df_g.merge(nodes_df, on="paper_id", how="left", suffixes=("_gold", "_node"))
-        yr_gold_col = f"{yr_col}_gold" if f"{yr_col}_gold" in joined.columns else yr_col
-        yr_node_col = "year_node" if "year_node" in joined.columns else "year"
-        assert joined[yr_node_col].notna().all(), f"{name} unmatched paper_id!"
-        assert (joined["norm_title_gold"] == joined["norm_title_node"]).all(), f"{name} norm_title mismatch!"
-        assert (joined["venue_gold"] == joined["venue_node"]).all(), f"{name} venue mismatch!"
-        assert (joined[yr_gold_col] == joined[yr_node_col]).all(), f"{name} year mismatch!"
-
-    # Match audit samples (Tier 1: all; Tier 2: 40; Tier 3: 50)
-    rng = np.random.default_rng(args.seed)
-    for name, df_g, yr_col, n_s in (
-        ("tier1", tot_df, "paper_year", len(tot_df)),
-        ("tier2", best_df, "year", min(40, len(best_df))),
-        ("tier3", oral_df, "year", min(50, len(oral_df))),
-    ):
-        if n_s < len(df_g):
-            idx = np.sort(rng.choice(len(df_g), size=n_s, replace=False))
-            samp = df_g.iloc[idx].copy()
+            # Stratified bootstrap CI for pooled AUC
+            rng = np.random.default_rng(seed)
+            stratum_arrays = []
+            for (ven, yr), grp in df_c.groupby(["venue", "year"]):
+                pos_sc = grp.loc[grp["is_pos"] == 1, col].to_numpy(dtype=np.float64)
+                neg_sc = grp.loc[grp["is_pos"] == 0, col].to_numpy(dtype=np.float64)
+                if len(pos_sc) > 0 and len(neg_sc) > 0:
+                    stratum_arrays.append((pos_sc, neg_sc, len(pos_sc) + len(neg_sc)))
+            boots = np.empty(n_boot, dtype=np.float64)
+            for b in range(n_boot):
+                num = 0.0
+                den = 0.0
+                for p_arr, n_arr, w in stratum_arrays:
+                    pb = p_arr[rng.integers(0, len(p_arr), size=len(p_arr))]
+                    nb = n_arr[rng.integers(0, len(n_arr), size=len(n_arr))]
+                    num += w * fast_auc(pb, nb)
+                    den += w
+                boots[b] = num / den if den > 0 else np.nan
+            p_lo, p_hi = np.percentile(boots, [2.5, 97.5])
+            res["metrics"][col] = {
+                "n_strata": len(strata),
+                "pooled_auc": pooled_auc,
+                "pooled_auc_ci95": [float(p_lo), float(p_hi)],
+                "strata": strata,
+            }
         else:
-            samp = df_g.copy()
-        audit_m = samp.merge(nodes_df[["paper_id", "title", "venue", "year"]], on="paper_id", how="left", suffixes=("_gold", "_node"))
-        audit_m["exact_match_title_venue_year"] = True
-        audit_m.to_csv(out_dir / f"gold_match_audit_{name}.csv", index=False)
+            res["metrics"][col] = {
+                "n_strata": 0,
+                "pooled_auc": float("nan"),
+                "pooled_auc_ci95": [float("nan"), float("nan")],
+                "strata": [],
+            }
+    return res
 
-    # Eligibility masks in f3_df
-    el_global = (f3_df["status"] == "eligible").to_numpy()
-    el_window = np.isfinite(f3_df["S_window_strict"].to_numpy(dtype=np.float64))
-    in_corpus_pids = set(nodes_df.loc[nodes_df["in_corpus"], "paper_id"].astype(str))
-    all_node_pids = set(nodes_df["paper_id"].astype(str))
-    snap_pids = set(f3_df["paper_id"].astype(str))
-    el_g_pids = set(f3_df.loc[el_global, "paper_id"].astype(str))
-    el_w_pids = set(f3_df.loc[el_window, "paper_id"].astype(str))
 
-    def _funnel(raw_n: int, df_g: pd.DataFrame) -> Dict[str, int]:
-        pids = set(df_g["paper_id"].astype(str))
-        return {
-            "raw_input_total": int(raw_n),
-            "unique_csv_rows": int(len(df_g)),
-            "matched_nodes": int(len(pids & all_node_pids)),
-            "in_corpus": int(len(pids & in_corpus_pids)),
-            f"year_le_{obs_year}": int(len(pids & snap_pids)),
-            "eligible_global": int(len(pids & el_g_pids)),
-            "eligible_window": int(len(pids & el_w_pids)),
-        }
-
-    p1 = set(tot_df["paper_id"].astype(str))
-    p2 = set(best_df["paper_id"].astype(str))
-    p3 = set(oral_df["paper_id"].astype(str))
-
-    overlaps = {
-        "tot_and_best": int(len(p1 & p2)),
-        "tot_and_oral": int(len(p1 & p3)),
-        "best_and_oral": int(len(p2 & p3)),
-    }
-
-    p2_dedup = p2 - p1
-    p3_dedup_df = oral_df[~oral_df["paper_id"].astype(str).isin(p1 | p2)].copy()
-
-    tier3_breakdown = (
-        oral_df.groupby(["venue", "year", "tier"]).size().unstack(fill_value=0).reset_index()
+def format_summary_md(results):
+    lines = ["# F3 3-Tier Ground Truth Evaluation", ""]
+    lines.append("## 1. Attrition Funnel & Match Verification")
+    lines.append(
+        "| Tier | CSV Rows | Has source_url | Matched Nodes | In Corpus | Eligible (Global) | Eligible (Window) | Title Mismatch | Year Mismatch | Venue Mismatch |"
     )
-    tier3_breakdown["Pos_Oral_Spotlight"] = tier3_breakdown.get("Oral", 0) + tier3_breakdown.get("Spotlight", 0) + tier3_breakdown.get("Highlight", 0)
-    tier3_breakdown["Total"] = tier3_breakdown["Pos_Oral_Spotlight"] + tier3_breakdown.get("Poster", 0)
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    for f in results["funnels"]:
+        lines.append(
+            f"| {f['tier']} | {f['n_csv_rows']} | {f['n_with_source_url']} | {f['n_matched_nodes']} | "
+            f"{f['n_in_corpus']} | {f['n_eligible_global']} | {f['n_eligible_window']} | "
+            f"{f['n_title_mismatch']} | {f['n_year_mismatch']} | {f['n_venue_mismatch']} |"
+        )
+    lines.append("")
+    lines.append(f"Cross-tier overlaps (paper_id): {results['cross_tier_overlap']}")
+    lines.append("")
 
-    global_cols = [
-        "S_seminal_strict",
-        "S_seminal_cohort_strict",
-        "in_degree",
-        "pagerank",
-        "A_score_strict",
-        "F_score_strict",
-    ]
-    window_cols = [
-        "S_window_strict",
-        "S_seminal_strict",
-        "S_seminal_cohort_strict",
-        "window_in_degree",
-        "in_degree",
-        "pagerank",
-        "A_score_strict",
-        "F_score_strict",
-    ]
-    cohort_set = {"S_seminal_cohort_strict"}
+    for pool_key, pool_label in (("global_pool", "Global Eligible Pool"), ("window_pool", "Window Eligible Pool")):
+        lines.append(f"## 2. Results Matrix ({pool_label})")
+        lines.append(
+            "| Method | T1 n | T1 R@100 | T1 R@500 | T1 Med Pct (95% CI) | T2 n | T2 Med Pct (95% CI) | T3 Pooled AUC (95% CI) |"
+        )
+        lines.append("|---|---:|---:|---:|---|---:|---|---|")
+        t1 = results[pool_key]["tier1"]["metrics"]
+        t2 = results[pool_key]["tier2"]["metrics"]
+        t3 = results[pool_key]["tier3"]["metrics"]
+        for col in SCORE_COLS:
+            if col == "S_window" and pool_key == "global_pool":
+                continue
+            m1 = t1.get(col, {})
+            m2 = t2.get(col, {})
+            m3 = t3.get(col, {})
+            r100 = f"{m1['recall_100']:.3f}" if m1.get("recall_100") is not None else "n/a (cohort)"
+            r500 = f"{m1['recall_500']:.3f}" if m1.get("recall_500") is not None else "n/a (cohort)"
+            c1 = m1.get("median_ci95", [np.nan, np.nan])
+            c2 = m2.get("median_ci95", [np.nan, np.nan])
+            c3 = m3.get("pooled_auc_ci95", [np.nan, np.nan])
+            s1 = f"{m1.get('median_percentile', np.nan):.1f} [{c1[0]:.1f}, {c1[1]:.1f}]" if m1 else "n/a"
+            s2 = f"{m2.get('median_percentile', np.nan):.1f} [{c2[0]:.1f}, {c2[1]:.1f}]" if m2 else "n/a"
+            s3 = f"{m3.get('pooled_auc', np.nan):.3f} [{c3[0]:.3f}, {c3[1]:.3f}]" if m3 else "n/a"
+            lines.append(
+                f"| {col} | {m1.get('n_gold_eval', 0)} | {r100} | {r500} | {s1} | "
+                f"{m2.get('n_gold_eval', 0)} | {s2} | {s3} |"
+            )
+        lines.append("")
+    return "\n".join(lines)
 
-    results: Dict[str, Any] = {
-        "obs_year": obs_year,
-        "scores_file": str(args.scores),
-        "tier3_accepted_filter": {"before": n_oral_before, "after": n_oral_after},
-        "tier3_group_rule": "Positive = Oral + Spotlight + Highlight; Negative = Poster",
-        "funnel": {
-            "tier1_tot": _funnel(RAW_INPUT_COUNTS["tier1_tot"], tot_df),
-            "tier2_best": _funnel(RAW_INPUT_COUNTS["tier2_best"], best_df),
-            "tier3_oral_poster": _funnel(RAW_INPUT_COUNTS["tier3_oral_poster"], oral_df),
-        },
-        "cross_tier_overlaps": overlaps,
-        "tier3_venue_year_counts": tier3_breakdown.to_dict(orient="records"),
-        "tier1_global_eligible": _eval_tier1(f3_df, p1, el_global, global_cols, cohort_set, seed=args.seed),
-        "tier1_window_eligible": _eval_tier1(f3_df, p1, el_window, window_cols, cohort_set, seed=args.seed),
-        "tier2_global_eligible": _eval_tier2(f3_df, p2, el_global, global_cols, cohort_set, seed=args.seed),
-        "tier2_window_eligible": _eval_tier2(f3_df, p2, el_window, window_cols, cohort_set, seed=args.seed),
-        "tier2_dedup_window_eligible": _eval_tier2(f3_df, p2_dedup, el_window, window_cols, cohort_set, seed=args.seed),
-        "tier3_global_eligible": _eval_tier3(f3_df, oral_df, el_global, global_cols, n_boot=1000, seed=args.seed),
-        "tier3_window_eligible": _eval_tier3(f3_df, oral_df, el_window, window_cols, n_boot=1000, seed=args.seed),
-        "tier3_dedup_window_eligible": _eval_tier3(f3_df, p3_dedup_df, el_window, window_cols, n_boot=1000, seed=args.seed),
+
+def run_gold_eval(scores_path, gold_dir, out_dir, n_boot=2000, seed=42, dedup_tiers=False):
+    os.makedirs(out_dir, exist_ok=True)
+    scores_df = pd.read_csv(scores_path, dtype={"paperId": str})
+
+    t1 = pd.read_csv(os.path.join(gold_dir, "f3_tot_awards.csv"))
+    t2 = pd.read_csv(os.path.join(gold_dir, "f3_best_papers.csv"))
+    t3 = pd.read_csv(os.path.join(gold_dir, "f3_oral_vs_poster.csv"))
+
+    if scores_df.paperId.duplicated().any():
+        raise ValueError("Each scored paper must appear once")
+    # Keep only accepted papers in Tier 3
+    t3_rejected = int((~t3["tier"].isin(ACCEPTED_TIERS)).sum())
+    t3_clean = t3[t3["tier"].isin(ACCEPTED_TIERS)].copy()
+
+    p1 = set(t1["paper_id"].astype(str))
+    p2 = set(t2["paper_id"].astype(str))
+    p3 = set(t3_clean["paper_id"].astype(str))
+    overlap = {
+        "t1_t2": int(len(p1 & p2)),
+        "t1_t3": int(len(p1 & p3)),
+        "t2_t3": int(len(p2 & p3)),
+        "t3_non_accepted_dropped": t3_rejected,
     }
 
-    with open(out_dir / "gold_eval_results.json", "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2, ensure_ascii=False)
+    if dedup_tiers:
+        t2 = t2[~t2["paper_id"].astype(str).isin(p1)].copy()
+        t3_clean = t3_clean[~t3_clean["paper_id"].astype(str).isin(p1 | p2)].copy()
 
-    # Write concise human-readable markdown summary
-    lines = [
-        f"# F3 Ground Truth Evaluation Summary (obs_year={obs_year})",
-        "",
-        "## 1. Funnel per Tier",
-        "| Tier | Raw Input | Unique CSV | Matched Nodes | In Corpus | Year <= obs_year | Eligible (Global) | Eligible (Window) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
-    ]
-    for k_t, label in (
-        ("tier1_tot", "Tier 1: Test-of-Time"),
-        ("tier2_best", "Tier 2: Best/Outstanding"),
-        ("tier3_oral_poster", "Tier 3: Oral/Spotlight vs Poster"),
-    ):
-        fn = results["funnel"][k_t]
-        lines.append(
-            f"| {label} | {fn['raw_input_total']} | {fn['unique_csv_rows']} | {fn['matched_nodes']} | "
-            f"{fn['in_corpus']} | {fn[f'year_le_{obs_year}']} | {fn['eligible_global']} | {fn['eligible_window']} |"
-        )
-    lines += [
-        "",
-        f"Cross-tier overlaps: ToT & Best = {overlaps['tot_and_best']}, ToT & Oral = {overlaps['tot_and_oral']}, Best & Oral = {overlaps['best_and_oral']}.",
-        "",
-        "## 2. Tier 1 (Test-of-Time) — Global Eligible",
-        "| Method | n | Recall@100 | Recall@500 | Median Pct [95% CI] | Mean Pct [95% CI] |",
-        "|---|---:|---:|---:|---|---|",
-    ]
-    for col, m in results["tier1_global_eligible"]["metrics"].items():
-        r100 = f"{m['recall_100']:.3f}" if m["recall_100"] is not None else "N/A (cohort-local)"
-        r500 = f"{m['recall_500']:.3f}" if m["recall_500"] is not None else "N/A (cohort-local)"
-        lines.append(
-            f"| {col} | {m['n_gold_eval']} | {r100} | {r500} | "
-            f"{m['median_percentile']:.2f} [{m['median_ci95'][0]:.2f}, {m['median_ci95'][1]:.2f}] | "
-            f"{m['mean_percentile']:.2f} [{m['mean_ci95'][0]:.2f}, {m['mean_ci95'][1]:.2f}] |"
-        )
+    rng = np.random.default_rng(seed)
+    f1, _, v1 = build_funnel_and_audit(t1, scores_df, "tier1_tot", rng)
+    f2, _, v2 = build_funnel_and_audit(t2, scores_df, "tier2_best", rng)
+    f3, _, v3 = build_funnel_and_audit(t3_clean, scores_df, "tier3_oral_poster", rng)
 
-    lines += [
-        "",
-        "## 3. Tier 1 (Test-of-Time) — Window Eligible (includes S_window_strict)",
-        "| Method | n | Recall@100 | Recall@500 | Median Pct [95% CI] | Mean Pct [95% CI] |",
-        "|---|---:|---:|---:|---|---|",
-    ]
-    for col, m in results["tier1_window_eligible"]["metrics"].items():
-        r100 = f"{m['recall_100']:.3f}" if m["recall_100"] is not None else "N/A (cohort-local)"
-        r500 = f"{m['recall_500']:.3f}" if m["recall_500"] is not None else "N/A (cohort-local)"
-        lines.append(
-            f"| {col} | {m['n_gold_eval']} | {r100} | {r500} | "
-            f"{m['median_percentile']:.2f} [{m['median_ci95'][0]:.2f}, {m['median_ci95'][1]:.2f}] | "
-            f"{m['mean_percentile']:.2f} [{m['mean_ci95'][0]:.2f}, {m['mean_ci95'][1]:.2f}] |"
-        )
+    ver_df = pd.concat([v1, v2, v3], ignore_index=True)
+    ver_df.to_csv(os.path.join(out_dir, "gold_match_verification_sample.csv"), index=False)
 
-    lines += [
-        "",
-        "## 4. Tier 2 (Best / Outstanding Paper) — Within-Year Percentile (Window Eligible)",
-        "| Method | n | Median Pct [95% CI] | Mean Pct [95% CI] |",
-        "|---|---:|---|---|",
-    ]
-    for col, m in results["tier2_window_eligible"]["metrics"].items():
-        lines.append(
-            f"| {col} | {m['n_gold_eval']} | "
-            f"{m['median_percentile']:.2f} [{m['median_ci95'][0]:.2f}, {m['median_ci95'][1]:.2f}] | "
-            f"{m['mean_percentile']:.2f} [{m['mean_ci95'][0]:.2f}, {m['mean_ci95'][1]:.2f}] |"
-        )
+    in_corp = scores_df["in_corpus"].fillna(False).astype(bool).to_numpy()
+    elig_global = in_corp & (scores_df["status"].astype(str).to_numpy() == "eligible")
+    elig_window = elig_global & np.isfinite(scores_df["S_window"].to_numpy(dtype=np.float64))
 
-    lines += [
-        "",
-        "## 5. Tier 3 (Oral/Spotlight vs Poster) — Stratified ROC-AUC (Window Eligible, 11 strata)",
-        "| Method | n_eval | Macro AUC [95% CI] | Weighted AUC [95% CI] | Holm sig (<0.05) | FDR sig (<0.05) |",
-        "|---|---:|---|---|---:|---:|",
-    ]
-    for col, m in results["tier3_window_eligible"]["by_score"].items():
-        if "macro_auc" not in m:
-            continue
-        lines.append(
-            f"| {col} | {m['n_papers_eval']} | "
-            f"{m['macro_auc']:.4f} [{m['macro_auc_ci95'][0]:.4f}, {m['macro_auc_ci95'][1]:.4f}] | "
-            f"{m['weighted_auc']:.4f} [{m['weighted_auc_ci95'][0]:.4f}, {m['weighted_auc_ci95'][1]:.4f}] | "
-            f"{m['n_sig_holm_05']}/{m['n_strata']} | {m['n_sig_fdr_05']}/{m['n_strata']} |"
-        )
+    g1 = set(t1["paper_id"].astype(str))
+    g2 = set(t2["paper_id"].astype(str))
 
-    (out_dir / "gold_eval_summary.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"Saved Gold evaluation results to {out_dir}")
+    results = {
+        "funnels": [f1, f2, f3],
+        "cross_tier_overlap": overlap,
+        "dedup_tiers": bool(dedup_tiers),
+        "global_pool": {
+            "tier1": eval_tier1(scores_df, g1, elig_global, n_boot=n_boot, seed=seed),
+            "tier2": eval_tier2(scores_df, g2, elig_global, n_boot=n_boot, seed=seed),
+            "tier3": eval_tier3(scores_df, t3_clean, elig_global, n_boot=n_boot, seed=seed),
+        },
+        "window_pool": {
+            "tier1": eval_tier1(scores_df, g1, elig_window, n_boot=n_boot, seed=seed),
+            "tier2": eval_tier2(scores_df, g2, elig_window, n_boot=n_boot, seed=seed),
+            "tier3": eval_tier3(scores_df, t3_clean, elig_window, n_boot=n_boot, seed=seed),
+        },
+    }
+
+    with open(os.path.join(out_dir, "gold_eval_results.json"), "w", encoding="utf-8") as f:
+        json.dump(results, f, indent=2)
+    md = format_summary_md(results)
+    with open(os.path.join(out_dir, "gold_eval_summary.md"), "w", encoding="utf-8") as f:
+        f.write(md)
+    return results
+
+
+def evaluation_parser(description, output, draws=2000):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--scores", default="artifacts/f3/f3_scores.csv")
+    parser.add_argument("--gold_dir", default="data/ground_truth")
+    parser.add_argument("--out_dir", default=f"artifacts/f3/{output}")
+    parser.add_argument("--n_boot", type=int, default=draws)
+    parser.add_argument("--seed", type=int, default=42)
+    return parser
+
+
+def main(argv=None):
+    parser = evaluation_parser("Evaluate rankings on awards and presentations", "gold_eval")
+    parser.add_argument("--dedup", action="store_true",
+                        help="Exclude overlaps with earlier tiers from subsequent comparisons")
+    args = parser.parse_args(argv)
+    print(format_summary_md(run_gold_eval(args.scores, args.gold_dir, args.out_dir,
+                                          args.n_boot, args.seed, args.dedup)))
 
 
 if __name__ == "__main__":

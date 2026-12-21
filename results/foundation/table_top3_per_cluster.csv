@@ -1,0 +1,61 @@
+cluster,cluster_name,rank_in_cluster,paperId,year,title,S_seminal_cohort
+0,Bayesian Inference & Causal Modeling,1,aeed631d6a84100b5e9a021ec1914095c66de415,2011.0,Bayesian Learning via Stochastic Gradient Langevin Dynamics,0.9940476190476191
+0,Bayesian Inference & Causal Modeling,2,2e2089ae76fe914706e6fa90081a79c8fe01611e,2012.0,Practical Bayesian Optimization of Machine Learning Algorithms,0.987938596491228
+0,Bayesian Inference & Causal Modeling,3,bccb2f99a9d1c105699f5d88c479569085e2c7ba,2013.0,Stochastic variational inference,0.9830508474576272
+1,"LLM Reasoning, Agents & Symbolic Planning",1,007112213ece771be72cbecfd59f048209facabd,2017.0,A simple neural network module for relational reasoning,0.9704861111111112
+1,"LLM Reasoning, Agents & Symbolic Planning",2,ae42c0cff384495683192b06bd985cdd7a54632a,2016.0,"Interaction Networks for Learning about Objects, Relations and Physics",0.9671717171717171
+1,"LLM Reasoning, Agents & Symbolic Planning",3,0cf102da6dd4276115c63cbb6797f24ed450fea1,2018.0,Towards Robust Interpretability with Self-Explaining Neural Networks,0.9501488095238095
+2,Video Understanding & Action Recognition,1,67dccc9a856b60bdc4d058d83657a089b8ad4486,2014.0,Two-Stream Convolutional Networks for Action Recognition in Videos,0.96448087431694
+2,Video Understanding & Action Recognition,2,f01fc808592ea7c473a69a6e7484040a435f36d9,2015.0,Long-Term Recurrent Convolutional Networks for Visual Recognition and Description,0.9534465020576132
+2,Video Understanding & Action Recognition,3,17fa1c2a24ba8f731c8b21f1244463bc4b465681,2016.0,Deep multi-scale video prediction beyond mean square error,0.9378787878787879
+3,"Deep Network Architecture, Efficiency & Generalization",1,abd1c342495432171beb7ca8fd9551ef13cbd0ff,2012.0,ImageNet classification with deep convolutional neural networks,0.9925997425997426
+3,"Deep Network Architecture, Efficiency & Generalization",2,aa7bfd2304201afbb19971ebde87b17e40242e91,2013.0,On the importance of initialization and momentum in deep learning,0.9804490038655962
+3,"Deep Network Architecture, Efficiency & Generalization",3,4c46347fbc272b21468efe3d9af34b4b2bad6684,2010.0,Deep learning via Hessian-free optimization,0.977183705444575
+4,Graph Neural Networks & Knowledge Graphs,1,36eff562f65125511b5dfab68ce7f7a943c27478,2017.0,Semi-Supervised Classification with Graph Convolutional Networks,0.9588815789473684
+4,Graph Neural Networks & Knowledge Graphs,2,33998aff64ce51df8dee45989cdca4b6b1329ec4,2018.0,Graph Attention Networks,0.9377741228070176
+4,Graph Neural Networks & Knowledge Graphs,3,5e925a9f1e20df61d1e860a7aa71894b35a1c186,2014.0,Spectral Networks and Locally Connected Networks on Graphs,0.9374827252625759
+5,Object Detection & Semantic Segmentation,1,424561d8585ff8ebce7d5d07de8dbf7aae5e7270,2015.0,Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks,0.9787202380952381
+5,Object Detection & Semantic Segmentation,2,927432c50d920e647260c67506859d7845c7f729,2010.0,Modeling mutual context of object and human pose in human-object interaction activities,0.9777397260273972
+5,Object Detection & Semantic Segmentation,3,2f4df08d9072fc2ac181b7fced6a245315ce05c8,2014.0,Rich Feature Hierarchies for Accurate Object Detection and Semantic Segmentation,0.9730555555555556
+6,Deep Reinforcement Learning & Policy Optimization,1,449532187c94af3dd3aa55e16d2c50f7854d2199,2015.0,Trust Region Policy Optimization,0.956989247311828
+6,Deep Reinforcement Learning & Policy Optimization,2,69e76e16740ed69f4dc55361a3d319ac2f1293dd,2016.0,Asynchronous Methods for Deep Reinforcement Learning,0.9445684523809523
+6,Deep Reinforcement Learning & Policy Optimization,3,449c5660d637741f7aa7ff42549c32b43c9968bf,2020.0,Gradient Surgery for Multi-Task Learning,0.9350581878636741
+7,Visual Recognition Backbones & Feature Learning,1,eb42cf88027de515750f230b23b1a057dc782108,2015.0,Very Deep Convolutional Networks for Large-Scale Image Recognition,0.962109375
+7,Visual Recognition Backbones & Feature Learning,2,995c5f5e62614fcb4d2796ad2faab969da51713e,2015.0,Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift,0.9608072916666667
+7,Visual Recognition Backbones & Feature Learning,3,713f73ce5c3013d9fb796c21b981dc6629af0bd5,2013.0,Deep Neural Networks for Object Detection,0.9569672131147541
+8,"Image Restoration, Super-Resolution & Neural Rendering",1,1b7fc36dc56a400f7a7f4c75e53550bbb6a0a4d8,2010.0,Guided Image Filtering,0.974537037037037
+8,"Image Restoration, Super-Resolution & Neural Rendering",2,529403ab43b381b942b67751862b614cbd94341b,2011.0,From learning models of natural image patches to whole image restoration,0.9663120567375887
+8,"Image Restoration, Super-Resolution & Neural Rendering",3,915c4bb289b3642489e904c65a47fa56efb60658,2016.0,Perceptual Losses for Real-Time Style Transfer and Super-Resolution,0.9600694444444444
+9,"Adversarial Robustness, Security & Privacy",1,86ee1835a56722b76564119437070782fc90eb19,2014.0,Generative Adversarial Nets,0.980548645660586
+9,"Adversarial Robustness, Security & Privacy",2,571b0750085ae3d939525e62af510ee2cee9d5ea,2016.0,Improved Techniques for Training GANs,0.9546410406885759
+9,"Adversarial Robustness, Security & Privacy",3,1d5972b32a9b5a455a6eef389de5b7fca25771ad,2016.0,Domain-Adversarial Training of Neural Networks,0.9520001956181534
+10,"Classical ML, Kernels, Clustering & Subspace Methods",1,0302bb2d5476540cfb21467473f5eca843caf90b,2011.0,Unbiased look at dataset bias,0.992176511954993
+10,"Classical ML, Kernels, Clustering & Subspace Methods",2,225f78ae8a44723c136646044fd5c5d7f1d3d15a,2012.0,A Kernel Two-Sample Test,0.9824059959349594
+10,"Classical ML, Kernels, Clustering & Subspace Methods",3,03911c85305d42aa2eeb02be82ef6fb7da644dd0,2011.0,Algorithms for Hyper-Parameter Optimization,0.9749472573839663
+11,"Embodied AI, Robotics & Autonomous Driving",1,9efb64f20ab1f157ca9f4050d4aaacf6c3f9b2b2,2020.0,CURL: Contrastive Unsupervised Representations for Reinforcement Learning,0.9075980392156864
+11,"Embodied AI, Robotics & Autonomous Driving",2,6d7d141c75af752ffc0d8a6184cca3f9323d6c74,2023.0,Simplified State Space Layers for Sequence Modeling,0.8989281400966184
+11,"Embodied AI, Robotics & Autonomous Driving",3,270b95262f2100c279c4c65ef2521473841ca8ad,2020.0,Dream to Control: Learning Behaviors by Latent Imagination,0.8927696078431373
+12,"Bandits, Online Learning, Game Theory & Fairness",1,d42b11ce90c9c69a20ed015b73dc33e0e4100a7b,2016.0,Equality of Opportunity in Supervised Learning,0.972972972972973
+12,"Bandits, Online Learning, Game Theory & Fairness",2,86c37cd1109ce5b465116695b7705444a45185cf,2016.0,Censoring Representations with an Adversary,0.9725975975975976
+12,"Bandits, Online Learning, Game Theory & Fairness",3,043f084e379a44608c470059c2aa174a323e9774,2017.0,Counterfactual Fairness,0.9621848739495797
+13,"3D Vision, Point Clouds & Pose Estimation",1,c1994ba5946456fc70948c549daf62363f13fa2d,2012.0,Indoor Segmentation and Support Inference from RGBD Images,0.97119140625
+13,"3D Vision, Point Clouds & Pose Estimation",2,12ecc2d786080f638a01b9999518e9386baa157d,2014.0,Joint Training of a Convolutional Network and a Graphical Model for Human Pose Estimation,0.9620983935742972
+13,"3D Vision, Point Clouds & Pose Estimation",3,2c0b510ebf995ef172cb64ed7ce24aa7903dced8,2014.0,Learning Rich Features from RGB-D Images for Object Detection and Segmentation,0.9617218875502007
+14,"Large Language Models, Transformers & Alignment",1,cea967b59209c6be22829699f05b8b1ac4dc092d,2014.0,Sequence to Sequence Learning with Neural Networks,0.9793739635157546
+14,"Large Language Models, Transformers & Alignment",2,fa72afa9b2cbc8f0d7b05d52548906610ffbb9c5,2015.0,Neural Machine Translation by Jointly Learning to Align and Translate,0.9649730215827339
+14,"Large Language Models, Transformers & Alignment",3,3febb2bed8865945e7fddc99efd791887bb7e14f,2018.0,Deep contextualized word representations,0.9649122807017545
+15,Multimodal & Vision-Language Models,1,23e568fcf0192e4ff5e6bed7507ee5b9e6c43598,2011.0,Relative attributes,0.9695894816496405
+15,Multimodal & Vision-Language Models,2,03eb382e04cca8cca743f7799070869954f1402a,2017.0,CLEVR: A Diagnostic Dataset for Compositional Language and Elementary Visual Reasoning,0.9437134502923976
+15,Multimodal & Vision-Language Models,3,4aa4069693bee00d1b0759ca3df35e59284e9845,2013.0,DeViSE: A Deep Visual-Semantic Embedding Model,0.9422019030627417
+16,Generative Modeling & Diffusion Synthesis,1,a2785f66c20fbdf30ec26c0931584c6d6a0f4fca,2015.0,DRAW: A Recurrent Neural Network For Image Generation,0.9550209832134292
+16,Generative Modeling & Diffusion Synthesis,2,21b786b3f870fc7fa247c143aa41de88b1fc6141,2018.0,Glow: Generative Flow with Invertible 1x1 Convolutions,0.9438172043010753
+16,Generative Modeling & Diffusion Synthesis,3,47900aca2f0b50da3010ad59b394c870f0e6c02e,2015.0,Deep Generative Image Models using a Laplacian Pyramid of Adversarial Networks,0.93814448441247
+17,Time-Series Forecasting & Neural Dynamics,1,585bf7bea8fa5267738bc465611d6f197e0f87dd,2017.0,Masked Autoregressive Flow for Density Estimation,0.9682692307692307
+17,Time-Series Forecasting & Neural Dynamics,2,449310e3538b08b43227d660227dfd2875c3c3c1,2018.0,Neural Ordinary Differential Equations,0.9593495934959348
+17,Time-Series Forecasting & Neural Dynamics,3,6f68e1bb253925d8431588555d3010419f322e04,2020.0,Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention,0.945443645083933
+18,Stochastic & Convex Optimization Theory,1,768f7353718c6d95f2d63f954f2236369a409135,2016.0,Stein Variational Gradient Descent: A General Purpose Bayesian Inference Algorithm,0.9701522435897436
+18,Stochastic & Convex Optimization Theory,2,438bb3d46e72b177ed1c9b7cd2c11a045644a1f4,2015.0,Gradient Estimation Using Stochastic Computation Graphs,0.97008547008547
+18,Stochastic & Convex Optimization Theory,3,0f7c85357c366b314b5b55c400869a62fd23372c,2016.0,"Train faster, generalize better: Stability of stochastic gradient descent",0.9689503205128205
+19,"Domain Adaptation, Few-Shot & Transfer Learning",1,8e560d9c726f1cbd27bafe6dd7b312f4be5fa32e,2012.0,Multiple Choice Learning: Learning to Produce Multiple Structured Outputs,0.9731182795698925
+19,"Domain Adaptation, Few-Shot & Transfer Learning",2,d3edbfee56884d2b6d9aa51a6c525f9a05248802,2011.0,Domain adaptation for object recognition: An unsupervised approach,0.9626844494892168
+19,"Domain Adaptation, Few-Shot & Transfer Learning",3,d3c04a424fff21d3d12ff8b0543734cf244d5f67,2012.0,Learning Task Grouping and Overlap in Multi-task Learning,0.9563172043010753

@@ -4,7 +4,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 from report_art import (Drawing, INK, GREY, SUBTLE, SILVER, PAPER, WARM, CLAY,
                         BROWN, BLUE, NAVY, SEA, GREEN, guides, series)
-from figure_tools import data, mark, pointer, outline, edge, matrix, color_scale, array
+from figure_tools import data, records, mark, pointer, outline, edge, matrix, color_scale, array
 
 
 def views():
@@ -54,92 +54,157 @@ def views():
     return d
 
 
-def credit():
-    """Expand the recursion by length of path in a five-paper DAG."""
-    d = Drawing(100)
-    labels = "ABCDE"
-    W = np.array([[0, 0, 0, 0, 0],
-                  [1, 0, 0, 0, 0],
-                  [1, 0, 0, 0, 0],
-                  [0, .6, .4, 0, 0],
-                  [0, .2, 0, .8, 0]])
-    d.panel(.4, 3, "a")
-    pos = dict(A=(6, 31), B=(23, 16), C=(23, 46), D=(42, 35), E=(56, 12))
-    for i, j, x, y in [("B","A",12,20), ("C","A",12,42), ("D","B",28,28.8),
-                       ("D","C",35,44), ("E","B",39,10.4), ("E","D",53,25)]:
-        edge(d, pos[i], pos[j])
-        v = W[labels.index(i), labels.index(j)]
-        d.text(x, y, f"{v:g}", 10)
-    for key, (xx, yy) in pos.items():
-        d.dot(xx, yy, 2.2, SEA if key == "A" else CLAY if key == "E" else "white")
-        d.text(xx, yy+(4.95 if key in "AD" else -5.2), key)
-    d.panel(62, 3, "b")
-    d.text(90, 4.4, r"Citation weights $W$", 10.8)
-    matrix(d, 70, 14.4, [[f"{v:g}" for v in row] for row in W], 8, 6.6,
-           rows=labels, cols=labels, scale=W*.73, fs=9.8, grid="#9e9e9e")
-    d.panel(114.5, 3, "c")
-    # Contributions to A from each source by path length, before discounting.
-    col = np.eye(5)[:, 0]
-    for i, x in enumerate((122, 137, 152)):
-        col = W @ col
-        d.text(x+5.35, 9.6, [r"$W e_A$", r"$W^2 e_A$", r"$W^3 e_A$"][i], 10)
-        array(d, x, 14.4, [f"{v:g}" for v in col], 10.7, 6.6, 10.8,
-              labels=labels if i == 0 else None, code={(j, 0):CLAY for j in range(5) if col[j] > 0})
-    d.panel(.4, 56, "d")
-    # For every recipient, show exactly the transformation described by the equation.
-    direct, two, three = [np.linalg.matrix_power(W, k).sum(axis=0) for k in (1, 2, 3)]
-    total = direct + .5*two + .25*three
-    assert np.allclose(total, W.T @ (1+.5*total))
-    for x, title, vals in zip([19, 60, 101, 143],
-                              ["One link", "Two links", "Three links", "Total credit"],
-                              [direct, two, three, total]):
-        d.text(x+6.5, 58, title)
-        array(d, x, 64, [f"{z:g}" for z in vals], 13, 6.4, 11,
-              labels=labels if x == 19 else None, code={(0, 0):SEA})
-    for x, op in [(45, r"$+\ \frac{1}{2}$"), (86, r"$+\ \frac{1}{4}$"), (129, "$=$")]:
-        d.text(x, 80, op, 16)
+def evidence():
+    """Compare one bibliography with the corpus, then distinguish missing evidence from zero."""
+    d = Drawing(88)
+    d.panel(.3, 3, "a")
+    d.text(39, 3.5, "Text similarity to Q")
+    ax = d.axes(11, 10, 56, 27)
+    vals = [.88, .63, .46, .17]
+    ax.set(xlim=(.4, 4.86), ylim=(0, 1), xticks=[1, 2, 3, 4], xticklabels=list("UVWX"),
+           yticks=[0, .5, 1], ylabel="Cosine")
+    for i, val in enumerate(vals):
+        x = i + 1
+        c, ec = (SEA, GREEN) if i < 2 else (BLUE, NAVY)
+        ax.vlines(x, 0, val, color=ec, lw=1)
+        mark(ax, x, val, c, ec, size=6.1)
+        ax.text(x+.16, val, f"{val:.2f}", va="center", fontsize=9.8)
+    d.panel(75, 3, "b")
+    d.text(122, 3.5, "Evidence for each reference")
+    scores = [["1.00", "0.89", "–"], ["0.75", "0.45", "–"],
+              ["0.50", "0.20", "0"], ["0.25", "–", "–"]]
+    good = [[v != "–" and float(v) >= .75 for v in row] for row in scores]
+    shade = [[SEA if ok else "#eeeeee" if v == "–" else "white" for v, ok in zip(row, keep)]
+             for row, keep in zip(scores, good)]
+    matrix(d, 85, 13, scores, 19, 7.1, fills=shade, rows=list("UVWX"),
+           cols=["Text", "Overlap", "Term"], fs=10.1, grid="#9b9b9b")
+    d.text(154, 9.7, "Passes", 10.1)
+    for i, row in enumerate(scores):
+        d.text(154, 13+(i+.5)*7.1, f"{sum(good[i])} of {3-row.count('–')}", 10.1)
+    d.panel(.3, 50, "c")
+    d.text(40, 50, "Number of tests passed")
+    rows = ["No tests", "One test", "Two tests", "Three tests"]
+    cols = ["0", "1", "2", "3"]
+    for i, name in enumerate(rows):
+        d.text(28.5, 61.4+i*6.55, name, 9.8, ha="right")
+        for j in range(i+1):
+            fill = "#eeeeee" if i < 2 else [BLUE, "#ffeed7", SEA, SEA][j]
+            d.box(31+10.5*j, 58.1+i*6.55, 10.5, 6.55, fill, GREY, .52)
+    for j, v in enumerate(cols):
+        d.text(36.25+10.5*j, 55, v, 9.6)
+    for i, j, name in [(2,2,"U"), (2,1,"V"), (3,0,"W"), (1,0,"X")]:
+        d.text(36.25+10.5*j, 61.4+i*6.55, name, 10)
+    d.panel(78, 50, "d")
+    d.text(123, 50, "All 4,285,271 dated links")
+    counts = data("studies")["foundation"]["tiers"]
+    for i, (key, label, fill) in enumerate(zip(("strong", "mid", "weak", "insufficient"),
+                                               ("Strong", "Intermediate", "Weak", "Too few tests"),
+                                               (SEA, "#ffeed7", BLUE, "#eeeeee"))):
+        y = 58 + i*7.45
+        value = counts[key]
+        d.text(105, y, label, 9.8, ha="right")
+        d.box(107, y-2.1, 36*value/max(counts.values()), 4.2, fill, GREY, .6)
+        d.text(164, y, f"{value:,}", 9.7, ha="right")
+    return d
+
+
+def reach():
+    """Count distinct endpoints even when two paths reach the same paper."""
+    d = Drawing(75)
+    order = "ABCDEFG"
+    strong = ["AB", "AC", "BD", "CD", "DE", "EG"]
+    edges = strong + ["AF"]
+    for k, (x0, title) in enumerate([(1, "References"), (85, "Strong links in reverse")]):
+        d.panel(x0, 3, "ab"[k])
+        d.text(x0+41, 3, title, 10.8)
+        positions = {"A": (6, 23), "B": (22, 13), "C": (22, 33), "D": (39, 23),
+                     "E": (55, 23), "F": (6, 38), "G": (71, 23)}
+        coords = {n:(x0+x, y) for n,(x,y) in positions.items()}
+        for pair in edges:
+            u, v = pair
+            if k == 0:
+                u, v = v, u
+            if pair == "AF" and k:
+                continue
+            muted = pair == "AF" or (pair == "EG" and k)
+            if muted:
+                start, stop = np.array(coords[u]), np.array(coords[v])
+                unit = (stop-start)/np.linalg.norm(stop-start)
+                d.line(start+3.1*unit, stop-5.8*unit, ls=(0,(2.3, 2.1)), color=GREY)
+                d.arrow(stop-6.1*unit, stop-3.1*unit, color=GREY)
+            else:
+                edge(d, coords[u], coords[v], radius=3.1)
+        for n, (x, y) in coords.items():
+            fc = CLAY if n == "A" else SEA if k and n in "BCDE" else "white"
+            col = SILVER if k and n in "FG" else INK
+            d.dot(x, y, 3.1, fc, col)
+            d.text(x, y, n, 10.1, col)
+        if k:
+            for i, x in enumerate([22, 39, 55, 71], start=1):
+                d.text(x0+x, 39, str(i), 9.4, GREY)
+            d.text(x0+14.5, 39, "Step", 9.2, GREY)
+        else:
+            d.text(x0+9.2, 34.7, "Weak", 9.5, GREY, ha="left")
+    A = np.array([[int(i+j in strong) for j in order] for i in order])
+    paths = np.stack([np.linalg.matrix_power(A, t)[0] for t in (1, 2, 3)])
+    d.panel(.8, 48, "c")
+    d.text(52, 45, "Number of paths from A")
+    matrix(d, 23, 54.5, paths, 8.2, 6, rows=["1 step", "2 steps", "3 steps"], cols=order,
+           fills=[[SEA if v else "white" for v in row] for row in paths], fs=9.8, grid=SILVER)
+    outline(d, 23+3*8.2, 60.5, 8.2, 6, BROWN, 1.1)
+    d.panel(86, 48, "d")
+    d.text(127, 45, "Papers reached at least once")
+    hit = (paths.sum(axis=0) > 0).astype(int)
+    matrix(d, 95.5, 54.5, [hit], 8.9, 6.6, cols=order, fs=10.1,
+           fills=[[SEA if v else "white" for v in hit]], grid=SILVER)
+    d.text(127, 68, r"$1+1+1+1=4$ distinct papers", 10.8)
     return d
 
 
 def scoring():
-    """Pair an empirical correlation matrix with a numerical score calculation."""
-    aux = data("figure_data")
-    d = Drawing(95)
-    d.panel(.4, 3, "a")
-    d.text(56.7, 3.25, "Component correlations")
-    rho = np.asarray(aux["spearman"])
-    labels = [f"{i+1}  {s}" for i, s in enumerate(aux["components"])]
+    """Seven measured components and an example of the two group means."""
+    d = Drawing(88)
+    labels = ["Citations", "PageRank", "HITS", "Core", "Breadth", "Years", "Reach"]
+    table = records("table_spearman")
+    cols = [key for key in table[0] if key]
+    rho = np.array([[float(row[col]) for col in cols] for row in table])
     cmap = LinearSegmentedColormap.from_list("spearman", [
         (0, NAVY), (.28, BLUE), (.5, "white"), (.65, "#fcd8b9"), (.82, CLAY), (1, "#6e342a")])
+    d.panel(.3, 3, "a")
+    d.text(56, 3.5, "Component correlations")
     fills = [[cmap((v+1)/2) for v in row] for row in rho]
-    matrix(d, 25.4, 14.1, [[""]*8]*8, 7.8, rows=labels, cols=range(1, 9),
-           fills=fills, fs=9.6, grid="#9b9b9b")
-    outline(d, 25.4+7*7.8, 14.1+7.8, 7.8, 7.8, INK, 1.13)
-    d.text(83.9, 25.8, ".96", 9.4, "white")
-    d.line((25.4, 45.3), (87.8, 45.3), lw=.86, z=6)
-    d.line((56.6, 14.1), (56.6, 76.5), lw=.86, z=6)
-    d.text(31, 84.15, r"$\rho$", 12.4)
-    color_scale(d, 36, 83, 48, [(0, "−1"), (.25, "−0.5"), (.5, "0"), (.75, "0.5"), (1, "1")], cmap)
-    d.panel(92.8, 3, "b")
-    d.text(110, 4, "Percentile")
-    d.text(148, 4, "Weights")
-    weights = np.array([[.2,0],[.35,0],[.35,0],[.1,0],[0,.3],[0,.3],[0,.2],[0,.2]])
-    values = [.8,.6,.8,.6,.7,.8,.5,.9]
-    for j in range(8):
-        d.text(96.9, 15+(j+.5)*6.55, str(j+1), 9.6, GREY)
-    array(d, 101.4, 15, [f"{v:.2f}" for v in values], 16.2, 6.55,
-          code={(j,0): SEA if j < 4 else BLUE for j in range(8)})
-    d.text(120.2, 14.7, r"$\mathsf{T}$", 9.3)
-    d.text(123.5, 41, r"$\times$", 14.6)
+    text = [[f"{v:.2f}".replace("0.", ".").replace("-", "−") if j < i else "1" if i == j else ""
+             for j, v in enumerate(row)] for i, row in enumerate(rho)]
+    matrix(d, 23, 13.2, text, 9.1, 8.45, rows=[f"{i+1}  {s}" for i, s in enumerate(labels)],
+           cols=range(1,8), fills=fills, fs=9.3, grid="#999999",
+           ink=[["white" if x > .67 else INK for x in row] for row in rho])
+    d.line((23,47), (86.7,47), lw=1, z=6)
+    d.line((59.4,13.2), (59.4,72.35), lw=1, z=6)
+    outline(d,23,21.65,9.1,8.45,INK,1.2)
+    d.text(26, 79.4, r"$\rho$", 12.4)
+    color_scale(d, 32, 78.2, 51, [(0,"−1"),(.25,"−0.5"),(.5,"0"),(.75,"0.5"),(1,"1")], cmap)
+    d.panel(93, 3, "b")
+    d.text(130, 3.5, "From percentiles to a score")
+    weights = np.zeros((7,2))
+    weights[:4,0] = .25
+    weights[4:,1] = 1/3
+    values = [.8, .6, .8, .6, .7, .8, .3]
+    for j in range(7):
+        d.text(98.5, 14.5+(j+.5)*6.55, str(j+1), 9.8, GREY)
+    d.text(109.8, 10.25, "Rank", 10.1)
+    array(d, 101.7, 14.5, [f"{v:.2f}" for v in values], 16.2, 6.55,
+          code={(j,0): SEA if j < 4 else BLUE for j in range(7)})
+    d.text(119.4, 13.1, r"$\mathsf{T}$", 9.2)
+    d.text(123.2, 37.4, r"$\times$", 14.6)
     for x, t in [(137.1, "A"), (154.5, "F")]:
-        d.text(x, 10.7, t, 10.1)
-    array(d, 128.7, 15, [[f"{v:.2f}" if v else "0" for v in r] for r in weights],
-          17.2, 6.55, 10.3, code={(j, j//4): SEA if j < 4 else BLUE for j in range(8)})
-    d.line((109.5, 67.4), (109.5, 71.2), (145.9, 71.2), (145.9, 67.4), color=GREY)
-    d.arrow((127.7, 71.2), (127.7, 75.2), color=GREY)
+        d.text(x, 10.25, t, 10.1)
+    array(d, 128.7, 14.5, [[f"1/{round(1/v)}" if v else "0" for v in r] for r in weights],
+          17.2, 6.55, 10.3, code={(j, int(j>=4)): SEA if j < 4 else BLUE for j in range(7)})
+    d.line((109.5, 62.3), (109.5, 65.1), (145.9, 65.1), (145.9, 62.3), color=GREY)
+    d.arrow((127.7, 65.1), (127.7, 69), color=GREY)
     a, f = np.array(values) @ weights
-    matrix(d, 109.7, 75.6, [[f"{a:.2f}", f"{f:.2f}"]], 18, 6.6, fills=[[SEA,BLUE]])
-    d.text(128, 89.3, rf"$S=({a:.2f}+{f:.2f})/2={.5*(a+f):.2f}$", 11.4)
+    matrix(d, 109.7, 69.6, [[f"{a:.2f}", f"{f:.2f}"]], 18, 6.6, fills=[[SEA,BLUE]])
+    d.text(128, 82.7, rf"$S=({a:.2f}+{f:.2f})/2={.5*(a+f):.2f}$", 11.4)
     return d
 
 

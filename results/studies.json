@@ -1,13 +1,12 @@
 {
   "foundation": {
-    "source": "68a0d4a:report/F3.tex, 13 December run at observation year 2025",
-    "raw": 130694, "clean": 130680, "visible": 111844, "eligible": 43408,
-    "window": 21941, "citation_edges": 2096024, "flow_edges": 2080207,
-    "signal_positive": 563326, "strong": 563489,
-    "year_rho": {"Citations": -0.1594, "PageRank": -0.6061, "HITS": 0.0676, "Global": -0.4501, "Cohort": -0.0018, "Window": 0.1485},
-    "award_n": 46,
-    "award_recall": {"Citations":[0.413,0.630], "PageRank":[0.457,0.783], "Authority":[0.413,0.565], "Foundation":[0.435,0.674], "Global":[0.457,0.674]},
-    "auc_macro": {"Citations":[0.5893,0.5665,0.6128],"PageRank":[0.6091,0.5877,0.6313],"Global":[0.5921,0.5680,0.6161],"Cohort":[0.6077,0.5831,0.6293],"Window":[0.5827,0.5579,0.6081]}
+    "source": "365d60b:F3/f3_final/f3_run.log",
+    "embedding": "allenai-specter", "pca_dim": 128, "k": 20, "fit_papers": 128797,
+    "embedded": 392303, "year_x_cluster": 42726, "year_only": 758,
+    "silhouette_core": 0.0989, "shrinkage_prior": 0.6321, "shrinkage_weight": 5,
+    "tiers": {"strong": 301685, "mid": 646148, "weak": 1441777, "insufficient": 1895661},
+    "available": {"semantic": 4276719, "shared": 2018216, "terms": 979326},
+    "positive": {"semantic": 1131594, "shared": 503759, "terms": 73486}
   },
   "draft": {
     "source": "14db13a:citation_predict_EXPERIMENT.ipynb, cells 8, 10, 12, 13, 15 and the F4 paper, Tables 1-5",

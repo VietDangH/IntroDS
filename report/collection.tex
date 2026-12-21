@@ -31,22 +31,20 @@ We redirected citations to the identifiers we kept. We removed duplicate links, 
 \section{Why the three tasks use different sets of papers}
 Table~\ref{tab:population} summarizes the three collections. For a topic reading list (Task~3), all 130,855 core papers are eligible, including those from the part of 2026 we observe. We count only citations between core papers. The larger collection of 390,181 papers serves the draft search (Task~2) alone.
 
-For influence ranking (Task~1), we need a common date at which to compare papers. We chose the end of 2025, the last full year in the collection. Each paper should receive credit for citations to all its versions. Otherwise an author who revised the title or abstract could end up with the citations split between two records. We therefore look for near duplicates as well as identical records.
+For influence ranking (Task~1), suppose a paper cites two sources, one from our eight venues and one published elsewhere. If we remove the outside source, a reader following a reference at random has only one choice. If we keep it, the reader has a one-half chance of choosing either source. This difference affects PageRank. We therefore include outside papers in the network even though only core papers can enter the ranking.
 
-We first look for titles that share many words. We use MinHash to represent each title's set of words by a short sequence of numbers. Similar sets tend to share many entries in these sequences. This gives us a list of likely duplicates without comparing every title with every other title.
-
-We then check pairs published at most one year apart. We represent each text as a vector and measure the cosine of the angle between the two vectors. A cosine near one means the vectors point in nearly the same direction. When both abstracts are available, we merge records if the cosine for the titles and abstracts together reaches 0.90. When we have to rely on titles alone, we require 0.92 because a short title gives us less evidence that the papers are the same.
+We added all 277,741 outside records to the 130,855 core papers and used their alternative identifiers to resolve citations. Of the 5,519,091 references, 357,441 point to papers for which we have no record. This leaves 5,161,650 links between known papers. Our last complete year is 2025. We dropped 724,149 links with an endpoint dated after 2025, leaving 4,437,501 links. Papers whose dates are unknown can still receive citations in this graph.
 
 \tableblock{tab:population}{
 \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
 \toprule
 \textbf{Task} & \textbf{Papers} & \textbf{Citation links} & \textbf{Last year}\\
 \midrule
-Influence ranking & 111,844 & 2,096,024 & 2025\\
+Influence ranking, including outside papers & 408,596 & 4,437,501 & 2025\\
 Draft search, including outside papers & 390,181 & 5,014,467 & 2026\\
 Topic search, core papers only & 130,855 & 2,474,686 & 2026\\
 \bottomrule
-\end{tabularx}}{The three collections before a search. We count a citation only if both papers are present. The draft search applies two further restrictions for each draft. It hides the draft's own links and excludes later papers and citations.}
+\end{tabularx}}{The first row counts all paper records in the network. Those dated after 2025 have no links. The draft search hides the draft's own links and excludes papers and citations later than the draft.}
 
 \section{Which papers contribute evidence and which receive a rank}
 The age and citation thresholds apply only to influence ranking (Task~1). A paper published in 2025 can cite a paper from 2018. That citation tells us something about the 2018 paper's influence, even though we have had little time to observe the influence of the 2025 paper itself. We therefore keep both papers in the network but apply two conditions before we give either a place in the ranking.
@@ -58,13 +56,13 @@ We require at least two years since publication and at least five citations. The
 \toprule
 \textbf{Selection for the 2025 ranking} & \textbf{Set aside} & \textbf{Remaining}\\
 \midrule
-Papers in the historical network & --- & 111,844\\
-At least two years since publication & 39,827 & 72,017\\
-At least five incoming citations & 28,609 & 43,408\\
+Core papers published by 2025 & 18,863 & 111,992\\
+At least two years since publication & 39,880 & 72,112\\
+At least five incoming citations & 28,628 & 43,484\\
 \bottomrule
-\end{tabular*}}{We first set aside papers from 2024 and 2025. Among the papers that remain, we then set aside those with fewer than five citations.}
+\end{tabular*}}{Starting from 130,855 core papers, each row removes the papers that fail the next condition. The first row excludes 2026. The second excludes 2024 and 2025.}
 
-We use the connections among all 111,844 papers to calculate the scores. We then sort the same 43,408 qualifying papers by each score. This is the group in which we compare citation count with PageRank. To forecast influence at an earlier date we would also have to fit the text and citation models using only information available by that date.
+We use the whole network to calculate citation counts and PageRank. We then compare both rankings on the same 43,484 core papers. The text model uses all available titles and abstracts to describe research topics, including texts published in 2026. The date limit applies to the citation links. Our aim is to describe the influence of past work using the collection we have today.
 
 \chapter{Problem formulation}
 \section{The information available for a search}
@@ -72,7 +70,7 @@ We use the same rule to record a citation for all three tasks. Draw an arrow $i\
 
 \plate{views}{Eight papers and their citation matrix. \textbf{a,d)} The orange row shows that Q cites C and D. \textbf{b,e)} H appeared after year $T$. We shade its row and column to show which links we removed. \textbf{c,f)} When Q is the draft, we also hide its row and column. C and D remain available to the search.}{fig:views}
 
-\sublead{Applying a date limit.} Task~1 uses the end of 2025. Task~2 uses the draft year. Task~3 uses the full core network. In \fig{views}a, Q and G both cite D. For a search at the end of year $T$, we remove H because it appeared later. Removing H takes away a citation to G, but D keeps both of its citations. The arrows that disappear in panel b are exactly the entries shaded gray in panel e.
+\sublead{Applying a date limit.} Task~1 uses the end of 2025. Task~2 uses the draft year. Task~3 uses the full core network. In \fig{views}a, Q and G both cite D. For a search at the end of year $T$, we hide H's links because it appeared later. This takes away a citation to G, but D keeps both of its citations. The arrows that disappear in panel b are exactly the entries shaded gray in panel e.
 
 \sublead{Hiding the bibliography in Task~2.} Treat Q as a draft. Its row would give us the answer immediately, since Q cites C and D. Its column would also tell us that G cites Q, a clue an author preparing the draft would not have. We remove both the row and the column. In panel f the only citation left in column D comes from G.
 
@@ -92,9 +90,9 @@ To Q & 2 & 1 & excluded\\
 \section{Defining the three tasks}
 For each paper $i$, let $x_i$ be the text we can search, usually its title and abstract, and let $y_i$ be its publication year. We use an uppercase $Q$ for a draft and a lowercase $q$ for a topic phrase.
 
-\sublead{Task 1. Ranking papers by influence.} We use the graph through year $T$ to score each paper. Write $d^-_T(i)$ for the number of citations paper $i$ has received by then. The minus sign marks incoming arrows. We list papers in order of decreasing score, keeping those that meet both conditions in \tab{eligible}. This set is
+\sublead{Task 1. Ranking papers by influence.} Let $V_{\mathrm{core}}$ denote the papers from the eight venues. We use the graph through year $T$ to score each paper. Write $d^-_T(i)$ for the number of citations paper $i$ has received by then. The minus sign marks incoming arrows. We list papers in order of decreasing score, keeping those that meet both conditions in \tab{eligible}. This set is
 \begin{equation}
- E_T=\{i:y_i\leq T-2,\quad d^-_T(i)\geq5\},\qquad T=2025 .
+ E_T=\{i\in V_{\mathrm{core}}:y_i\leq T-2,\quad d^-_T(i)\geq5\},\qquad T=2025 .
 \end{equation}
 
 A paper from 2023 with five citations just qualifies. We check how many award winners appear near the top of the list and where each winner ranks among papers of the same age.

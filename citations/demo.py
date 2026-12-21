@@ -6,14 +6,13 @@ import sqlite3
 from tempfile import TemporaryDirectory
 
 import numpy as np
-import pandas as pd
 from sklearn.feature_extraction.text import HashingVectorizer
 from threadpoolctl import threadpool_limits
 
 from e6.final import recommend
 from e6.index import Recommender
 from e6.prepare import degrees, lexical_index, load_papers
-from f3.pipeline import run_stages
+from f3.pipeline import run_pipeline
 from f4.config import Config
 from f4.dataset import draft_candidates
 from f4.index import build_index
@@ -46,14 +45,14 @@ class DemoIndex:
 def run():
     with TemporaryDirectory() as td, threadpool_limits(limits=2):
         root = Path(td)
-        config = build_sample(root)
-        paths = config["resolved_paths"]
-        raw = Path(paths["raw_papers"]).parent
+        raw = build_sample(root)
         checks = audit(raw)
-        run_stages(config)
-        year = config["temporal"]["T_obs"]
-        table = pd.read_parquet(Path(paths["processed_dir"]) / f"f3_scores_{year}.parquet")
-        top = table.dropna(subset=["S_seminal_strict"]).nlargest(3, "S_seminal_strict")
+        table, _ = run_pipeline(["--papers", str(raw / "papers_final.jsonl"),
+                                 "--refs", str(raw / "references_final.jsonl"),
+                                 "--outside", str(raw / "outside_papers.jsonl"),
+                                 "--out_dir", str(root / "foundation"), "--embed_backend", "tfidf",
+                                 "--k", "4", "--min_cluster", "2", "--min_cohort", "3"])
+        top = table.dropna(subset=["S_seminal"]).nlargest(3, "S_seminal")
         prep, ix, out = [root / name for name in ("prepared", "index", "candidates")]
         prepare(raw, prep, Config(svd_dim=16), include_outside=False)
         build_index(prep, ix)
@@ -68,6 +67,6 @@ def run():
             query = db.encoder.transform([topic]).toarray()[0]
             recommendations = recommend(db, topic, query, k=3)
         return {"corpus": "synthetic", "papers": checks["core"], "edges": checks["edges"],
-                "foundation": top["paper_id"].tolist(),
+                "foundation": top["paperId"].tolist(),
                 "draft_anchor_baseline": [p["paperId"] for p in choices],
                 "topic_hash_vector_demo": [p["paperId"] for p in recommendations]}

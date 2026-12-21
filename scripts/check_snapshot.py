@@ -1,6 +1,5 @@
-"""Independent PageRank and indegree check on the shared, unmerged core through 2025."""
+"""Check the influence graph and award rankings without fitting a text model."""
 import argparse
-from array import array
 import csv
 import json
 from pathlib import Path
@@ -9,44 +8,53 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.stats import spearmanr
 
-from e6.index import rows
-from f3.utils.graph_utils import compute_pagerank_csr
+from f3.config import parse_args
+from f3.data import build_g_flow, load_data
+from f3.metrics import pagerank
 
 
 def compare(raw, gold, cutoff=2025):
-    years = {k: r["year"] for k, r in rows(raw / "papers_final.jsonl") if r["year"] <= cutoff}
-    ids = sorted(years)
-    pos = {key: i for i, key in enumerate(ids)}
-    source, target = array("I"), array("I")
-    for key, row in rows(raw / "references_final.jsonl"):
-        if key not in pos:
-            continue
-        for ref in row["references"]:
-            if ref in pos and key != ref:
-                source.append(pos[key])
-                target.append(pos[ref])
-    n = len(ids)
-    A = csr_matrix((np.ones(len(source), dtype=np.float64),
-                    (np.asarray(source), np.asarray(target))), shape=(n, n))
-    counts = np.asarray(A.sum(axis=0)).ravel()
-    years_array = np.array([years[i] for i in ids])
-    eligible = np.flatnonzero((years_array <= cutoff - 2) & (counts >= 5))
+    args = parse_args(["--papers", str(raw / "papers_final.jsonl"),
+                       "--refs", str(raw / "references_final.jsonl"),
+                       "--outside", str(raw / "outside_papers.jsonl"),
+                       "--obs_year", str(cutoff)])
+    nodes, c, d = load_data(args)
+    n = len(nodes)
+    ids = nodes.paperId.to_numpy()
+    years = nodes.year.to_numpy(dtype=float)
+    core = nodes.in_corpus.to_numpy()
+    matched = len(c)
+    keep = ~(years[c] > cutoff) & ~(years[d] > cutoff)
+    c, d = c[keep], d[keep]
+    graph = csr_matrix((np.ones(len(c)), (c, d)), shape=(n, n))
+    cf, df, stats = build_g_flow(c, d, years, n)
+    gap = years[cf] - years[df]
+    window_count = np.bincount(df[(gap >= 1) & (gap <= args.window)], minlength=n)
+    window = core & (years <= cutoff - args.window) & (window_count >= args.min_citers)
+    counts = np.bincount(d, minlength=n)
+    eligible = np.flatnonzero(core & (years <= cutoff - args.min_age) & (counts >= args.min_citers))
     with gold.open(encoding="utf-8-sig") as handle:
         winners = {row["paper_id"] for row in csv.DictReader(handle)}
-    visible = {ids[i] for i in eligible}
-    result = dict(cutoff=cutoff, nodes=n, edges=int(A.nnz), eligible=len(eligible),
-                  award_ids=len(winners), award_ids_in_snapshot=len(winners.intersection(pos)),
-                  eligible_awards=len(winners & visible))
-    for name, scores in [("citations", counts), ("pagerank", compute_pagerank_csr(A))]:
-        order = eligible[np.argsort(-scores[eligible], kind="stable")]
-        result[name] = {"year_rho": round(float(spearmanr(years_array[eligible], scores[eligible]).statistic), 5),
-                        **{f"hits_at_{k}": len(winners & {ids[i] for i in order[:k]}) for k in (100, 500)}}
+    result = dict(cutoff=cutoff, nodes=n, matched=matched, excluded_after_cutoff=matched-len(c),
+                  **stats, eligible=len(eligible), window=int(window.sum()),
+                  award_ids=len(winners), eligible_awards=len(winners.intersection(ids[eligible])))
+    for name, scores in [("citations", counts), ("pagerank", pagerank(graph))]:
+        order = eligible[np.lexsort((ids[eligible], -scores[eligible]))]
+        result[name] = {
+            "year_rho": round(float(spearmanr(years[eligible], scores[eligible]).statistic), 5),
+            **{f"hits_at_{k}": len(winners.intersection(ids[order[:k]])) for k in (100, 500)}}
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw", default=Path("data/raw"), type=Path)
-    parser.add_argument("--gold", default=Path("data/ground_truth/f3_tot_awards.csv"), type=Path)
+    parser.add_argument("--raw", type=Path, default=Path("data/raw"))
+    parser.add_argument("--gold", type=Path, default=Path("data/ground_truth/f3_tot_awards.csv"))
+    parser.add_argument("--check", action="store_true", help="Compare against the report data")
     args = parser.parse_args()
-    print(json.dumps(compare(args.raw, args.gold), indent=2))
+    actual = compare(args.raw, args.gold)
+    print(json.dumps(actual, indent=2))
+    if args.check:
+        expected = json.loads(Path("results/snapshot_check.json").read_text(encoding="utf8"))
+        if actual != expected:
+            parser.error("The current graph or the award counts differ from the report.")

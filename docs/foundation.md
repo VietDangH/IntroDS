@@ -1,28 +1,50 @@
-# Foundational paper ranking
+# Ranking papers by influence
 
-[Repository](../README.md) · [Configuration](../configs/config.yaml) · [Evaluation files](../data/ground_truth/README.md)
+[Project guide](../README.md) · [Settings](../f3/config.py) · [Labels](../data/ground_truth/README.md) · [Results](../results/foundation/)
 
-Use the two core files under `data/raw/` and the base Python environment. Run from the repository root.
+## Build the rankings
+
+Run these commands from the repository root with [all three corpus files](../README.md#use-the-study-data) in `data/raw/`.
 
 ```sh
+python -m pip install -r requirements-encoders.txt
+python -m citations audit --check
+python -m scripts.check_snapshot --check
 python -m citations foundation
-python -m scripts.eval_f3_ground_truth
 ```
 
-1. **F0** normalizes metadata, reconciles duplicates, fits a TF-IDF/SVD text representation and builds two directed graphs. Citations point from newer work to its references. The flow graph reverses the direction and removes chronologically inconsistent edges and same-year cycles.
-2. **F1** computes publication and edge features. Cross-fitted predictions weight evidence of influence along flow edges. The edge audit contains automatic labels. Use it as a diagnostic.
-3. **F3** computes authority and evidence of later uptake at the configured observation years. The 2025 ranking requires a paper to be at least two years old and to have at least five incoming citations. Cohort and five-year scores use their own comparison sets. The graph cutoff does not refit all earlier text and edge models. Interpret the results retrospectively.
+The snapshot check needs only the base requirements. It builds the citation graph, checks the number of papers and links at each step, then compares the citation count and PageRank results with [the published counts](../results/snapshot_check.json).
 
-The default run writes `artifacts/f3/processed/f3_scores_2025.parquet` plus the 2021 and 2023 snapshots. Use `S_seminal_strict` for eligible global scores. Other columns support downstream experiments and can contain fallback scores for ineligible papers. The second command writes the report's evaluation format to `artifacts/f3/gold_eval/gold_eval_summary.md` and `gold_eval_results.json`. The internal pipeline summary also contains development diagnostics with different denominators.
+The last command downloads `allenai-specter` on first use. Encoding the titles and abstracts is the most expensive step. Use `--st_model PATH` for a local model or reduce `--batch_size` if memory is limited. To try the workflow offline, run `python -m citations demo`. For a separate text baseline on the course data, run `python -m citations foundation --embed_backend tfidf --out_dir artifacts/f3-tfidf`. Changing the text representation changes the topics, citation evidence and combined rankings.
 
-## Snapshot and eligibility
+## Read the scores
 
-The 2025 snapshot in the report contains 111,844 papers after deduplication. Of these, 43,408 meet the global eligibility criteria. The [baseline check](../results/snapshot_check.json) uses the current core files before deduplication. Run `python -m scripts.check_snapshot` to inspect the resulting population and the top-100 and top-500 counts for PageRank and indegree.
+The graph includes references to outside papers. Only core papers can enter the rankings. We exclude citations with a known endpoint after 2025. To trace influence forward, we reverse the links and remove those with unknown dates, inconsistent dates or cycles within a year. Topic assignments use the available collection, including later papers, so the comparison is retrospective.
 
-## Optional analyses
+In `artifacts/f3/f3_scores.csv`, select rows with `status=eligible` for the first two comparisons. Use `window_eligible` for the third. Larger scores rank higher. A missing score indicates that the paper did not qualify.
 
-Use `--stage f0`, `--stage f1` or `--stage f3` to rerun one stage after its inputs exist. The [graph notebook](../notebooks/graph_extensions.ipynb) compares k-core variants and examines edge features. Install `requirements-notebooks.txt` for these analyses.
+| Column | What the score measures | Papers |
+| --- | --- | ---: |
+| `S_seminal` | Influence through 2025 among papers at least two years old with five or more citations. Half the score comes from four measures of network position. The other half comes from breadth, duration and reach through strong links. | 43,484 |
+| `S_seminal_cohort` | The same seven measures relative to papers from the same year and topic. Groups smaller than 30 use the publication year alone. | 43,484 |
+| `S_window` | Influence in the five years after publication. A paper needs a complete five years and at least five citations in that period. | 21,972 |
 
-Run the optional lineage, draft baseline and multi-hop QA analyses with `--stage all`. For the full citation recommendation experiment, use the [draft ranker](drafts.md). Multi-hop QA uses local extractive answers by default. Its optional remote mode sends the question and paper excerpts to an external model and can incur charges. It requires the openai Python package, an API key and explicit opt-in through the f5.allow_remote setting.
+The run saves topic names in `f3_clusters.csv`, assignments in `cluster_assignments.csv` and the fitted groups and reduced vectors in `cluster_state.npz`. To reuse the assignments, pass `--cluster_state artifacts/f3/cluster_state.npz`. You can edit `final_name` in the adjacent CSV or supply another matching file with `--cluster_names`. To try a different number of groups, use `--recluster_from artifacts/f3/cluster_state.npz --k 40 --out_dir artifacts/f3-k40`.
 
-The optional label collection scripts in [scripts](../scripts/) may contact external sources or regenerate files. They are unnecessary for evaluation with the included labels.
+## Evaluate the rankings
+
+```sh
+python -m scripts.eval_f3_ground_truth
+python -m scripts.eval_f3_paired
+python -m scripts.eval_f3_itt
+python -m scripts.analyze_f3_clusters
+python -m scripts.export_f3_tables
+```
+
+The first command writes `artifacts/f3/gold_eval/gold_eval_results.json`. We use the same eligible papers for each method in a comparison. A paper can have both a presentation record and an award. The optional `--dedup` flag removes overlaps across these tests.
+
+The paired comparison resamples the same observations for each ranking. The next test includes papers below the citation threshold. The last two commands check sensitivity to the number and initialization of topic groups and export the summary tables. See [how to read the results](../results/README.md#influence-ranking) for the weighting used in each test.
+
+## Check the citation labels
+
+Run `python -m scripts.eval_f3_edge_audit` with the base environment to score the 210 [included pairs](../data/ground_truth/README.md). The command needs neither the corpus nor a model download. Use `--out-json artifacts/f3/audit_results.json` to save the results after creating the output directory. The unlabelled sample and key written by a new ranking run belong together. Join each sample to its own key by `edge_id`.

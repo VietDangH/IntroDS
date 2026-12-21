@@ -8,7 +8,7 @@ We use the titles, abstracts and reference lists of 130,855 papers from eight ma
 
 | Task | Output | Evaluation |
 | --- | --- | --- |
-| [Influence ranking](docs/foundation.md) | Rankings across years, within a year and over five years | Test-of-Time winners, Best Paper awards and presentation types |
+| [Influence ranking](docs/foundation.md) | Rankings across all eligible papers, among peers and after five years | Test-of-Time winners, Best Paper awards and presentation types |
 | [Citation recommendation](docs/drafts.md) | References for a draft based on its text and the bibliographies of similar papers | Retrieval recall and ranking of withheld references |
 | [Topic search](docs/topics.md) | A reading list for a search phrase | Coverage of subtopics in published surveys |
 
@@ -26,7 +26,7 @@ python -m pytest -q
 python -m citations demo
 ```
 
-The demo builds 50 synthetic papers and 283 links in a temporary directory. It runs graph scoring, the draft anchor baseline and topic search. It uses hashed vectors in place of MiniLM so the demonstration needs no model downloads. The returned IDs test the workflow only. Use `python -m citations --help` to see the commands.
+The demo builds a temporary collection of 50 core papers, one outside paper and 283 links. It runs influence ranking with TF-IDF, the draft anchor baseline and topic search with hashed vectors. These small examples exercise the code without downloading the pretrained models. Use `python -m citations --help` to see the commands.
 
 ## Use the study data
 
@@ -36,20 +36,20 @@ Place the UTF-8 JSON Lines files from the [course corpus](https://drive.google.c
 | --- | --- |
 | `papers_final.jsonl` | 130,855 core papers with a unique `paperId`, title, year and optional abstract |
 | `references_final.jsonl` | One row per core ID, with a `references` array of cited IDs |
-| `outside_papers.jsonl` | Metadata for 277,741 external targets, used by the full draft study |
+| `outside_papers.jsonl` | Metadata for 277,741 outside papers used in the influence and draft studies |
 
 ```sh
 python -m citations audit --check
 python -m scripts.example
 python -m scripts.citation_matrices
-python -m scripts.check_snapshot
+python -m scripts.check_snapshot --check
 ```
 
 The first command compares all three files with [the release manifest](results/corpus.json). For a different release or just the two core files, use `python -m citations audit`. The other commands list the links in the Transformer example, count citations by year and venue, and check the two graph baselines through 2025. Each command prints JSON.
 
 ## Run a study
 
-- **Influence ranking** uses `python -m citations foundation` and then `python -m scripts.eval_f3_ground_truth`. The [graph guide](docs/foundation.md) explains the 2025 snapshot and the eligibility criteria for each comparison.
+- **Influence ranking** uses SPECTER. Install `python -m pip install -r requirements-encoders.txt`, then run `python -m citations foundation` and `python -m scripts.eval_f3_ground_truth`. The [ranking guide](docs/foundation.md) describes the three scores and the citation audit.
 - **Citation recommendation** starts with `python -m citations draft prepare` and `python -m citations draft index`. The [draft guide](docs/drafts.md) covers predictions, training from the released pairs, and rebuilding the dataset.
 - **Topic search** requires `python -m pip install -r requirements-encoders.txt`. Build an index with `python -m citations topic-index data/raw artifacts/e6/index` and run `python -m citations topic artifacts/e6/index --topic "Attention Transformer"`.
 

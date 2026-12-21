@@ -1,15 +1,15 @@
-# Evaluation records
+# Evaluation labels for influence ranking
 
-These files come from the graph study. Row counts describe the supplied files before joining to a snapshot or applying eligibility rules.
+The first three files link paper identifiers to conference decisions. Their row counts precede the age and citation filters in the [ranking guide](../../docs/foundation.md).
 
-| File | Records | Use |
+| File | Rows | What we test |
 | --- | ---: | --- |
-| [f3_tot_awards.csv](f3_tot_awards.csv) | 47 | Test-of-Time awards. The 2025 global comparison uses 46 eligible winners. |
-| [f3_best_papers.csv](f3_best_papers.csv) | 123 | Best or Outstanding Paper awards for within-year comparisons |
-| [f3_oral_vs_poster.csv](f3_oral_vs_poster.csv) | 12,979 | Presentation categories for comparisons within venue and year |
-| [f1_edge_audit_gold.csv](f1_edge_audit_gold.csv) | 420 | Automatic diagnostics on citation roles |
-| [f5_multihop_qa_150.json](f5_multihop_qa_150.json) | 150 | Optional multi-hop questions for the graph extension |
+| [f3_tot_awards.csv](f3_tot_awards.csv) | 47 | How many Test-of-Time winners appear in the first 100 or 500 places? Of the 47 winners, 46 qualify. |
+| [f3_best_papers.csv](f3_best_papers.csv) | 123 | Where do papers with awards or honorable mentions rank among their peers? Of these, 119 qualify. |
+| [f3_oral_vs_poster.csv](f3_oral_vs_poster.csv) | 12,979 | Does a talk, spotlight or highlight rank above a poster at the same conference in the same year? The main comparison includes 10,062 papers. |
 
-The award and presentation files include paper identifiers and source information. These distinctions are proxies for impact and selection by a committee. See [the evaluation script](../../scripts/eval_f3_ground_truth.py) for the filters and confidence intervals.
+## Citation audit
 
-The edge file records an older paper in `src_old` and a later paper in `dst_new`. Codes 0, 1 and 2 denote background, comparison and core extension. The notes identify an automated dual audit. The two annotator columns cannot establish agreement between independent human readers.
+The [sample](edge_audit_sample_filled.csv) contains 210 pairs of titles and abstract excerpts. A language model assigned one label per pair without seeing the group or scores. The labels describe use, extension, comparison, background or uncertainty. They refer to the evidence in the excerpts.
+
+The [key](edge_audit_key.csv) links each `edge_id` to a group and three signals. The signals measure text similarity, shared references and reuse of terms. Each group has 70 pairs. Two weak pairs have uncertain labels, leaving 68 in that group for the comparison of use or extension. Run `python -m scripts.eval_f3_edge_audit` from the repository root to recalculate the rates, confidence intervals and tests.

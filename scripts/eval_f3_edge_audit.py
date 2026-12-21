@@ -1,4 +1,4 @@
-"""Score completed F3 manual edge audit against edge_audit_key.csv (stratum rates, CIs, Fisher, Kappa)."""
+"""Compare citation labels by evidence group and estimate uncertainty."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 from typing import Any, Dict, Tuple
+from itertools import combinations
 
 import numpy as np
 import pandas as pd
@@ -28,11 +29,12 @@ def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> Tuple[float, floa
     return float(p), max(0.0, float(center - half)), min(1.0, float(center + half))
 
 
-def evaluate_audit(sample_df: pd.DataFrame, key_df: pd.DataFrame, label_col: str = "label", annotator2_col: str | None = None) -> Dict[str, Any]:
-    merged = sample_df.merge(key_df, on="audit_id", how="inner")
-    if len(merged) != len(key_df):
-        raise ValueError(f"Expected {len(key_df)} matched rows, got {len(merged)}")
-
+def evaluate_audit(sample_df: pd.DataFrame, key_df: pd.DataFrame, label_col: str = "label_uses_extends_background_compare_unsure", annotator2_col: str | None = None) -> Dict[str, Any]:
+    merged = sample_df.merge(key_df, on="edge_id", how="outer", validate="one_to_one", indicator=True)
+    if not merged["_merge"].eq("both").all() or merged.edge_id.isna().any():
+        raise ValueError("Every edge needs exactly one label and one key")
+    if set(merged["tier"]) != {"strong", "mid", "weak"}:
+        raise ValueError("Expected three citation tiers")
     raw_labels = merged[label_col].fillna("").astype(str).str.strip().str.lower()
     valid_set = POS_LABELS | NEG_LABELS | UNSURE_LABELS
     unknown = sorted(set(raw_labels) - valid_set)
@@ -48,7 +50,7 @@ def evaluate_audit(sample_df: pd.DataFrame, key_df: pd.DataFrame, label_col: str
     strata_res: Dict[str, Any] = {}
     counts_2x2: Dict[str, Tuple[int, int]] = {}
     for st in ("strong", "mid", "weak"):
-        sub = merged[merged["stratum"] == st]
+        sub = merged[merged["tier"] == st]
         n_total = len(sub)
         n_unsure = int((sub["bin"] == -1).sum())
         decided = sub[sub["bin"] >= 0]
@@ -60,31 +62,22 @@ def evaluate_audit(sample_df: pd.DataFrame, key_df: pd.DataFrame, label_col: str
             "n_total": int(n_total),
             "n_unsure": n_unsure,
             "n_decided": int(n_dec),
-            "n_positive": n_pos,
-            "n_negative": n_neg,
-            "positive_rate": rate,
+            "label_counts": raw_labels.loc[sub.index].value_counts().to_dict(),
+            "n_pos": n_pos,
+            "n_neg": n_neg,
+            "pos_rate": rate,
             "wilson_ci95": [lo, hi],
         }
         counts_2x2[st] = (n_pos, n_neg)
 
-    sp, sn = counts_2x2["strong"]
-    wp, wn = counts_2x2["weak"]
-    odds_ratio, p_two = fisher_exact([[sp, sn], [wp, wn]], alternative="two-sided")
-    _, p_greater = fisher_exact([[sp, sn], [wp, wn]], alternative="greater")
+    tests = {}
+    for left, right in combinations(counts_2x2, 2):
+        odds, p = fisher_exact([counts_2x2[left], counts_2x2[right]], alternative="two-sided")
+        tests[f"{left}_vs_{right}"] = {"odds_ratio": float(odds) if np.isfinite(odds) else None,
+                                      "p_value": float(p)}
+    res = {"n_rows": len(merged), "strata": strata_res, "fisher_tests": tests}
 
-    res: Dict[str, Any] = {
-        "n_rows": int(len(merged)),
-        "strata": strata_res,
-        "fisher_strong_vs_weak": {
-            "table": [[sp, sn], [wp, wn]],
-            "odds_ratio": float(odds_ratio),
-            "p_two_sided": float(p_two),
-            "p_one_sided_greater": float(p_greater),
-        },
-        "note": "Unweighted overall Precision/Recall/F1 is intentionally omitted because the 70/70/70 sample is stratified.",
-    }
-
-    if annotator2_col and annotator2_col in merged.columns:
+    if annotator2_col:
         l2 = merged[annotator2_col].fillna("").astype(str).str.strip().str.lower()
         res["cohens_kappa_5class"] = float(cohen_kappa_score(raw_labels, l2))
         b1 = merged["bin"].to_numpy()
@@ -96,10 +89,10 @@ def evaluate_audit(sample_df: pd.DataFrame, key_df: pd.DataFrame, label_col: str
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score F3 manual 210-edge audit")
-    parser.add_argument("--sample", required=True, help="Path to filled edge_audit_sample.csv")
-    parser.add_argument("--key", required=True, help="Path to edge_audit_key.csv")
-    parser.add_argument("--label-col", default="label")
+    parser = argparse.ArgumentParser(description="Score the labeled citation pairs by evidence tier")
+    parser.add_argument("--sample", default="data/ground_truth/edge_audit_sample_filled.csv", help="Path to filled edge_audit_sample.csv")
+    parser.add_argument("--key", default="data/ground_truth/edge_audit_key.csv", help="Path to edge_audit_key.csv")
+    parser.add_argument("--label-col", default="label_uses_extends_background_compare_unsure")
     parser.add_argument("--annotator2-col", default=None)
     parser.add_argument("--out-json", default=None)
     args = parser.parse_args()

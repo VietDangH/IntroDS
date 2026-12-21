@@ -32,3 +32,5 @@ output/experiment/
 *.fls
 *.fdb_latexmk
 report/main.pdf
+report/main.bbl
+output/*.zip

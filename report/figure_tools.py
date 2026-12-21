@@ -1,6 +1,7 @@
 """Common plotting primitives. Distances on the drawing surface are millimetres."""
 from pathlib import Path
 import json
+import csv
 import matplotlib.pyplot as plt
 import numpy as np
 from report_art import GREY, INK, SUBTLE, SILVER, WARM
@@ -10,6 +11,11 @@ HERE = Path(__file__).resolve().parent
 
 def data(name):
     return json.loads((HERE.parent / "results" / (name + ".json")).read_text(encoding="utf8"))
+
+
+def records(name):
+    with (HERE.parent / "results" / "foundation" / (name + ".csv")).open(encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
 
 
 def publish(d, name):

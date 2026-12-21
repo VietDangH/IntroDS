@@ -12,7 +12,7 @@ Let $f$ count how often the term occurs in the title and abstract. Let $r$ be th
 
 For B, $b(1,1)=1$. The same word in D earns $b(1,2)=2.2/3.1\approx0.71$. In A, four mentions earn $b(4,1)\approx1.69$. We give rare words more weight and add the contributions of the terms in the draft. We use the BM25+ variant. It adds the same constant to every candidate's score for a given query. We subtract that constant so that papers with no word in common score zero.
 
-\sublead{Searching by vector similarity.} Our second search can find papers that use different terms for the same idea. We use SVD to summarize the TF--IDF weights of the words in each paper in 256 coordinates. Words that tend to occur together can contribute to the same coordinate, bringing the two papers closer together.
+\sublead{Searching by vector similarity.} Our second search can find papers that use different terms for the same idea. We give a word more weight when it occurs often in one paper and rarely elsewhere. This is term frequency times inverse document frequency (TF--IDF). We arrange the weights in a table with one row per paper. Singular value decomposition (SVD) summarizes each row in 256 coordinates. Words that tend to occur together can contribute to the same coordinate, bringing the two papers closer together.
 
 We scale each vector to length one. The dot product with the draft's unit vector gives the cosine of the angle between them. B makes the smallest angle in \fig{similarity}b, so it ranks first by cosine even though A ranks first by keyword. We learned the vocabulary, word frequencies and SVD directions from 242,217 papers through 2021. Each search returns up to 300 papers with positive scores.
 
@@ -127,3 +127,13 @@ The logarithm narrows the gap between hundreds and thousands of citations. If al
 Each paper contributes its own score independently. Sorting the candidates by decreasing $R_i+I_i$ and taking the first $K$ therefore solves this problem exactly. We break ties by ascending paper identifier. The selected papers form $S_K^*(q)$ and their ranked order gives $L_K(q)$. Two papers on the same subtopic can both rank highly. We test coverage separately in Section~\ref{sec:topic-results}.
 
 In \fig{topic}, A leads on text with $R_A=1$ and E comes last with $R_E=0.480$. A has no citations, so its total stays at 1. E has the most citations, 255. Its total rises to $0.480+1=1.480$, putting E first.
+
+\clearpage
+\stepheading{Finding the paper that introduced the Transformer}
+For the query \sample{Attention Transformer}, the text search placed \emph{Attention Is All You Need} at rank 699. This was low enough to miss a list of 15 but high enough to enter the 750 candidates. The paper had received 13,849 citations from other core papers. Adding its citation score moved it to rank 11.
+
+\plate[.93]{attention}{The reading list for \sample{Attention Transformer}. \textbf{a)} A filled cell means that the paper in that row cites the paper in that column. \textbf{b)} The height of each point counts the filled cells in one column. \textbf{c)} The bars count citations to the original Transformer paper from the whole core collection. The hatched bar covers part of 2026.}{fig:attention}
+
+\sublead{Reading a row.} The first paper is \emph{FLatten Transformer}. Its authors cite five other papers on the list. The filled cells in row 1 of \fig{attention}a are in columns 2, 7, 11, 13 and 14. Column 11 corresponds to the original Transformer paper.
+
+\sublead{Reading a column.} Every other paper on the list cites the Transformer paper. Those 14 links give the orange point in \fig{attention}b its height. We could count them only after choosing the list. The number used for ranking was 13,849, the sum of the annual counts in panel c.

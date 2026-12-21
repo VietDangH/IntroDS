@@ -3,14 +3,14 @@ import argparse
 import os
 os.environ.setdefault("MPLBACKEND", "Agg")
 from report_art import style
-from measurements import attention, corpus, graph_results, draft_results, selection, topic_results, cohorts
-from mechanisms import overview, views, credit, scoring, retrieval, blend, topic, matching
+from measurements import attention, corpus, graph_results, draft_results, selection, topic_results, cohorts, peer_groups, audit
+from mechanisms import overview, views, evidence, reach, scoring, retrieval, blend, topic, matching
 from walkthroughs import editions, pagerank, authority, similarity, support, auc, gain
 from figure_tools import publish
 
-FIGURES = (attention, overview, corpus, editions, views, pagerank, authority, credit, scoring,
-           cohorts, similarity, retrieval, support, blend, topic, graph_results, auc, gain,
-           draft_results, matching, selection, topic_results)
+FIGURES = (overview, corpus, editions, views, pagerank, authority, evidence, reach, scoring,
+           cohorts, peer_groups, similarity, retrieval, support, blend, topic, attention,
+           graph_results, auc, audit, gain, draft_results, matching, selection, topic_results)
 
 
 if __name__ == "__main__":

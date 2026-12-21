@@ -3,7 +3,7 @@ import numpy as np
 
 from report_art import (Drawing, INK, GREY, SUBTLE, SILVER, PAPER, WARM, CLAY,
                         BROWN, BLUE, NAVY, SEA, GREEN, guides, series)
-from figure_tools import data, mark, stems, pointer, outline, matrix, color_scale
+from figure_tools import data, records, mark, stems, pointer, outline, matrix, color_scale
 
 
 def attention():
@@ -86,19 +86,21 @@ def corpus():
 
 
 def graph_results():
-    study, aux = data("studies")["foundation"], data("figure_data")
+    results = data("foundation/gold_eval_results")["global_pool"]["tier1"]
+    metrics = results["metrics"]
+    methods = ["indeg", "pagerank", "A_authority", "F_foundation", "S_seminal"]
     d = Drawing(88)
     names = ["Citations", "PageRank", "Authority", "Foundation", "Global"]
     y = np.arange(5)
-    # Convert measured recall back to the number of distinct award winners.
-    n = study["award_n"]
+    n = results["n_gold"]
     d.panel(.5, 3, "a")
     ax = d.axes(8, 8, 59.6, 49)
-    ax.set(xlim=(12, 41), ylim=(4.55, -.55), yticks=y,
-           xticks=[15, 20, 25, 30, 35, 40], xlabel=f"Winners found (out of {n})")
+    ax.set(xlim=(12, 36), ylim=(4.55, -.55), yticks=y,
+           xticks=[15, 20, 25, 30, 35], xlabel=f"Winners found (out of {n})")
     ax.set_yticklabels([])
     for i, name in enumerate(names):
-        a, b = (round(n * r) for r in study["award_recall"][name])
+        row = metrics[methods[i]]
+        a, b = [round(n * row[key]) for key in ("recall_100", "recall_500")]
         ax.plot([a, b], [i, i], color=GREY, lw=.84)
         mark(ax, a, i, SEA, GREEN, "o", 5.8)
         mark(ax, b, i, CLAY, BROWN, "s", 5.4)
@@ -107,25 +109,27 @@ def graph_results():
         d.text(83, 8+49*(i+.55)/5.1, "Citation count" if i == 0 else name, 10.1)
     d.panel(93, 3, "b")
     ax = d.axes(98.4, 8, 64.2, 49)
-    ax.set(xlim=(96, 99.9), ylim=(4.55, -.55), yticks=y, xticks=[96, 97, 98, 99],
+    ax.set(xlim=(94, 100), ylim=(4.55, -.55), yticks=y, xticks=[94, 95, 96, 97, 98, 99, 100],
            xlabel="Mean percentile of award winners")
     ax.set_yticklabels([])
     for i, name in enumerate(names):
-        m, lo, hi = aux["percentile_ci"][name]
+        row = metrics[methods[i]]
+        m, (lo, hi) = row["mean_percentile"], row["mean_ci95"]
         ax.errorbar(m, i, xerr=[[m-lo], [hi-m]], capsize=2.8, color=NAVY, lw=1, capthick=.8)
         mark(ax, m, i, BLUE, NAVY, "o", 6.2)
     for x, name, fc, ec, m in [(15, "Top 100", SEA, GREEN, "o"), (42, "Top 500", CLAY, BROWN, "s")]:
         d.base.plot(x, 3.1, m, ms=5.25, mec=ec, mfc=fc, mew=.7)
         d.text(x+2.8, 3.1, name, 9.7, ha="left")
     d.panel(.5, 70, "c")
-    rho = study["year_rho"]
+    rho = {r["metric"]: float(r["rho_year"]) for r in records("table_metrics")}
+    keys = ["indeg", "pagerank", "hits_auth", "S_seminal", "S_seminal_cohort", "S_window"]
     labels = ["Citations", "PageRank", "HITS", "Global", "Cohort", "Window"]
     for j, name in enumerate(labels):
         x, mid = 19+j*25.8, 79.25
         d.text(x, 70.8, "Five-year" if name == "Window" else name, 9.7)
         d.line((x-11, mid), (x+11, mid), color=SILVER, lw=.68)
         d.line((x, mid-1.95), (x, mid+1.95), color=GREY, lw=.6)
-        v = rho[name]
+        v = rho[keys[j]]
         d.line((x, mid), (x+v*15.6, mid), color=GREY, lw=.92)
         d.dot(x+v*15.6, mid, .96, BLUE if v < 0 else CLAY, NAVY if v < 0 else BROWN, lw=.65)
         d.text(x, 85, f"{v:+.3f}".replace("-", "−"), 9.5, GREY)
@@ -291,4 +295,79 @@ def cohorts():
                         mew=.73, zorder=6)
         for x, y, ha in [(129.9, y1, "right"), (154.8, y2, "left")]:
             d.text(x, y, str(year), 9.55, INK if strong else GREY, ha=ha)
+    return d
+
+
+def peer_groups():
+    """All year/topic groups, followed by one column at the 30-paper boundary."""
+    table = records("cohort_sizes")
+    years = [int(r["year"]) for r in table]
+    counts = np.array([[int(r[str(j)]) for j in range(20)] for r in table])
+    d = Drawing(84)
+    d.panel(.3, 3, "a")
+    d.text(54.5, 3.5, "Eligible papers by topic and year")
+    x, y, step = 13, 13, 4.12
+    def shade(n):
+        return BLUE if n < 30 else WARM(.1+.63*np.log(n/30)/np.log(650/30))
+    matrix(d, x, y, [[""]*20 for _ in years], step, rows=years, cols=range(20), fs=8.6,
+           fills=[[shade(n) for n in row] for row in counts], grid="white")
+    outline(d, x, y, 20*step, len(years)*step, GREY, .65)
+    outline(d, x+4*step, y, step, len(years)*step, INK, 1.1)
+    for j, (n, label) in enumerate(zip([14,30,100,300,600], ["< 30", "30", "100", "300", "600"])):
+        xx = 13+j*17.1
+        d.box(xx, 76.4, 4.4, 3.5, shade(n), GREY, .5)
+        d.text(xx+5.8, 78.15, label, 9.2, ha="left")
+    d.panel(100, 3, "b")
+    d.text(136.5, 3.5, "Topic 4   Graph networks")
+    ax = d.axes(111, 12.5, 52, 58)
+    ax.set(xlim=(0, 320), ylim=(2023.5, 2009.5), xticks=[0, 100, 200, 300],
+           yticks=years, xlabel="Papers in the group")
+    ax.tick_params(labelsize=8.6)
+    ax.barh(years, counts[:, 4], height=.63, edgecolor=GREY, lw=.54,
+            color=[BLUE if n < 30 else SEA for n in counts[:, 4]])
+    ax.axvline(30, color=INK, lw=.85, dashes=(3,1.6))
+    for yr in [2016, 2017]:
+        value = counts[yr-years[0], 4]
+        ax.text(max(41, value+10), yr, f"{value}", fontsize=9.8, va="center")
+    pointer(ax, "Minimum of 30", (30,2011), (99,2012.2), ha="left", size=9.4)
+    return d
+
+
+def audit():
+    """Label counts for every sampled citation and Wilson intervals after excluding unsure pairs."""
+    stats = data("foundation/audit_results")["strata"]
+    groups = ["strong", "mid", "weak"]
+    roles = ["uses", "extends", "compare", "background", "unsure"]
+    colors = [SEA, "#489e96", CLAY, BLUE, "white"]
+    d = Drawing(57)
+    d.panel(.3, 3, "a")
+    d.text(55, 3.5, "Label counts out of 70 citations per group")
+    d.panel(101.5, 3, "b")
+    d.text(136, 3.5, "Uses or extends")
+    for j, (role, x, y) in enumerate(zip(roles, [13, 36, 62, 13, 46], [45, 45, 45, 52, 52])):
+        d.box(x, y-1.7, 4.7, 3.4, colors[j], GREY, .55)
+        d.text(x+6, y, role.title(), 9.65, ha="left")
+    ax = d.axes(109, 7, 53.5, 32)
+    ax.set(ylim=(2.5, -.7), xlim=(0, 36), xticks=[0,10,20,30], yticks=[],
+           xlabel="Share of decided pairs (%)")
+    for i, group in enumerate(groups):
+        row = stats[group]
+        y = 14+10*i
+        d.text(23, y, ["Strong", "Intermediate", "Weak"][i], 9.8, ha="right")
+        x = 25
+        for role, color in zip(roles, colors):
+            count = row["label_counts"].get(role, 0)
+            if not count:
+                continue
+            d.box(x, y-3.2, count, 6.4, color, GREY, .57)
+            if count >= 5:
+                d.text(x+count/2, y, str(count), 9.8, INK)
+            else:
+                d.text(x+count+1.1, y, str(count), 9.6, ha="left")
+            x += count
+        m = row["pos_rate"]*100
+        lo, hi = np.array(row["wilson_ci95"])*100
+        ax.errorbar(m, i, xerr=[[m-lo],[hi-m]], fmt="none", capsize=3, color=NAVY, lw=1)
+        mark(ax, m, i, SEA, GREEN, "o", 6)
+        ax.text(m, i-.15, f"{m:.1f}%", va="bottom", ha="center", fontsize=9.4)
     return d

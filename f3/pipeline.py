@@ -1,68 +1,110 @@
-"""Pipeline. See docs/foundation.md for the study protocol."""
-from __future__ import annotations
+"""Compute three influence rankings from the course corpus."""
 
-import argparse
-import json
-from pathlib import Path
-from typing import Any, Dict, Optional
+import numpy as np
+import scipy.sparse as sp
 
-from f3.f0_preprocess import run_f0_pipeline
-from f3.f1_salience_roles import run_f1_pipeline
-from f3.f2_lineage_dag import run_f2_pipeline
-from f3.f3_foundational import run_f3_pipeline
-from f3.draft_baseline import run_f4_pipeline
-from f3.f5_graph_rag import run_f5_pipeline
-from f3.utils.config_loader import ensure_dirs, load_config, setup_logging
-
-LOGGER = setup_logging()
-
-
-def run_stages(cfg: Dict[str, Any], stage: str = "foundation", limit: Optional[int] = None) -> Dict[str, Any]:
-    """Điều phối chạy từng mô-đun hoặc toàn bộ pipeline F0->F1->F3->F2->F4->F5."""
-    ensure_dirs(cfg)
-    results: Dict[str, Any] = {}
-    order = ["f0", "f1", "f3"] if stage in {"foundation", "all"} else [stage]
-    if stage == "all":
-        order.extend(["f2", "draft-baseline", "f5"])
-
-    for st in order:
-        LOGGER.info("========== BẮT ĐẦU GIAI ĐOẠN %s ==========", st.upper())
-        if st == "f0":
-            results["f0"] = run_f0_pipeline(cfg, limit=limit)
-        elif st == "f1":
-            results["f1"] = run_f1_pipeline(cfg)
-        elif st == "f3":
-            results["f3"] = run_f3_pipeline(cfg)
-        elif st == "f2":
-            results["f2"] = run_f2_pipeline(cfg)
-        elif st == "draft-baseline":
-            results["draft-baseline"] = run_f4_pipeline(cfg)
-        elif st == "f5":
-            results["f5"] = run_f5_pipeline(cfg)
-        else:
-            raise ValueError(f"Giai đoạn không hợp lệ: {st}")
-
-    artifacts_dir = Path(cfg["resolved_paths"]["artifacts_dir"])
-    with open(artifacts_dir / "pipeline_summary.json", "w", encoding="utf-8") as f:
-        json.dump(results, f, indent=2, ensure_ascii=False)
-    LOGGER.info("Đã hoàn thành pipeline (%s).", ",".join(order))
-    return results
+from f3.clustering import (
+    cluster_nodes,
+    display_names,
+    load_cluster_state,
+    name_clusters,
+    save_cluster_state,
+)
+from f3.config import log, parse_args, section, setup_logging, teardown_logging
+from f3.data import build_g_flow, load_data
+from f3.metrics import (
+    compute_authority_metrics,
+    compute_foundation_and_window_metrics,
+    edge_evidence,
+)
+from f3.scoring import (
+    compute_scores_and_diagnostics,
+    eval_gold_titles_smoke,
+    save_outputs_and_audit,
+)
 
 
-def main(argv=None) -> None:
-    parser = argparse.ArgumentParser(description="Score foundational papers. The default runs preprocessing, salience and F3.")
-    parser.add_argument("--config", default="configs/config.yaml", help="Path to the graph configuration")
-    parser.add_argument(
-        "--stage",
-        default="foundation",
-        choices=["foundation", "f0", "f1", "f3", "f2", "draft-baseline", "f5", "all"],
-        help="Run one stage or include the optional graph extensions with all",
+def run_pipeline(argv=None, config=None):
+    """Execute the full F3 foundational paper ranking pipeline."""
+    args = parse_args(argv=argv, config=config)
+    setup_logging(args.out_dir)
+    try:
+        return _run_pipeline_impl(args)
+    finally:
+        teardown_logging()
+
+
+def _run_pipeline_impl(args):
+    np.random.seed(args.seed)
+    log.info(
+        "Influence ranking | "
+        + ", ".join(f"{k}={v}" for k, v in vars(args).items() if k not in ("papers", "refs", "outside"))
     )
-    parser.add_argument("--limit", type=int, default=None, help="Restrict preprocessing to a prefix for development")
-    args = parser.parse_args(argv)
 
-    cfg = load_config(args.config)
-    run_stages(cfg, stage=args.stage, limit=args.limit)
+    nodes, c, d = load_data(args)
+    n = len(nodes)
+    yr = nodes.year.values.astype(float)
+    in_corpus = nodes.in_corpus.values
+    obs_year = args.obs_year or int(np.nanmax(yr[in_corpus]))
+    log.info(f"  obs_year (nam quan sat) = {obs_year}")
+
+    keep = ~(yr[c] > obs_year) & ~(yr[d] > obs_year)   # NaN year -> False -> giữ cạnh
+    log.info(f"  cat moc obs_year: loai {int((~keep).sum())} canh co dau mut nam > {obs_year}")
+    c, d = c[keep], d[keep]
+
+    if args.cluster_state:
+        section("2. NAP LAI PHAN CUM DA LUU")
+        cluster, E, has_emb, ctab = load_cluster_state(args.cluster_state, args.cluster_names, nodes)
+        ctab["display_name"] = display_names(ctab)
+    else:
+        cluster, E, has_emb, texts_all = cluster_nodes(nodes, args, args.out_dir)
+        ctab = name_clusters(nodes, cluster, E, has_emb, texts_all)
+        ctab["final_name"] = ""
+        ctab["display_name"] = display_names(ctab)
+        save_cluster_state(args.out_dir, nodes, cluster, E, has_emb, ctab)
+
+    k = len(ctab)
+    log.info(
+        "\n  DE XUAT TEN CUM (c-TF-IDF tren corpus; kem 3 bai corpus gan tam cum nhat de ban dat ten cuoi cung):"
+    )
+    for _, r in ctab.iterrows():
+        n_corp_c = int(r["n_corpus"]) if "n_corpus" in r and not np.isnan(r["n_corpus"]) else -1
+        ym_c = (
+            f"{r.year_median_corpus:.0f}"
+            if "year_median_corpus" in r and pd_notna(r.year_median_corpus)
+            else "n/a"
+        )
+        ym_all = f"{r.year_median:.0f}" if pd_notna(r.year_median) else "n/a"
+        log.info(
+            f"  C{int(r.cluster):<2d} n={int(r['size']):<7d} n_corpus={n_corp_c:<7d} "
+            f"nam_tv={ym_all:<5s} (corpus={ym_c:<5s}) -> {r.display_name}"
+        )
+        log.info(f"       tu khoa : {r.keywords}")
+        log.info(f"       dai dien: {r.representative_titles}")
+
+    A, auth = compute_authority_metrics(c, d, n)
+    cf, df_, _flow_stats = build_g_flow(c, d, yr, n)
+
+    A_bin = sp.csr_matrix(A)
+    ev = edge_evidence(nodes, cf, df_, A_bin, E, has_emb, auth["outdeg"], args)
+
+    metrics, elig_w = compute_foundation_and_window_metrics(
+        nodes, auth, cf, df_, ev, cluster, E, has_emb, k, obs_year, args
+    )
+    out = compute_scores_and_diagnostics(
+        nodes, metrics, auth, elig_w, cluster, ctab, obs_year, args
+    )
+    eval_gold_titles_smoke(out, args.gold_titles)
+    save_outputs_and_audit(out, ctab, nodes, cf, df_, ev, args.out_dir, args)
+    return out, ctab
+
+
+def pd_notna(val):
+    return val is not None and not np.isnan(val)
+
+
+def main(argv=None):
+    run_pipeline(argv)
 
 
 if __name__ == "__main__":
