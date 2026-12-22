@@ -1,6 +1,6 @@
 # Study results
 
-[Report](../../docs/Group12_Data_Science_Report.pdf) · [Data guide](../README.md)
+[Report](../../docs/Group12_Report.pdf) · [Data guide](../README.md)
 
 These are the saved study records. Commands in each task guide write new runs under `artifacts/`.
 

@@ -1,6 +1,6 @@
 # Data collection and release
 
-[Project](../README.md) · [Report, Chapter 3](../docs/Group12_Data_Science_Report.pdf) · [Corpus counts and SHA-256 hashes](results/corpus.json)
+[Project](../README.md) · [Report, Chapter 3](../docs/Group12_Report.pdf) · [Corpus counts and SHA-256 hashes](results/corpus.json)
 
 ## Sources
 

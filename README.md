@@ -2,7 +2,7 @@
 
 **Group 12 · IT4142E – Introduction to Data Science · Class 176080**
 
-[Report (PDF)](docs/Group12_Data_Science_Report.pdf) · [Slides (PowerPoint)](docs/Group12_Slides.pptx) · [Data and collection](data/README.md) · [Results](data/results/README.md)
+[Report (PDF)](docs/Group12_Report.pdf) · [Slides (PowerPoint)](docs/Group12_Slides.pptx) · [Data and collection](data/README.md) · [Results](data/results/README.md)
 
 We use titles, abstracts and citation links from 130,855 papers to answer three different questions. Each task folder contains its implementation and a guide with commands to run it.
 
