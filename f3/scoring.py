@@ -257,7 +257,7 @@ def compute_scores_and_diagnostics(nodes, metrics, auth, elig_w, cluster, ctab, 
         sel = ckey == lv
         if sel.any():
             r_ = (
-                pd.Series(np.where(sel, S_cohort, np.nan))
+                pd.Series(np.where(base, S_cohort, np.nan))
                 .groupby(keys)
                 .rank(ascending=False, pct=True)
                 .values
