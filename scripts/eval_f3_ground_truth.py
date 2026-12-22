@@ -134,7 +134,7 @@ def _pct_within_cohort(df, col, mask):
         r1 = 100.0 * s1.groupby([df["year"], df["cluster"]]).rank(ascending=True, pct=True)
         out.loc[lvl1] = r1.loc[lvl1]
     if lvl2.any():
-        s2 = pd.Series(np.where(lvl2, df[col].to_numpy(dtype=np.float64), np.nan), index=df.index)
+        s2 = pd.Series(np.where(mask, df[col].to_numpy(dtype=np.float64), np.nan), index=df.index)
         r2 = 100.0 * s2.groupby(df["year"]).rank(ascending=True, pct=True)
         out.loc[lvl2] = r2.loc[lvl2]
     return out
