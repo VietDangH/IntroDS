@@ -1,0 +1,6 @@
+-r ../requirements.txt
+jupyterlab>=4,<5
+matplotlib>=3.8,<4
+xgboost>=2.1,<4
+psutil>=5.9
+pyarrow>=14

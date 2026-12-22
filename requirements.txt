@@ -8,4 +8,3 @@ networkx>=3.2,<4
 datasketch>=1.6,<2
 lightgbm>=4.3,<5
 regex>=2024.11
-pytest>=8,<10
