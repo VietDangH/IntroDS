@@ -109,7 +109,7 @@ For the combined method, 20.86\% of the references found made the first ten and 
 \stepheading{Benchmarks and evaluation procedure}
 For Task~3, we ask whether a short reading list covers several research directions within a topic. We draw all recommendations from our collection of 130,855 papers. Two published benchmarks provide the topics and the evidence we use to judge each list.
 
-\emph{TaxoBench-CS}~\cite{zhu} covers 156 computer science surveys and reviews. \emph{TaxoBench}~\cite{zhang} covers 72 surveys on large language models. Both were designed to evaluate how systems organize papers into hierarchies of subtopics, called \emph{taxonomies}. We adapt them to evaluate reading lists. Each survey's taxonomy tells us which papers its authors cited under each subtopic.
+\emph{TaxoBench-CS} covers 156 computer science surveys and reviews~\cite{zhu,taxobenchcsdata}. \emph{TaxoBench} covers 72 surveys on large language models~\cite{zhang,taxobenchdata}. Both were designed to evaluate how systems organize papers into hierarchies of subtopics, called \emph{taxonomies}. We adapt them to evaluate reading lists. Each survey's taxonomy tells us which papers its authors cited under each subtopic.
 
 \sublead{From survey to reading list.} We form one query $q$ from each survey topic or title. For example, a title such as \emph{A Survey of Efficient Transformers} would give the query \sample{Efficient Transformers}. The recommender receives only the topic phrase, retrieves 750 candidates and returns 15 papers. We then check which survey references appear on the list and which sections cite those papers.
 
